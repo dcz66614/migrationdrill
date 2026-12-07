@@ -1,0 +1,28 @@
+{
+  "fixtureId": "MDD-25",
+  "family": "transactions",
+  "risk": "risk",
+  "title": "No explicit transaction: earlier deletes commit before the failure",
+  "expectedExecution": "FAILED",
+  "expectedImpact": "DATA_LOSS",
+  "expectedWitnessIds": [
+    "sessions:session_001"
+  ],
+  "rowCountsBefore": {
+    "sessions": 3,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "sessions": 1,
+    "users": 2
+  },
+  "rowsDeleted": 2,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Autocommit: the first three statements are already committed when the fourth fails (no such table: audit_log). user_001 is re-inserted, which masks the user loss, but its two sessions are gone for good."
+}

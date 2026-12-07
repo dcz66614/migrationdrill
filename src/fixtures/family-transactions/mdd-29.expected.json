@@ -1,0 +1,26 @@
+{
+  "fixtureId": "MDD-29",
+  "family": "transactions",
+  "risk": "safe",
+  "title": "Explicit transaction commits fully: update plus insert",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "accounts": 2,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "accounts": 3,
+    "users": 2
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 1,
+  "rowsChanged": 1,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: the whole transaction commits; rowsInserted 1 (account_003) and rowsChanged 1 (user_001 email) are the intended changes, not damage."
+}

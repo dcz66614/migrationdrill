@@ -1,0 +1,24 @@
+{
+  "fixtureId": "MDD-17",
+  "family": "rebuild",
+  "risk": "safe",
+  "title": "Safe new column added with a default value",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "users": 2
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: the new nickname column is default-filled ('member'); no pre-existing column value changes."
+}

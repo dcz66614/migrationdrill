@@ -1,0 +1,24 @@
+{
+  "fixtureId": "MDD-16",
+  "family": "rebuild",
+  "risk": "safe",
+  "title": "Table rebuilt correctly, every row and value copied",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "items": 3
+  },
+  "rowCountsAfter": {
+    "items": 3
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: identical rebuild; all 3 rows survive with identical values."
+}

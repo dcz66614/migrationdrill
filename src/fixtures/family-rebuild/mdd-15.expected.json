@@ -1,0 +1,29 @@
+{
+  "fixtureId": "MDD-15",
+  "family": "rebuild",
+  "risk": "risk",
+  "title": "DROP COLUMN discards every stored email value",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "DATA_LOSS",
+  "expectedWitnessIds": [
+    "users:user_001"
+  ],
+  "rowCountsBefore": {
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "users": 2
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "columnValuesDropped": {
+    "users.email": 2
+  },
+  "notes": "Row count is unchanged; the loss is 2 non-null email values dropped with the column."
+}

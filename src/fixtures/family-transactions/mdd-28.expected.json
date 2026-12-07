@@ -1,0 +1,29 @@
+{
+  "fixtureId": "MDD-28",
+  "family": "transactions",
+  "risk": "risk",
+  "title": "Temporary staging table survives the failure; the committed delete does not",
+  "expectedExecution": "FAILED",
+  "expectedImpact": "DATA_LOSS",
+  "expectedWitnessIds": [
+    "users:user_001"
+  ],
+  "rowCountsBefore": {
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "users": 1
+  },
+  "rowsDeleted": 1,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "tempTablesAtFailure": {
+    "staging_users": 2
+  },
+  "notes": "The DELETE is autocommitted before the failing INSERT, so user_001 is really gone; the TEMP staging table still holds both users (2 rows) in the same connection -- evidence of what was lost, not a backup that restores it."
+}

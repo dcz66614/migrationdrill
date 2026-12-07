@@ -1,0 +1,30 @@
+{
+  "fixtureId": "MDD-26",
+  "family": "transactions",
+  "risk": "safe",
+  "title": "Explicit transaction fails: committed state stays intact",
+  "expectedExecution": "FAILED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "legacy_items": 3
+  },
+  "rowCountsAfter": {
+    "legacy_items": 3
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": true,
+  "rowCountsAtFailure": {
+    "new_items": 0
+  },
+  "rowCountsAfterRollback": {
+    "legacy_items": 3
+  },
+  "notes": "Safe\u5bf9\u7167 (book section 12.3): the error leaves the transaction OPEN, so the failure-time snapshot shows legacy_items dropped and new_items created -- but that state is UNCOMMITTED. After ROLLBACK the committed state is exactly the before state (3 rows); expectedImpact is judged on committed state, and rowCountsAtFailure records the uncommitted preview separately."
+}

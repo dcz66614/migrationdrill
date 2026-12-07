@@ -1,0 +1,24 @@
+{
+  "fixtureId": "MDD-30",
+  "family": "transactions",
+  "risk": "safe",
+  "title": "Safe multi-statement script: column, backfill, index, insert",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "items": 3
+  },
+  "rowCountsAfter": {
+    "items": 4
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 1,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: four statements, all succeed. rowsChanged is 0 because stock is a new column (absent from the before snapshot); the UPDATE of item_001 stock 0 -> 10 is recorded here, not as a common-column change."
+}

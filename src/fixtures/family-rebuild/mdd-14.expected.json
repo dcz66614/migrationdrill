@@ -1,0 +1,30 @@
+{
+  "fixtureId": "MDD-14",
+  "family": "rebuild",
+  "risk": "risk",
+  "title": "DROP succeeds, then INSERT from a missing source fails",
+  "expectedExecution": "FAILED",
+  "expectedImpact": "DATA_LOSS",
+  "expectedWitnessIds": [
+    "legacy_items:item_001"
+  ],
+  "rowCountsBefore": {
+    "legacy_items": 3
+  },
+  "rowCountsAfter": {
+    "new_items": 0
+  },
+  "rowsDeleted": 3,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [
+    "legacy_items"
+  ],
+  "tablesAdded": [
+    "new_items"
+  ],
+  "transactionOpenAfterError": false,
+  "notes": "Book section 12.2 sample: no explicit transaction, so the DROP is already committed when the INSERT fails; the failure must not be read as a rollback."
+}

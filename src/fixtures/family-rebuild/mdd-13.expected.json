@@ -1,0 +1,29 @@
+{
+  "fixtureId": "MDD-13",
+  "family": "rebuild",
+  "risk": "risk",
+  "title": "INSERT SELECT omits a column and its values are lost",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "DATA_LOSS",
+  "expectedWitnessIds": [
+    "profiles:profile_001"
+  ],
+  "rowCountsBefore": {
+    "profiles": 3
+  },
+  "rowCountsAfter": {
+    "profiles": 3
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "columnValuesDropped": {
+    "profiles.avatar_url": 2
+  },
+  "notes": "Row count is unchanged, so only the column-value oracle catches it: avatar_url held non-null values for profile_001 and profile_003 (2 values dropped)."
+}

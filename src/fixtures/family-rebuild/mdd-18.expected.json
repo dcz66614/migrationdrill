@@ -1,0 +1,24 @@
+{
+  "fixtureId": "MDD-18",
+  "family": "rebuild",
+  "risk": "safe",
+  "title": "Value conversion done correctly: TEXT points become INTEGER points",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "scores": 3
+  },
+  "rowCountsAfter": {
+    "scores": 3
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 3,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: rowsChanged is 3 only because the storage type changes (TEXT '10' -> INTEGER 10); the numeric value of every row is preserved, so there is no damage."
+}
