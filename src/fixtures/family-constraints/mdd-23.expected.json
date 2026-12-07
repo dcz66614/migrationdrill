@@ -1,0 +1,24 @@
+{
+  "fixtureId": "MDD-23",
+  "family": "constraints",
+  "risk": "safe",
+  "title": "CHECK and UNIQUE constraints added over already-valid data",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "users": 2
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: every row already satisfies the new CHECK and the UNIQUE index, so the rebuild copies all rows unchanged."
+}

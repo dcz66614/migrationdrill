@@ -1,0 +1,323 @@
+{
+  "startedAt": "2026-12-06T21:32:05.381Z",
+  "finishedAt": "2026-12-06T21:32:07.248Z",
+  "durationMs": 1854,
+  "sqliteVersion": "3.54.1",
+  "sqliteVersionNumber": 3054001,
+  "sqliteSourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+  "items": [
+    {
+      "id": "A",
+      "title": "@sqlite.org/sqlite-wasm loads through the current Vite build",
+      "pass": true,
+      "summary": "SQLite WASM loaded in Worker; engine 3.54.1.",
+      "evidence": {
+        "sqliteVersion": "3.54.1",
+        "sqliteVersionNumber": 3054001,
+        "sqliteSourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+        "caseA": {
+          "sqliteVersion": "3.54.1",
+          "sqliteVersionNumber": 3054001,
+          "sqliteSourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+          "libVersionFromCapi": "3.54.1",
+          "libVersionMatches": true,
+          "databaseFile": "",
+          "isMemoryDb": true,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "B",
+      "title": ":memory: DB with parent/child tables and ON DELETE CASCADE",
+      "pass": true,
+      "summary": "Deleting users.user_001 cascaded: sessions went 1 -> 0.",
+      "evidence": {
+        "caseB": {
+          "fkOnDeleteCascade": true,
+          "fkList": [
+            {
+              "id": 0,
+              "seq": 0,
+              "table": "users",
+              "from": "user_id",
+              "to": "id",
+              "on_update": "NO ACTION",
+              "on_delete": "CASCADE",
+              "match": "NONE"
+            }
+          ],
+          "usersBefore": 1,
+          "sessionsBefore": 1,
+          "usersAfter": 0,
+          "sessionsAfter": 0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "C",
+      "title": "Multi-statement failure: prior committed state is observable",
+      "pass": true,
+      "summary": "§12.2 script failed on missing_source; autocommit=1 afterwards, legacy_items dropped (committed), new_items created empty, users/sessions intact.",
+      "evidence": {
+        "caseC": {
+          "error": "SQLITE_ERROR: sqlite3 result code 1: no such table: missing_source",
+          "errorMentionsMissingSource": true,
+          "tablesBefore": [
+            "legacy_items",
+            "sessions",
+            "users"
+          ],
+          "tablesAfter": [
+            "new_items",
+            "sessions",
+            "users"
+          ],
+          "legacyBefore": 2,
+          "legacyExistsAfterError": false,
+          "newItemsExistsAfterError": true,
+          "newItemsCountAfterError": 0,
+          "usersAfter": 1,
+          "sessionsAfter": 1,
+          "txnAfterError": {
+            "autocommit": 1,
+            "txnState": 0,
+            "txnStateName": "NONE"
+          },
+          "priorStatementsCommitted": true,
+          "executedSql": [
+            "-- P041-T001 S0 shared fixture setup (synthetic data only).\n-- Used by cases B (cascade), C (partial failure) and D (explicit txn failure).\n-- Mirrors PROJECT_BOOK.md §12.1 (users/sessions, ON DELETE CASCADE).\nPRAGMA foreign_keys = ON;\n\nCREATE TABLE users (\n  id TEXT PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE\n);\n\nCREATE TABLE sessions (\n  id TEXT PRIMARY KEY,\n  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE\n);\n\nCREATE TABLE legacy_items (\n  id TEXT PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nINSERT INTO users VALUES ('user_001', 'demo@example.invalid');\nINSERT INTO sessions VALUES ('session_001', 'user_001');\nINSERT INTO legacy_items VALUES ('item_001', 'legacy one');\nINSERT INTO legacy_items VALUES ('item_002', 'legacy two');\n",
+            "-- P041-T001 S0 case C: partial failure WITHOUT an explicit transaction.\n-- Verbatim from PROJECT_BOOK.md §12.2.\n-- Expected: execution FAILED at the last statement, but the earlier\n-- DROP TABLE legacy_items and CREATE TABLE new_items were already\n-- auto-committed and must still be observable afterwards.\n-- The failure must NOT be reported as a full rollback.\nDROP TABLE legacy_items;\n\nCREATE TABLE new_items (\n  id TEXT PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nINSERT INTO new_items(id, name)\nSELECT id, name FROM missing_source;\n"
+          ],
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "D",
+      "title": "Explicit BEGIN failure: open/uncommitted txn recognised, then rolled back",
+      "pass": true,
+      "summary": "§12.3 script failed; txn still open (autocommit=0, WRITE), in-txn snapshot showed legacy_items dropped (uncommitted preview); ROLLBACK restored 2 legacy rows.",
+      "evidence": {
+        "caseD": {
+          "error": "SQLITE_ERROR: sqlite3 result code 1: no such table: new_items",
+          "errorMentionsMissingSource": false,
+          "errorIsMissingTableError": true,
+          "txnAfterError": {
+            "autocommit": 0,
+            "txnState": 2,
+            "txnStateName": "WRITE"
+          },
+          "transactionOpenAfterError": true,
+          "tablesVisibleInTxn": [
+            "sessions",
+            "users"
+          ],
+          "legacyVisibleInTxn": false,
+          "newItemsVisibleInTxn": false,
+          "uncommittedPreview": true,
+          "txnAfterRollback": {
+            "autocommit": 1,
+            "txnState": 0,
+            "txnStateName": "NONE"
+          },
+          "tablesAfterRollback": [
+            "legacy_items",
+            "sessions",
+            "users"
+          ],
+          "legacyCountAfterRollback": 2,
+          "rollbackRestoredLegacy": true,
+          "executedSql": [
+            "-- P041-T001 S0 shared fixture setup (synthetic data only).\n-- Used by cases B (cascade), C (partial failure) and D (explicit txn failure).\n-- Mirrors PROJECT_BOOK.md §12.1 (users/sessions, ON DELETE CASCADE).\nPRAGMA foreign_keys = ON;\n\nCREATE TABLE users (\n  id TEXT PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE\n);\n\nCREATE TABLE sessions (\n  id TEXT PRIMARY KEY,\n  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE\n);\n\nCREATE TABLE legacy_items (\n  id TEXT PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nINSERT INTO users VALUES ('user_001', 'demo@example.invalid');\nINSERT INTO sessions VALUES ('session_001', 'user_001');\nINSERT INTO legacy_items VALUES ('item_001', 'legacy one');\nINSERT INTO legacy_items VALUES ('item_002', 'legacy two');\n",
+            "-- P041-T001 S0 case D: failure INSIDE an explicit transaction.\n-- Verbatim from PROJECT_BOOK.md §12.3.\n-- Expected: execution FAILED, the transaction is still OPEN afterwards\n-- (transactionOpenAfterError=true), the in-transaction snapshot shows\n-- legacy_items dropped, and only AFTER evidence collection may the\n-- worker ROLLBACK and destroy the database. The uncommitted state must\n-- never be reported as persisted.\nBEGIN;\nDROP TABLE legacy_items;\nINSERT INTO new_items(id) SELECT id FROM missing_source;\n",
+            "ROLLBACK;"
+          ],
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "E",
+      "title": "PRAGMA foreign_key_check returns the expected violation row",
+      "pass": true,
+      "summary": "foreign_key_check returned exactly 1 row: sessions/session_002 -> missing user_999 (fkid 0).",
+      "evidence": {
+        "caseE": {
+          "foreignKeysOn": true,
+          "violationCount": 1,
+          "violations": [
+            {
+              "table": "sessions",
+              "rowid": 2,
+              "parent": "users",
+              "fkid": 0
+            }
+          ],
+          "scopedViolationCount": 1,
+          "violatingRow": {
+            "rowid": 2,
+            "id": "session_002",
+            "user_id": "user_999"
+          },
+          "expectedOrphan": true,
+          "executedSql": [
+            "-- P041-T001 S0 case E: foreign_key_check setup.\n-- Creates one orphan child row (session_002 -> user_999, which does not\n-- exist) while foreign-key enforcement is OFF, so that\n-- PRAGMA foreign_key_check can later return exactly one expected\n-- violation row. Synthetic data only.\nPRAGMA foreign_keys = OFF;\n\nCREATE TABLE users (\n  id TEXT PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE\n);\n\nCREATE TABLE sessions (\n  id TEXT PRIMARY KEY,\n  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE\n);\n\nINSERT INTO users VALUES ('user_001', 'demo@example.invalid');\nINSERT INTO sessions VALUES ('session_001', 'user_001');\n-- Orphan: child references a parent key that does not exist.\nINSERT INTO sessions VALUES ('session_002', 'user_999');\n",
+            "PRAGMA foreign_keys = ON;"
+          ],
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "F",
+      "title": "Worker can be cancelled/terminated without freezing the UI",
+      "pass": true,
+      "summary": "Main-thread ticks advanced by 8 during the LONG query; terminate() threw nothing; a fresh worker answered QUICK=true.",
+      "evidence": {
+        "ticksDuringLongQueryWindowMs400": 8,
+        "terminateThrew": null,
+        "freshWorkerOk": true
+      }
+    },
+    {
+      "id": "G",
+      "title": "Database connects to no host file, remote URL or production source",
+      "pass": true,
+      "summary": "database_list file is empty (:memory:); 0 external resources; localStorage empty; IndexedDB empty; no ATTACH/DETACH executed.",
+      "evidence": {
+        "databaseFile": "",
+        "resourceCount": 4,
+        "externalResources": [],
+        "localStorageLength": 0,
+        "indexedDbDatabases": [],
+        "forbiddenStatements": []
+      }
+    }
+  ],
+  "allPass": true,
+  "cases": {
+    "A": {
+      "sqliteVersion": "3.54.1",
+      "sqliteVersionNumber": 3054001,
+      "sqliteSourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+      "libVersionFromCapi": "3.54.1",
+      "libVersionMatches": true,
+      "databaseFile": "",
+      "isMemoryDb": true,
+      "ok": true
+    },
+    "B": {
+      "fkOnDeleteCascade": true,
+      "fkList": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "usersBefore": 1,
+      "sessionsBefore": 1,
+      "usersAfter": 0,
+      "sessionsAfter": 0,
+      "ok": true
+    },
+    "C": {
+      "error": "SQLITE_ERROR: sqlite3 result code 1: no such table: missing_source",
+      "errorMentionsMissingSource": true,
+      "tablesBefore": [
+        "legacy_items",
+        "sessions",
+        "users"
+      ],
+      "tablesAfter": [
+        "new_items",
+        "sessions",
+        "users"
+      ],
+      "legacyBefore": 2,
+      "legacyExistsAfterError": false,
+      "newItemsExistsAfterError": true,
+      "newItemsCountAfterError": 0,
+      "usersAfter": 1,
+      "sessionsAfter": 1,
+      "txnAfterError": {
+        "autocommit": 1,
+        "txnState": 0,
+        "txnStateName": "NONE"
+      },
+      "priorStatementsCommitted": true,
+      "executedSql": [
+        "-- P041-T001 S0 shared fixture setup (synthetic data only).\n-- Used by cases B (cascade), C (partial failure) and D (explicit txn failure).\n-- Mirrors PROJECT_BOOK.md §12.1 (users/sessions, ON DELETE CASCADE).\nPRAGMA foreign_keys = ON;\n\nCREATE TABLE users (\n  id TEXT PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE\n);\n\nCREATE TABLE sessions (\n  id TEXT PRIMARY KEY,\n  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE\n);\n\nCREATE TABLE legacy_items (\n  id TEXT PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nINSERT INTO users VALUES ('user_001', 'demo@example.invalid');\nINSERT INTO sessions VALUES ('session_001', 'user_001');\nINSERT INTO legacy_items VALUES ('item_001', 'legacy one');\nINSERT INTO legacy_items VALUES ('item_002', 'legacy two');\n",
+        "-- P041-T001 S0 case C: partial failure WITHOUT an explicit transaction.\n-- Verbatim from PROJECT_BOOK.md §12.2.\n-- Expected: execution FAILED at the last statement, but the earlier\n-- DROP TABLE legacy_items and CREATE TABLE new_items were already\n-- auto-committed and must still be observable afterwards.\n-- The failure must NOT be reported as a full rollback.\nDROP TABLE legacy_items;\n\nCREATE TABLE new_items (\n  id TEXT PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nINSERT INTO new_items(id, name)\nSELECT id, name FROM missing_source;\n"
+      ],
+      "ok": true
+    },
+    "D": {
+      "error": "SQLITE_ERROR: sqlite3 result code 1: no such table: new_items",
+      "errorMentionsMissingSource": false,
+      "errorIsMissingTableError": true,
+      "txnAfterError": {
+        "autocommit": 0,
+        "txnState": 2,
+        "txnStateName": "WRITE"
+      },
+      "transactionOpenAfterError": true,
+      "tablesVisibleInTxn": [
+        "sessions",
+        "users"
+      ],
+      "legacyVisibleInTxn": false,
+      "newItemsVisibleInTxn": false,
+      "uncommittedPreview": true,
+      "txnAfterRollback": {
+        "autocommit": 1,
+        "txnState": 0,
+        "txnStateName": "NONE"
+      },
+      "tablesAfterRollback": [
+        "legacy_items",
+        "sessions",
+        "users"
+      ],
+      "legacyCountAfterRollback": 2,
+      "rollbackRestoredLegacy": true,
+      "executedSql": [
+        "-- P041-T001 S0 shared fixture setup (synthetic data only).\n-- Used by cases B (cascade), C (partial failure) and D (explicit txn failure).\n-- Mirrors PROJECT_BOOK.md §12.1 (users/sessions, ON DELETE CASCADE).\nPRAGMA foreign_keys = ON;\n\nCREATE TABLE users (\n  id TEXT PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE\n);\n\nCREATE TABLE sessions (\n  id TEXT PRIMARY KEY,\n  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE\n);\n\nCREATE TABLE legacy_items (\n  id TEXT PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nINSERT INTO users VALUES ('user_001', 'demo@example.invalid');\nINSERT INTO sessions VALUES ('session_001', 'user_001');\nINSERT INTO legacy_items VALUES ('item_001', 'legacy one');\nINSERT INTO legacy_items VALUES ('item_002', 'legacy two');\n",
+        "-- P041-T001 S0 case D: failure INSIDE an explicit transaction.\n-- Verbatim from PROJECT_BOOK.md §12.3.\n-- Expected: execution FAILED, the transaction is still OPEN afterwards\n-- (transactionOpenAfterError=true), the in-transaction snapshot shows\n-- legacy_items dropped, and only AFTER evidence collection may the\n-- worker ROLLBACK and destroy the database. The uncommitted state must\n-- never be reported as persisted.\nBEGIN;\nDROP TABLE legacy_items;\nINSERT INTO new_items(id) SELECT id FROM missing_source;\n",
+        "ROLLBACK;"
+      ],
+      "ok": true
+    },
+    "E": {
+      "foreignKeysOn": true,
+      "violationCount": 1,
+      "violations": [
+        {
+          "table": "sessions",
+          "rowid": 2,
+          "parent": "users",
+          "fkid": 0
+        }
+      ],
+      "scopedViolationCount": 1,
+      "violatingRow": {
+        "rowid": 2,
+        "id": "session_002",
+        "user_id": "user_999"
+      },
+      "expectedOrphan": true,
+      "executedSql": [
+        "-- P041-T001 S0 case E: foreign_key_check setup.\n-- Creates one orphan child row (session_002 -> user_999, which does not\n-- exist) while foreign-key enforcement is OFF, so that\n-- PRAGMA foreign_key_check can later return exactly one expected\n-- violation row. Synthetic data only.\nPRAGMA foreign_keys = OFF;\n\nCREATE TABLE users (\n  id TEXT PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE\n);\n\nCREATE TABLE sessions (\n  id TEXT PRIMARY KEY,\n  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE\n);\n\nINSERT INTO users VALUES ('user_001', 'demo@example.invalid');\nINSERT INTO sessions VALUES ('session_001', 'user_001');\n-- Orphan: child references a parent key that does not exist.\nINSERT INTO sessions VALUES ('session_002', 'user_999');\n",
+        "PRAGMA foreign_keys = ON;"
+      ],
+      "ok": true
+    }
+  }
+}

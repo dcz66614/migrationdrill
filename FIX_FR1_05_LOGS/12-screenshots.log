@@ -1,0 +1,84 @@
+Command: python3 /tmp/fr105-screens.py
+mdd-01-result.png KEEP 10139 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-02-result.png KEEP 9893 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-03-result.png KEEP 10125 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-04-result.png KEEP 10620 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-05-result.png KEEP 10277 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-06-result.png KEEP 10476 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-07-result.png KEEP 10927 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-08-result.png KEEP 9913 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-09-result.png KEEP 10841 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-10-result.png KEEP 10079 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-11-result.png KEEP 10235 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-12-result.png KEEP 10339 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-13-result.png KEEP 10397 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-14-result.png KEEP 10262 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-15-result.png KEEP 9741 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-16-result.png KEEP 9718 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-17-result.png KEEP 10038 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-18-result.png KEEP 9980 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-19-result.png KEEP 9667 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-20-result.png KEEP 10107 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-21-result.png KEEP 9645 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-22-result.png KEEP 10293 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-23-result.png KEEP 9719 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-24-result.png CHECK 0 flag (672, 0)->(672, 0), previous row (658, 0)->(658, 0), impact (686, 0)->(686, 0)
+mdd-25-result.png CHECK 0 flag (672, 0)->(672, 0), previous row (658, 0)->(658, 0), impact (686, 0)->(686, 0)
+mdd-26-result.png CHECK 0 flag (679, 0)->(679, 0), previous row (665, 0)->(665, 0), impact (693, 0)->(693, 0)
+mdd-27-result.png CHECK 0 flag (672, 0)->(672, 0), previous row (658, 0)->(658, 0), impact (686, 0)->(686, 0)
+mdd-28-result.png CHECK 0 flag (673, 0)->(673, 0), previous row (659, 0)->(659, 0), impact (687, 0)->(687, 0)
+mdd-29-result.png CHECK 0 flag (672, 0)->(672, 0), previous row (658, 0)->(658, 0), impact (686, 0)->(686, 0)
+mdd-30-result.png CHECK 0 flag (679, 0)->(679, 0), previous row (665, 0)->(665, 0), impact (693, 0)->(693, 0)
+
+Exit code: 0
+
+Final screenshot comparison after all 30 fixture captures
+Command: python3 /tmp/fr105-screens.py
+mdd-01-result.png KEEP 10139 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-02-result.png KEEP 9893 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-03-result.png KEEP 10125 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-04-result.png KEEP 10620 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-05-result.png KEEP 10277 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-06-result.png KEEP 10476 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-07-result.png KEEP 10927 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-08-result.png KEEP 9913 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-09-result.png KEEP 10841 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-10-result.png KEEP 10079 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-11-result.png KEEP 10235 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-12-result.png KEEP 10339 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-13-result.png KEEP 10397 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-14-result.png KEEP 10262 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-15-result.png KEEP 9741 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-16-result.png KEEP 9718 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-17-result.png KEEP 10038 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-18-result.png KEEP 9980 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-19-result.png KEEP 9667 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-20-result.png KEEP 10107 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-21-result.png KEEP 9645 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-22-result.png KEEP 10293 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-23-result.png KEEP 9719 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-24-result.png KEEP 11085 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-25-result.png KEEP 10175 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-26-result.png KEEP 10391 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+mdd-27-result.png KEEP 9936 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-28-result.png KEEP 9929 flag (673, 0)->(659, 519), previous row (659, 0)->(659, 0), impact (687, 0)->(673, 0)
+mdd-29-result.png KEEP 10626 flag (672, 0)->(658, 519), previous row (658, 0)->(658, 0), impact (686, 0)->(672, 0)
+mdd-30-result.png KEEP 9514 flag (679, 0)->(665, 519), previous row (665, 0)->(665, 0), impact (693, 0)->(679, 0)
+
+Exit code: 0
+Command: python3 /tmp/fr105-restore-evidence.py evidence/tests/test-results evidence/tests/playwright-report.json
+Restored 44 generated tracked files from HEAD.
+
+Exit code: 0
+Command: python3 /tmp/fr105-offline-screen.py
+offline-mdd26-result.png flag (679, 0) -> (665, 519)
+offline-mdd26-result.png preceding row (665, 0) -> (665, 0)
+offline-mdd26-result.png impact (693, 0) -> (679, 0)
+
+Exit code: 0
+interactions-dangerous-failed.png: pixel-difference box (116, 558, 119, 762); restored from HEAD (index lock is read-only).
+interactions-witness.png: pixel-difference box (138, 206, 528, 277); restored from HEAD (index lock is read-only).
+Command: python3 /tmp/fr105-restore-evidence.py evidence/s0/logs evidence/s0/screenshots tests/integration/worker-test.log
+Restored 6 generated tracked files from HEAD.
+
+Exit code: 0

@@ -1,0 +1,17 @@
+=== Direction A: f935c21-era report vs NEW validator ===
+$ node .fr1-05-scratch/compat-proof.mjs scripts/verify_report_schema.mjs .fr1-05-scratch/golden-f935c21/mdd-01.json A
+[A old-report-vs-new-validator] report: .fr1-05-scratch/golden-f935c21/mdd-01.json
+[A old-report-vs-new-validator] top-level fields: 18
+[A old-report-vs-new-validator] has transactionOpenAfterRun: false
+[A old-report-vs-new-validator] schema errors: 0
+[A old-report-vs-new-validator] RESULT: VALID
+exit=0
+
+=== Direction B: new report vs f935c21 validator ===
+$ node .fr1-05-scratch/compat-proof.mjs .fr1-05-scratch/verify_report_schema-f935c21.mjs .fr1-05-scratch/golden-new/mdd-01.json B
+[B new-report-vs-old-validator] report: .fr1-05-scratch/golden-new/mdd-01.json
+[B new-report-vs-old-validator] top-level fields: 18
+[B new-report-vs-old-validator] has transactionOpenAfterRun: false
+[B new-report-vs-old-validator] schema errors: 0
+[B new-report-vs-old-validator] RESULT: VALID
+exit=0

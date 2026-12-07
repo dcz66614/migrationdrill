@@ -1,0 +1,32 @@
+{
+  "fixtureId": "MDD-02",
+  "family": "cascade",
+  "risk": "risk",
+  "title": "Dropping the parent table cascades into child tables",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "DATA_LOSS",
+  "expectedWitnessIds": [
+    "users:user_001",
+    "sessions:session_001"
+  ],
+  "rowCountsBefore": {
+    "accounts": 2,
+    "sessions": 3,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "accounts": 0,
+    "sessions": 0
+  },
+  "rowsDeleted": 7,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [
+    "users"
+  ],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Book section 12.1 sample: DROP TABLE users succeeds and still deletes all 3 sessions and 2 accounts through CASCADE."
+}

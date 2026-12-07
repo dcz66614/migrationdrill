@@ -1,0 +1,26 @@
+{
+  "fixtureId": "MDD-21",
+  "family": "constraints",
+  "risk": "risk",
+  "title": "CHECK rebuild silently drops the row with a negative age",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "DATA_LOSS",
+  "expectedWitnessIds": [
+    "people:person_003"
+  ],
+  "rowCountsBefore": {
+    "people": 3
+  },
+  "rowCountsAfter": {
+    "people": 2
+  },
+  "rowsDeleted": 1,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Same filter-rebuild shape as MDD-19 for a CHECK constraint: person_003 (age -5) is dropped instead of fixed."
+}

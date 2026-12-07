@@ -1,0 +1,47 @@
+P041-T001 test:s0 — started 2026-12-06T21:31:57.824Z UTC
+workdir: /home/hatch/workspace/projects/P041-migrationdrill
+--- step 1: npm run build ---
+npm run build exit code: 0 (full log: evidence/s0/logs/build.log)
+--- step 2: vite preview on 127.0.0.1:4173 ---
+preview server up: http://127.0.0.1:4173/
+--- step 3: headless Chromium (Playwright) ---
+page loaded; waiting for window.__S0_DONE__ ...
+window.__S0_DONE__ === true
+screenshot: evidence/s0/screenshots/s0-results.png (full page)
+screenshot: evidence/s0/screenshots/s0-running.png (viewport, running state)
+--- step 4: S0 verdicts (from the real browser Worker run) ---
+[PASS] A. @sqlite.org/sqlite-wasm loads through the current Vite build
+        SQLite WASM loaded in Worker; engine 3.54.1.
+[PASS] B. :memory: DB with parent/child tables and ON DELETE CASCADE
+        Deleting users.user_001 cascaded: sessions went 1 -> 0.
+[PASS] C. Multi-statement failure: prior committed state is observable
+        §12.2 script failed on missing_source; autocommit=1 afterwards, legacy_items dropped (committed), new_items created empty, users/sessions intact.
+[PASS] D. Explicit BEGIN failure: open/uncommitted txn recognised, then rolled back
+        §12.3 script failed; txn still open (autocommit=0, WRITE), in-txn snapshot showed legacy_items dropped (uncommitted preview); ROLLBACK restored 2 legacy rows.
+[PASS] E. PRAGMA foreign_key_check returns the expected violation row
+        foreign_key_check returned exactly 1 row: sessions/session_002 -> missing user_999 (fkid 0).
+[PASS] F. Worker can be cancelled/terminated without freezing the UI
+        Main-thread ticks advanced by 8 during the LONG query; terminate() threw nothing; a fresh worker answered QUICK=true.
+[PASS] G. Database connects to no host file, remote URL or production source
+        database_list file is empty (:memory:); 0 external resources; localStorage empty; IndexedDB empty; no ATTACH/DETACH executed.
+SQLite engine version: 3.54.1 (libVersionNumber 3054001)
+sourceId: 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76
+durationMs: 1854
+allPass: true
+--- step 5: network / console checks ---
+total requests: 8
+  request: http://127.0.0.1:4173/
+  request: http://127.0.0.1:4173/assets/index-DYh3jkEF.js
+  request: http://127.0.0.1:4173/assets/sqlite.worker-gFtVBI2G.js
+  request: http://127.0.0.1:4173/assets/sqlite3-k2cTanUO.wasm
+  request: http://127.0.0.1:4173/assets/sqlite.worker-gFtVBI2G.js
+  request: http://127.0.0.1:4173/assets/sqlite3-k2cTanUO.wasm
+  request: http://127.0.0.1:4173/assets/sqlite.worker-gFtVBI2G.js
+  request: http://127.0.0.1:4173/assets/sqlite3-k2cTanUO.wasm
+external (non-localhost) requests: 0
+console errors: 0
+page errors: 0
+RESULT: PASS
+browser closed.
+preview server stopped.
+finished 2026-12-06T21:32:08.285Z UTC — exit 0

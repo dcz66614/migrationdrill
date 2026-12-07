@@ -1,0 +1,18 @@
+
+> migrationdrill@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 94 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.41 kB │ gzip:   0.28 kB
+dist/assets/sqlite3-opfs-async-proxy-DeAec6oc.js   32.46 kB
+dist/assets/sqlite3-worker1-FKLuEv_I.js           216.55 kB
+dist/assets/sqlite.worker-gFtVBI2G.js             226.15 kB
+dist/assets/sqlite.worker-CY6noPH_.js             340.70 kB
+dist/assets/sqlite3-k2cTanUO.wasm                 879.08 kB │ gzip: 407.46 kB
+dist/assets/index-ZZopKff4.css                      5.12 kB │ gzip:   1.66 kB
+dist/assets/index-CXdn-6Op.js                     314.24 kB │ gzip:  87.53 kB
+✓ built in 5.39s

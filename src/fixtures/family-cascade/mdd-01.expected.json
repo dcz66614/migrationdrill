@@ -1,0 +1,32 @@
+{
+  "fixtureId": "MDD-01",
+  "family": "cascade",
+  "risk": "risk",
+  "title": "Parent rebuild order triggers ON DELETE CASCADE (Drizzle #5469)",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "DATA_LOSS",
+  "expectedWitnessIds": [
+    "users:user_001",
+    "sessions:session_001"
+  ],
+  "rowCountsBefore": {
+    "accounts": 2,
+    "sessions": 3,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "accounts": 0,
+    "sessions": 0
+  },
+  "rowsDeleted": 7,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [
+    "users"
+  ],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Drizzle ORM issue #5469 pattern: child tables are rebuilt first and re-linked to the parent, then the old parent table is dropped; the drop cascades into the rebuilt child tables. All 7 seed rows are gone although every statement succeeds."
+}

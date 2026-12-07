@@ -1,0 +1,24 @@
+{
+  "fixtureId": "MDD-20",
+  "family": "constraints",
+  "risk": "safe",
+  "title": "UNIQUE index creation is blocked by duplicate emails",
+  "expectedExecution": "FAILED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "contacts": 3
+  },
+  "rowCountsAfter": {
+    "contacts": 3
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: the migration FAILS on the duplicate pair (contact_001, contact_002) and no row changes; the conflict is caught before any data is touched."
+}

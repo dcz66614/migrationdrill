@@ -1,0 +1,13 @@
+=== Golden diff: pre-fix (19-field) vs post-fix (18-field), coordinator re-run ===
+$ for f in .fr1-05-scratch/golden-old/*.json; do diff <(grep -v '"transactionOpenAfterRun"' "$f") ".fr1-05-scratch/golden-new/$(basename $f)"; done
+diff exit: only the transactionOpenAfterRun line may differ (no output above = clean)
+
+=== f935c21-era reports vs new reports (contract restoration check) ===
+Files .fr1-05-scratch/golden-f935c21/mdd-12.json and .fr1-05-scratch/golden-new/mdd-12.json differ
+(one differing file, mdd-12, is the FIX-FR1-04 P2-R1-02 index-only TABLE_CHANGED fix, not a FIX-FR1-05 change)
+26c26
+<       "change": "TABLE_UNCHANGED",
+---
+>       "change": "TABLE_CHANGED",
+
+NOTE: this log file's own shell exit was 1 only because the final 'diff' of mdd-12 (shown above) found the single expected TABLE_UNCHANGED->TABLE_CHANGED difference. The old-vs-new golden comparison itself produced zero differences beyond the removed field line.

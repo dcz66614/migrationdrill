@@ -1,0 +1,220 @@
+Command: python3 /tmp/fr105-index.py (before fix)
+65: T013_LOGS/test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+66: T013_LOGS/test-partial-failure-isolated.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+67: T013_LOGS/test-worker-isolated.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+68: T013_LOGS/test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+69: T013_LOGS/typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+70: T013_LOGS/verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+71: T013_R2_LOGS/build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+72: T013_R2_LOGS/probe-ui.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+73: T013_R2_LOGS/probe.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+74: T013_R2_LOGS/probe2.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+75: T013_R2_LOGS/test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+76: T013_R2_LOGS/test-s0.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+77: T013_R2_LOGS/test-worker.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+78: T013_R2_LOGS/test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+79: T013_R2_LOGS/typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+80: T013_R2_LOGS/verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+81: T013_R2_LOGS/verify-report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+82: FIX_R2_LOGS/build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+83: FIX_R2_LOGS/test-s0-isolated.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+84: FIX_R2_LOGS/test-s0.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+85: FIX_R2_LOGS/test-worker-isolated.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+86: FIX_R2_LOGS/test-worker.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+87: FIX_R2_LOGS/test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+88: FIX_R2_LOGS/test:invariants.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+89: FIX_R2_LOGS/test:partial-failure.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+90: FIX_R2_LOGS/test:relationships.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+91: FIX_R2_LOGS/test:report.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+92: FIX_R2_LOGS/test:sql-runner.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+93: FIX_R2_LOGS/typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+94: FIX_R2_LOGS/verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+95: FIX_R2_LOGS/verify:report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+96: FIX_FR1_01_LOGS/build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+97: FIX_FR1_01_LOGS/npm-test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+98: FIX_FR1_01_LOGS/test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+99: FIX_FR1_01_LOGS/test-sql-runner.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+100: FIX_FR1_01_LOGS/test-worker.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+101: FIX_FR1_01_LOGS/typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+102: FIX_FR1_01_LOGS/verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+103: FIX_FR1_01_LOGS/verify-report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+104: FIX_FR1_02_LOGS/npm-build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+105: FIX_FR1_02_LOGS/npm-test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+106: FIX_FR1_02_LOGS/npm-test-worker.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+107: FIX_FR1_02_LOGS/npm-test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+108: FIX_FR1_02_LOGS/verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+109: FIX_FR1_02_LOGS/verify-report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+110: FIX_FR1_03_LOGS/01-typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+111: FIX_FR1_03_LOGS/02-npm-test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+112: FIX_FR1_03_LOGS/03-verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+113: FIX_FR1_03_LOGS/04-verify-report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+114: FIX_FR1_03_LOGS/05-build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+115: FIX_FR1_03_LOGS/06-test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+116: FIX_FR1_04_LOGS/00-verify-fixtures-first-run.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+117: FIX_FR1_04_LOGS/01-typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+118: FIX_FR1_04_LOGS/02-test-diff-index.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+119: FIX_FR1_04_LOGS/03-test-sql-runner.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+120: FIX_FR1_04_LOGS/04-verify-release-old-zip.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+121: FIX_FR1_04_LOGS/05-npm-test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+122: FIX_FR1_04_LOGS/06-partial-failure-run1.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+123: FIX_FR1_04_LOGS/06-partial-failure-run2.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+124: FIX_FR1_04_LOGS/06-partial-failure-run3.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+125: FIX_FR1_04_LOGS/07-test-worker.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+126: FIX_FR1_04_LOGS/08-test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+127: FIX_FR1_04_LOGS/09-verify-report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+128: FIX_FR1_04_LOGS/10-build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+129: FIX_FR1_04_LOGS/11-verify-release-new-zip.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+130: FIX_FR1_04_LOGS/12-final-verify-release.log [in ZIP] ZIP=False, disk=True, freeze=False, HEAD=False: MISMATCH
+131: 06_reviews/GPT_FINAL_REVIEW_R1.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+132: 06_reviews/T013_REVIEW.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+133: 06_reviews/T013_REVIEW_R2.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+134: FIX_FR1_01_PROGRESS.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+135: FIX_FR1_02_PROGRESS.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+136: FIX_FR1_03_PROGRESS.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+137: FIX_FR1_04_PROGRESS.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+138: scripts/package_release.py [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+139: scripts/generate_sbom.py [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+140: scripts/zipfile_names.py [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+146: 08_release/MigrationDrill_RC.zip [release package] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+147: 08_release/MigrationDrill_RC.bundle [Git bundle] ZIP=False, disk=True, freeze=False, HEAD=True: OK
+148: 08_release/REVIEW_INDEX.md [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+149: 08_release/FILE_TREE.txt [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+150: 08_release/SBOM.json [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+151: 08_release/SHA256SUMS.txt [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+152: 08_release/SOURCE_MANIFEST.csv [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+153: 08_release/logs/build.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+154: 08_release/logs/npm-ci.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+155: 08_release/logs/test-e2e.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+156: 08_release/logs/test.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+157: 08_release/logs/typecheck.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+158: 08_release/logs/verify-fixtures.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+159: 08_release/logs/verify-release.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+160: 08_release/review-packs/REVIEW_PACK_01.md [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+161: 08_release/review-packs/REVIEW_PACK_02.md [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+175: T014_LOGS/build.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+176: T014_LOGS/npm-ci.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+177: T014_LOGS/test-e2e.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+178: T014_LOGS/test.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+179: T014_LOGS/typecheck.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+180: T014_LOGS/verify-fixtures.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+181: T014_LOGS/verify-release.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+182: FIX_FR1_04_LOGS/12-final-verify-release.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+183: FIX_R1_PROGRESS.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+184: T013_PROGRESS.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+185: T013_R2_PROGRESS.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+186: T014_PROGRESS.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+187: FIX_R2_PROGRESS.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+188: COORDINATOR_LOG.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+106 rows, 105 correct, 1 mismatches: [130]
+{'in ZIP': 76, 'release package': 1, 'Git bundle': 1, 'outside ZIP (release metadata)': 14, 'outside ZIP (untracked)': 14}
+Exit code: 1
+
+Command: python3 /tmp/fr105-index.py (after fix)
+65: T013_LOGS/test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+66: T013_LOGS/test-partial-failure-isolated.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+67: T013_LOGS/test-worker-isolated.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+68: T013_LOGS/test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+69: T013_LOGS/typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+70: T013_LOGS/verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+71: T013_R2_LOGS/build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+72: T013_R2_LOGS/probe-ui.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+73: T013_R2_LOGS/probe.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+74: T013_R2_LOGS/probe2.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+75: T013_R2_LOGS/test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+76: T013_R2_LOGS/test-s0.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+77: T013_R2_LOGS/test-worker.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+78: T013_R2_LOGS/test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+79: T013_R2_LOGS/typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+80: T013_R2_LOGS/verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+81: T013_R2_LOGS/verify-report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+82: FIX_R2_LOGS/build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+83: FIX_R2_LOGS/test-s0-isolated.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+84: FIX_R2_LOGS/test-s0.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+85: FIX_R2_LOGS/test-worker-isolated.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+86: FIX_R2_LOGS/test-worker.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+87: FIX_R2_LOGS/test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+88: FIX_R2_LOGS/test:invariants.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+89: FIX_R2_LOGS/test:partial-failure.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+90: FIX_R2_LOGS/test:relationships.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+91: FIX_R2_LOGS/test:report.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+92: FIX_R2_LOGS/test:sql-runner.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+93: FIX_R2_LOGS/typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+94: FIX_R2_LOGS/verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+95: FIX_R2_LOGS/verify:report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+96: FIX_FR1_01_LOGS/build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+97: FIX_FR1_01_LOGS/npm-test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+98: FIX_FR1_01_LOGS/test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+99: FIX_FR1_01_LOGS/test-sql-runner.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+100: FIX_FR1_01_LOGS/test-worker.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+101: FIX_FR1_01_LOGS/typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+102: FIX_FR1_01_LOGS/verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+103: FIX_FR1_01_LOGS/verify-report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+104: FIX_FR1_02_LOGS/npm-build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+105: FIX_FR1_02_LOGS/npm-test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+106: FIX_FR1_02_LOGS/npm-test-worker.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+107: FIX_FR1_02_LOGS/npm-test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+108: FIX_FR1_02_LOGS/verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+109: FIX_FR1_02_LOGS/verify-report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+110: FIX_FR1_03_LOGS/01-typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+111: FIX_FR1_03_LOGS/02-npm-test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+112: FIX_FR1_03_LOGS/03-verify-fixtures.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+113: FIX_FR1_03_LOGS/04-verify-report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+114: FIX_FR1_03_LOGS/05-build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+115: FIX_FR1_03_LOGS/06-test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+116: FIX_FR1_04_LOGS/00-verify-fixtures-first-run.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+117: FIX_FR1_04_LOGS/01-typecheck.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+118: FIX_FR1_04_LOGS/02-test-diff-index.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+119: FIX_FR1_04_LOGS/03-test-sql-runner.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+120: FIX_FR1_04_LOGS/04-verify-release-old-zip.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+121: FIX_FR1_04_LOGS/05-npm-test.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+122: FIX_FR1_04_LOGS/06-partial-failure-run1.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+123: FIX_FR1_04_LOGS/06-partial-failure-run2.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+124: FIX_FR1_04_LOGS/06-partial-failure-run3.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+125: FIX_FR1_04_LOGS/07-test-worker.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+126: FIX_FR1_04_LOGS/08-test-e2e.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+127: FIX_FR1_04_LOGS/09-verify-report-schema.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+128: FIX_FR1_04_LOGS/10-build.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+129: FIX_FR1_04_LOGS/11-verify-release-new-zip.log [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+130: 06_reviews/GPT_FINAL_REVIEW_R1.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+131: 06_reviews/T013_REVIEW.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+132: 06_reviews/T013_REVIEW_R2.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+133: FIX_FR1_01_PROGRESS.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+134: FIX_FR1_02_PROGRESS.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+135: FIX_FR1_03_PROGRESS.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+136: FIX_FR1_04_PROGRESS.md [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+137: scripts/package_release.py [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+138: scripts/generate_sbom.py [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+139: scripts/zipfile_names.py [in ZIP] ZIP=True, disk=True, freeze=True, HEAD=True: OK
+145: 08_release/MigrationDrill_RC.zip [release package] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+146: 08_release/MigrationDrill_RC.bundle [Git bundle] ZIP=False, disk=True, freeze=False, HEAD=True: OK
+147: 08_release/REVIEW_INDEX.md [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+148: 08_release/FILE_TREE.txt [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+149: 08_release/SBOM.json [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+150: 08_release/SHA256SUMS.txt [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+151: 08_release/SOURCE_MANIFEST.csv [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+152: 08_release/logs/build.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+153: 08_release/logs/npm-ci.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+154: 08_release/logs/test-e2e.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+155: 08_release/logs/test.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+156: 08_release/logs/typecheck.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+157: 08_release/logs/verify-fixtures.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+158: 08_release/logs/verify-release.log [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+159: 08_release/review-packs/REVIEW_PACK_01.md [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+160: 08_release/review-packs/REVIEW_PACK_02.md [outside ZIP (release metadata)] ZIP=False, disk=True, freeze=True, HEAD=True: OK
+174: T014_LOGS/build.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+175: T014_LOGS/npm-ci.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+176: T014_LOGS/test-e2e.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+177: T014_LOGS/test.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+178: T014_LOGS/typecheck.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+179: T014_LOGS/verify-fixtures.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+180: T014_LOGS/verify-release.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+181: FIX_FR1_04_LOGS/12-final-verify-release.log [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+182: FIX_R1_PROGRESS.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+183: T013_PROGRESS.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+184: T013_R2_PROGRESS.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+185: T014_PROGRESS.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+186: FIX_R2_PROGRESS.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+187: COORDINATOR_LOG.md [outside ZIP (untracked)] ZIP=False, disk=True, freeze=False, HEAD=False: OK
+105 rows, 105 correct, 0 mismatches: []
+{'in ZIP': 75, 'release package': 1, 'Git bundle': 1, 'outside ZIP (release metadata)': 14, 'outside ZIP (untracked)': 14}
+Exit code: 0

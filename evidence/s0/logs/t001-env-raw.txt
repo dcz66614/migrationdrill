@@ -1,0 +1,72 @@
+=== date ===
+2026-12-06 21:25:36 UTC
+=== node -v ===
+v24.22.1
+=== npm -v ===
+10.9.4
+=== platform/arch ===
+linux x64
+=== git --version ===
+git version 2.43.0
+=== python3 --version ===
+Python 3.12.3
+=== sqlite3 --version ===
+3.45.1 2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1 (64-bit)
+=== OS ===
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+IMAGE_ID="hatch-image"
+IMAGE_VERSION="0.1.46"
+=== uname ===
+Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov  6 01:23:31 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+=== CPU ===
+4
+model name	: AMD EPYC 9D25 126-Core Processor
+=== memory ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       6.6Gi       285Mi        88Mi       1.3Gi       1.2Gi
+Swap:          1.0Gi       433Mi       590Mi
+=== disk ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   93G   57G  63% /home/hatch
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           512M  9.5M  503M   2% /tmp
+=== workdir ===
+/home/hatch/workspace/projects/P041-migrationdrill
+total 4
+drwxrwx--- 1 root root   58 Dec  6 21:25 .
+drwxrwx--- 1 root root 8328 Dec  6 21:24 ..
+-rw-rw---- 1 root root 2941 Dec  6 21:24 COORDINATOR_LOG.md
+drwxrwx--- 1 root root   26 Dec  6 21:25 evidence
+drwxrwx--- 1 root root    0 Dec  6 21:25 src
+=== playwright ===
+Version 1.65.2
+=== playwright cache ===
+chromium-1228
+chromium-1248
+chromium-1254
+chromium-1255
+chromium_headless_shell-1228
+chromium_headless_shell-1248
+chromium_headless_shell-1254
+chromium_headless_shell-1255
+ffmpeg-1011
+ffmpeg-1013
+=== chromium binary check ===
+DEPENDENCIES_VALIDATED
+INSTALLATION_COMPLETE
+chrome-linux64
+DEPENDENCIES_VALIDATED
+INSTALLATION_COMPLETE
+chrome-headless-shell-linux64

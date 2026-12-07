@@ -1,0 +1,250 @@
+
+> migrationdrill@0.1.0 verify:report-schema
+> node scripts/verify_report_schema.mjs
+
+ok: pipeline returned an array of golden reports
+ok: exactly 30 golden reports (got 30)
+ok: MDD-01: JSON schema valid
+ok: MDD-01: schemaVersion is migrationdrill.report/v1
+ok: MDD-01: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-01: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-01: witness ids ["users:user_001","sessions:session_001"] match expected ["users:user_001","sessions:session_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-01: transactionOpenAfterError false matches expected false
+ok: MDD-01: report JSON contains no full migration SQL text (hash only)
+ok: MDD-01: limitations carry the synthetic-preview disclaimer
+ok: MDD-02: JSON schema valid
+ok: MDD-02: schemaVersion is migrationdrill.report/v1
+ok: MDD-02: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-02: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-02: witness ids ["users:user_001","sessions:session_001"] match expected ["users:user_001","sessions:session_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-02: transactionOpenAfterError false matches expected false
+ok: MDD-02: report JSON contains no full migration SQL text (hash only)
+ok: MDD-02: limitations carry the synthetic-preview disclaimer
+ok: MDD-03: JSON schema valid
+ok: MDD-03: schemaVersion is migrationdrill.report/v1
+ok: MDD-03: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-03: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-03: witness ids ["users:user_001","sessions:session_001"] match expected ["users:user_001","sessions:session_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-03: transactionOpenAfterError false matches expected false
+ok: MDD-03: report JSON contains no full migration SQL text (hash only)
+ok: MDD-03: limitations carry the synthetic-preview disclaimer
+ok: MDD-04: JSON schema valid
+ok: MDD-04: schemaVersion is migrationdrill.report/v1
+ok: MDD-04: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-04: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-04: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-04: transactionOpenAfterError false matches expected false
+ok: MDD-04: report JSON contains no full migration SQL text (hash only)
+ok: MDD-04: limitations carry the synthetic-preview disclaimer
+ok: MDD-05: JSON schema valid
+ok: MDD-05: schemaVersion is migrationdrill.report/v1
+ok: MDD-05: executionStatus FAILED matches expected FAILED
+ok: MDD-05: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-05: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-05: transactionOpenAfterError false matches expected false
+ok: MDD-05: report JSON contains no full migration SQL text (hash only)
+ok: MDD-05: limitations carry the synthetic-preview disclaimer
+ok: MDD-06: JSON schema valid
+ok: MDD-06: schemaVersion is migrationdrill.report/v1
+ok: MDD-06: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-06: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-06: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-06: transactionOpenAfterError false matches expected false
+ok: MDD-06: report JSON contains no full migration SQL text (hash only)
+ok: MDD-06: limitations carry the synthetic-preview disclaimer
+ok: MDD-07: JSON schema valid
+ok: MDD-07: schemaVersion is migrationdrill.report/v1
+ok: MDD-07: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-07: impactStatus RELATIONSHIP_BREAK matches expected RELATIONSHIP_BREAK
+ok: MDD-07: witness ids ["members:org_001,user_001"] match expected ["members:org_001,user_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-07: transactionOpenAfterError false matches expected false
+ok: MDD-07: report JSON contains no full migration SQL text (hash only)
+ok: MDD-07: limitations carry the synthetic-preview disclaimer
+ok: MDD-08: JSON schema valid
+ok: MDD-08: schemaVersion is migrationdrill.report/v1
+ok: MDD-08: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-08: impactStatus MIXED matches expected MIXED
+ok: MDD-08: witness ids ["users:user_002","members:org_001,user_002"] match expected ["users:user_002","members:org_001,user_002"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-08: transactionOpenAfterError false matches expected false
+ok: MDD-08: report JSON contains no full migration SQL text (hash only)
+ok: MDD-08: limitations carry the synthetic-preview disclaimer
+ok: MDD-09: JSON schema valid
+ok: MDD-09: schemaVersion is migrationdrill.report/v1
+ok: MDD-09: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-09: impactStatus CONSTRAINT_REGRESSION matches expected CONSTRAINT_REGRESSION
+ok: MDD-09: witness ids ["members:org_001,user_001"] match expected ["members:org_001,user_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-09: transactionOpenAfterError false matches expected false
+ok: MDD-09: report JSON contains no full migration SQL text (hash only)
+ok: MDD-09: limitations carry the synthetic-preview disclaimer
+ok: MDD-10: JSON schema valid
+ok: MDD-10: schemaVersion is migrationdrill.report/v1
+ok: MDD-10: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-10: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-10: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-10: transactionOpenAfterError false matches expected false
+ok: MDD-10: report JSON contains no full migration SQL text (hash only)
+ok: MDD-10: limitations carry the synthetic-preview disclaimer
+ok: MDD-11: JSON schema valid
+ok: MDD-11: schemaVersion is migrationdrill.report/v1
+ok: MDD-11: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-11: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-11: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-11: transactionOpenAfterError false matches expected false
+ok: MDD-11: report JSON contains no full migration SQL text (hash only)
+ok: MDD-11: limitations carry the synthetic-preview disclaimer
+ok: MDD-12: JSON schema valid
+ok: MDD-12: schemaVersion is migrationdrill.report/v1
+ok: MDD-12: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-12: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-12: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-12: transactionOpenAfterError false matches expected false
+ok: MDD-12: report JSON contains no full migration SQL text (hash only)
+ok: MDD-12: limitations carry the synthetic-preview disclaimer
+ok: MDD-13: JSON schema valid
+ok: MDD-13: schemaVersion is migrationdrill.report/v1
+ok: MDD-13: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-13: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-13: witness ids ["profiles:profile_001"] match expected ["profiles:profile_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-13: transactionOpenAfterError false matches expected false
+ok: MDD-13: report JSON contains no full migration SQL text (hash only)
+ok: MDD-13: limitations carry the synthetic-preview disclaimer
+ok: MDD-14: JSON schema valid
+ok: MDD-14: schemaVersion is migrationdrill.report/v1
+ok: MDD-14: executionStatus FAILED matches expected FAILED
+ok: MDD-14: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-14: witness ids ["legacy_items:item_001"] match expected ["legacy_items:item_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-14: transactionOpenAfterError false matches expected false
+ok: MDD-14: report JSON contains no full migration SQL text (hash only)
+ok: MDD-14: limitations carry the synthetic-preview disclaimer
+ok: MDD-15: JSON schema valid
+ok: MDD-15: schemaVersion is migrationdrill.report/v1
+ok: MDD-15: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-15: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-15: witness ids ["users:user_001"] match expected ["users:user_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-15: transactionOpenAfterError false matches expected false
+ok: MDD-15: report JSON contains no full migration SQL text (hash only)
+ok: MDD-15: limitations carry the synthetic-preview disclaimer
+ok: MDD-16: JSON schema valid
+ok: MDD-16: schemaVersion is migrationdrill.report/v1
+ok: MDD-16: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-16: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-16: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-16: transactionOpenAfterError false matches expected false
+ok: MDD-16: report JSON contains no full migration SQL text (hash only)
+ok: MDD-16: limitations carry the synthetic-preview disclaimer
+ok: MDD-17: JSON schema valid
+ok: MDD-17: schemaVersion is migrationdrill.report/v1
+ok: MDD-17: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-17: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-17: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-17: transactionOpenAfterError false matches expected false
+ok: MDD-17: report JSON contains no full migration SQL text (hash only)
+ok: MDD-17: limitations carry the synthetic-preview disclaimer
+ok: MDD-18: JSON schema valid
+ok: MDD-18: schemaVersion is migrationdrill.report/v1
+ok: MDD-18: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-18: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-18: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-18: transactionOpenAfterError false matches expected false
+ok: MDD-18: report JSON contains no full migration SQL text (hash only)
+ok: MDD-18: limitations carry the synthetic-preview disclaimer
+ok: MDD-19: JSON schema valid
+ok: MDD-19: schemaVersion is migrationdrill.report/v1
+ok: MDD-19: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-19: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-19: witness ids ["notes:note_002"] match expected ["notes:note_002"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-19: transactionOpenAfterError false matches expected false
+ok: MDD-19: report JSON contains no full migration SQL text (hash only)
+ok: MDD-19: limitations carry the synthetic-preview disclaimer
+ok: MDD-20: JSON schema valid
+ok: MDD-20: schemaVersion is migrationdrill.report/v1
+ok: MDD-20: executionStatus FAILED matches expected FAILED
+ok: MDD-20: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-20: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-20: transactionOpenAfterError false matches expected false
+ok: MDD-20: report JSON contains no full migration SQL text (hash only)
+ok: MDD-20: limitations carry the synthetic-preview disclaimer
+ok: MDD-21: JSON schema valid
+ok: MDD-21: schemaVersion is migrationdrill.report/v1
+ok: MDD-21: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-21: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-21: witness ids ["people:person_003"] match expected ["people:person_003"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-21: transactionOpenAfterError false matches expected false
+ok: MDD-21: report JSON contains no full migration SQL text (hash only)
+ok: MDD-21: limitations carry the synthetic-preview disclaimer
+ok: MDD-22: JSON schema valid
+ok: MDD-22: schemaVersion is migrationdrill.report/v1
+ok: MDD-22: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-22: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-22: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-22: transactionOpenAfterError false matches expected false
+ok: MDD-22: report JSON contains no full migration SQL text (hash only)
+ok: MDD-22: limitations carry the synthetic-preview disclaimer
+ok: MDD-23: JSON schema valid
+ok: MDD-23: schemaVersion is migrationdrill.report/v1
+ok: MDD-23: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-23: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-23: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-23: transactionOpenAfterError false matches expected false
+ok: MDD-23: report JSON contains no full migration SQL text (hash only)
+ok: MDD-23: limitations carry the synthetic-preview disclaimer
+ok: MDD-24: JSON schema valid
+ok: MDD-24: schemaVersion is migrationdrill.report/v1
+ok: MDD-24: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-24: impactStatus RELATIONSHIP_BREAK matches expected RELATIONSHIP_BREAK
+ok: MDD-24: witness ids ["sessions:session_001"] match expected ["sessions:session_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-24: transactionOpenAfterError false matches expected false
+ok: MDD-24: report JSON contains no full migration SQL text (hash only)
+ok: MDD-24: limitations carry the synthetic-preview disclaimer
+ok: MDD-25: JSON schema valid
+ok: MDD-25: schemaVersion is migrationdrill.report/v1
+ok: MDD-25: executionStatus FAILED matches expected FAILED
+ok: MDD-25: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-25: witness ids ["sessions:session_001"] match expected ["sessions:session_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-25: transactionOpenAfterError false matches expected false
+ok: MDD-25: report JSON contains no full migration SQL text (hash only)
+ok: MDD-25: limitations carry the synthetic-preview disclaimer
+ok: MDD-26: JSON schema valid
+ok: MDD-26: schemaVersion is migrationdrill.report/v1
+ok: MDD-26: executionStatus FAILED matches expected FAILED
+ok: MDD-26: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-26: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-26: transactionOpenAfterError true matches expected true
+ok: MDD-26: report JSON contains no full migration SQL text (hash only)
+ok: MDD-26: limitations carry the synthetic-preview disclaimer
+ok: MDD-26: uncommitted-preview report is labelled with a preview: limitation
+ok: MDD-27: JSON schema valid
+ok: MDD-27: schemaVersion is migrationdrill.report/v1
+ok: MDD-27: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-27: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-27: witness ids ["users:user_001","sessions:session_001"] match expected ["users:user_001","sessions:session_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-27: transactionOpenAfterError false matches expected false
+ok: MDD-27: report JSON contains no full migration SQL text (hash only)
+ok: MDD-27: limitations carry the synthetic-preview disclaimer
+ok: MDD-28: JSON schema valid
+ok: MDD-28: schemaVersion is migrationdrill.report/v1
+ok: MDD-28: executionStatus FAILED matches expected FAILED
+ok: MDD-28: impactStatus DATA_LOSS matches expected DATA_LOSS
+ok: MDD-28: witness ids ["users:user_001"] match expected ["users:user_001"] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-28: transactionOpenAfterError false matches expected false
+ok: MDD-28: report JSON contains no full migration SQL text (hash only)
+ok: MDD-28: limitations carry the synthetic-preview disclaimer
+ok: MDD-29: JSON schema valid
+ok: MDD-29: schemaVersion is migrationdrill.report/v1
+ok: MDD-29: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-29: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-29: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-29: transactionOpenAfterError false matches expected false
+ok: MDD-29: report JSON contains no full migration SQL text (hash only)
+ok: MDD-29: limitations carry the synthetic-preview disclaimer
+ok: MDD-30: JSON schema valid
+ok: MDD-30: schemaVersion is migrationdrill.report/v1
+ok: MDD-30: executionStatus SUCCEEDED matches expected SUCCEEDED
+ok: MDD-30: impactStatus NO_KNOWN_DAMAGE matches expected NO_KNOWN_DAMAGE
+ok: MDD-30: witness ids [] match expected [] (deduped by id: a UNIQUE pair shares one PK, MDD-09)
+ok: MDD-30: transactionOpenAfterError false matches expected false
+ok: MDD-30: report JSON contains no full migration SQL text (hash only)
+ok: MDD-30: limitations carry the synthetic-preview disclaimer
+
+PASS: 243 checks passed (30 golden reports, JSON schema valid, oracle对照 passed)
+verify:report-schema EXIT=0

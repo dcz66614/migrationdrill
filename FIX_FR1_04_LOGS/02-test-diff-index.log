@@ -1,0 +1,17 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+ [32m✓[39m tests/unit/index-diff.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+[90mstderr[2m | tests/unit/diff.test.ts[2m > [22m[2mgolden oracle: T007 diff over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-05': diff matches oracle
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/diff.test.ts[2m > [22m[2mgolden oracle: T007 diff over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-20': diff matches oracle
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/diff.test.ts [2m([22m[2m53 tests[22m[2m)[22m[33m 617[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m67 passed[39m[22m[90m (67)[39m
+[2m   Start at [22m 02:49:30
+[2m   Duration [22m 1.91s[2m (transform 1.09s, setup 0ms, import 1.25s, tests 661ms, environment 0ms)[22m
+

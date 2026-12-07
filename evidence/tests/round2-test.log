@@ -1,0 +1,308 @@
+
+> migrationdrill@0.1.0 test
+> npm run test:contracts && npm run test:fixtures:base && npm run test:fixtures && npm run test:snapshot && npm run test:diff && npm run test:index-diff && npm run test:relationships && npm run test:invariants && npm run test:witness && npm run test:witness:determinism && npm run test:report && npm run test:sql-runner && npm run test:partial-failure && npm run test:ui && npm run test:worker && npm run test:s0
+
+
+> migrationdrill@0.1.0 test:contracts
+> vitest run tests/unit/contracts.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+ [32m✓[39m tests/unit/contracts.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m20 passed[39m[22m[90m (20)[39m
+[2m   Start at [22m 23:49:22
+[2m   Duration [22m 321ms[2m (transform 90ms, setup 0ms, import 113ms, tests 13ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:fixtures:base
+> vitest run tests/unit/fixtures-base.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mseed repeatability and 10x initialisation determinism[2m > [22m[2m'BASE-CASCADE': same seed SQL in a fresh DB gives the same rows every time
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = INSERT INTO users (id, email) VALUES ('user_001', 'demo@example.invalid');
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mseed repeatability and 10x initialisation determinism[2m > [22m[2m'BASE-RESTRICT': same seed SQL in a fresh DB gives the same rows every time
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = INSERT INTO users (id, email) VALUES ('user_001', 'demo@example.invalid');
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mseed repeatability and 10x initialisation determinism[2m > [22m[2m'BASE-SET-NULL': same seed SQL in a fresh DB gives the same rows every time
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = INSERT INTO users (id, email) VALUES ('user_001', 'demo@example.invalid');
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mseed repeatability and 10x initialisation determinism[2m > [22m[2m'BASE-MANY-TO-MANY': same seed SQL in a fresh DB gives the same rows every time
+[22m[39msqlite3_step() rc= [33m1555[39m SQLITE_CONSTRAINT_PRIMARYKEY SQL = INSERT INTO organizations (id, name) VALUES ('org_001', 'Fictional Org One');
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mdeclared ON DELETE actions behave as contracted[2m > [22m[2mRESTRICT: deleting user_001 fails and leaves every row untouched
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001';
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mdeclared ON DELETE actions behave as contracted[2m > [22m[2mmany-to-many: composite PK rejects a duplicate pair; user delete cascades memberships only
+[22m[39msqlite3_step() rc= [33m1555[39m SQLITE_CONSTRAINT_PRIMARYKEY SQL = INSERT INTO members (org_id, user_id, role) VALUES ('org_001', 'user_001', 'member');
+
+ [32m✓[39m tests/unit/fixtures-base.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 330[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 23:49:23
+[2m   Duration [22m 971ms[2m (transform 332ms, setup 0ms, import 417ms, tests 330ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:fixtures
+> vitest run tests/unit/fixtures.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/fixtures.test.ts[2m > [22m[2mgolden oracle: live WASM run matches the hand-computed expected.json[2m > [22m[2m'MDD-05': 'FAILED' / 'NO_KNOWN_DAMAGE'
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/fixtures.test.ts[2m > [22m[2mgolden oracle: live WASM run matches the hand-computed expected.json[2m > [22m[2m'MDD-20': 'FAILED' / 'NO_KNOWN_DAMAGE'
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/fixtures.test.ts [2m([22m[2m66 tests[22m[2m)[22m[33m 470[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m66 passed[39m[22m[90m (66)[39m
+[2m   Start at [22m 23:49:24
+[2m   Duration [22m 1.13s[2m (transform 367ms, setup 0ms, import 454ms, tests 470ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:snapshot
+> vitest run tests/unit/snapshot.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+ [32m✓[39m tests/unit/snapshot.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 23:49:26
+[2m   Duration [22m 327ms[2m (transform 68ms, setup 0ms, import 90ms, tests 12ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:diff
+> vitest run tests/unit/diff.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/diff.test.ts[2m > [22m[2mgolden oracle: T007 diff over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-05': diff matches oracle
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/diff.test.ts[2m > [22m[2mgolden oracle: T007 diff over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-20': diff matches oracle
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/diff.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 552[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m48 passed[39m[22m[90m (48)[39m
+[2m   Start at [22m 23:49:27
+[2m   Duration [22m 1.50s[2m (transform 517ms, setup 0ms, import 682ms, tests 552ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:index-diff
+> vitest run tests/unit/index-diff.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+ [32m✓[39m tests/unit/index-diff.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 23:49:29
+[2m   Duration [22m 443ms[2m (transform 178ms, setup 0ms, import 206ms, tests 16ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:relationships
+> vitest run tests/unit/relationship-check.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/relationship-check.test.ts[2m > [22m[2mgolden oracle: T008 relationship check over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-05': relationship check matches oracle
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/relationship-check.test.ts[2m > [22m[2mgolden oracle: T008 relationship check over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-20': relationship check matches oracle
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/relationship-check.test.ts[2m > [22m[2mgolden oracle: T008 relationship check over the real runner matches expected.json (30/30)[2m > [22m[2mtotals across 30 fixtures: 3 contract orphans, 4 foreign_key_check violations
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+sqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/relationship-check.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 692[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+[2m   Start at [22m 23:49:30
+[2m   Duration [22m 1.56s[2m (transform 501ms, setup 0ms, import 640ms, tests 692ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:invariants
+> vitest run tests/unit/invariant-check.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/invariant-check.test.ts[2m > [22m[2mgolden oracle: T008 invariant check over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-05': invariant check matches oracle
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/invariant-check.test.ts[2m > [22m[2mgolden oracle: T008 invariant check over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-20': invariant check matches oracle
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/invariant-check.test.ts[2m > [22m[2mgolden oracle: T008 invariant check over the real runner matches expected.json (30/30)[2m > [22m[2mfixed-constraint hit rate is 100%: 46/46 invariant cases match the hand-computed oracle
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+sqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/invariant-check.test.ts[2m > [22m[2mgolden oracle: T008 invariant check over the real runner matches expected.json (30/30)[2m > [22m[2mMDD-20: pre-existing duplicate is recorded, not reported as a regression
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/invariant-check.test.ts [2m([22m[2m50 tests[22m[2m)[22m[33m 740[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m50 passed[39m[22m[90m (50)[39m
+[2m   Start at [22m 23:49:33
+[2m   Duration [22m 1.57s[2m (transform 464ms, setup 0ms, import 564ms, tests 740ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:witness
+> vitest run tests/unit/witness.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/witness.test.ts[2m > [22m[2mgolden oracle: T009 witness extraction over the real runner matches expectedWitnessIds (30/30)[2m > [22m[2m'MDD-05': witness ids match expectedWitnessIds
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/witness.test.ts[2m > [22m[2mgolden oracle: T009 witness extraction over the real runner matches expectedWitnessIds (30/30)[2m > [22m[2m'MDD-20': witness ids match expectedWitnessIds
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/witness.test.ts[2m > [22m[2mgolden oracle: T009 witness extraction over the real runner matches expectedWitnessIds (30/30)[2m > [22m[2mper-type hit rates: every defined witness type is 100% golden PASS
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+sqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/witness.test.ts [2m([22m[2m53 tests[22m[2m)[22m[33m 698[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m53 passed[39m[22m[90m (53)[39m
+[2m   Start at [22m 23:49:35
+[2m   Duration [22m 1.58s[2m (transform 566ms, setup 0ms, import 680ms, tests 698ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:witness:determinism
+> vitest run tests/unit/witness-determinism.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/witness-determinism.test.ts[2m > [22m[2mwitness determinism — real runner, 30/30 fixtures run twice[2m > [22m[2m'MDD-05': two independent real runs give identical witnesses
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/witness-determinism.test.ts[2m > [22m[2mwitness determinism — real runner, 30/30 fixtures run twice[2m > [22m[2m'MDD-05': two independent real runs give identical witnesses
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/witness-determinism.test.ts[2m > [22m[2mwitness determinism — real runner, 30/30 fixtures run twice[2m > [22m[2m'MDD-20': two independent real runs give identical witnesses
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/witness-determinism.test.ts[2m > [22m[2mwitness determinism — real runner, 30/30 fixtures run twice[2m > [22m[2m'MDD-20': two independent real runs give identical witnesses
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/witness-determinism.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 724[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 23:49:37
+[2m   Duration [22m 1.50s[2m (transform 477ms, setup 0ms, import 576ms, tests 724ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:report
+> vitest run tests/unit/report.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/report.test.ts
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/report.test.ts
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/report.test.ts [2m([22m[2m47 tests[22m[2m)[22m[33m 686[2mms[22m[39m
+     [33m[2m✓[22m[39m the full MDD-01 pipeline run 100 times yields identical findings/witnesses [33m 639[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m47 passed[39m[22m[90m (47)[39m
+[2m   Start at [22m 23:49:39
+[2m   Duration [22m 2.09s[2m (transform 563ms, setup 0ms, import 1.20s, tests 686ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:sql-runner
+> vitest run --config tests/integration/vitest.sql-runner.config.ts tests/integration/sql-runner.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mgolden oracle: all 30 fixtures through runMigration[2m > [22m[2m'MDD-05': 'FAILED' / 'NO_KNOWN_DAMAGE'
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mgolden oracle: all 30 fixtures through runMigration[2m > [22m[2m'MDD-20': 'FAILED' / 'NO_KNOWN_DAMAGE'
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mtimeout and cancellation fail closed to INCOMPLETE[2m > [22m[2mrun timeout interrupts the statement: INCOMPLETE, never NO_KNOWN_DAMAGE
+[22m[39msqlite3_step() rc= [33m9[39m SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 50000000) SELECT COUNT(*) FROM c
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mtimeout and cancellation fail closed to INCOMPLETE[2m > [22m[2mcancel token trips mid-run: INCOMPLETE with cancelled=true
+[22m[39msqlite3_step() rc= [33m9[39m SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 50000000) SELECT COUNT(*) FROM c
+
+ [32m✓[39m tests/integration/sql-runner.test.ts [2m([22m[2m62 tests[22m[2m)[22m[33m 768[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m62 passed[39m[22m[90m (62)[39m
+[2m   Start at [22m 23:49:42
+[2m   Duration [22m 1.53s[2m (transform 441ms, setup 0ms, import 560ms, tests 768ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:partial-failure
+> vitest run --config tests/integration/vitest.sql-runner.config.ts tests/integration/partial-failure.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+sqlite3_step() rc= 9 SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 50000000) SELECT COUNT(*) FROM c
+ [31m❯[39m tests/integration/partial-failure.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 868[2mms[22m[39m
+     [32m✓[39m book example verbatim: committed side effects stay observable[32m 108[2mms[22m[39m
+     [32m✓[39m MDD-25 full log: earlier deletes commit, later failure does not undo them[32m 20[2mms[22m[39m
+     [32m✓[39m book example verbatim: transaction stays open, preview is uncommitted[32m 8[2mms[22m[39m
+     [32m✓[39m MDD-26 full log: failure-time preview vs committed state[32m 60[2mms[22m[39m
+[31m     [31m×[31m CANCEL during a running query: worker destroyed, run INCOMPLETE[39m[33m 669[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/partial-failure.test.ts[2m > [22mmid-run cancellation from another thread (T003 legacy item)[2m > [22mCANCEL during a running query: worker destroyed, run INCOMPLETE
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/integration/partial-failure.test.ts:[2m360:26[22m[39m
+    [90m358|[39m         [90m// the run is recorded INCOMPLETE, not "no damage".[39m
+    [90m359|[39m         [35mconst[39m exitCode [33m=[39m [35mawait[39m worker[33m.[39m[34mterminate[39m()[33m;[39m
+    [90m360|[39m         [34mexpect[39m(exitCode)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m361|[39m       } [35mfinally[39m {
+    [90m362|[39m         [35mawait[39m worker[33m.[39m[34mterminate[39m()[33m.[39m[35mcatch[39m(() [33m=>[39m undefined)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 23:49:44
+[2m   Duration [22m 1.61s[2m (transform 411ms, setup 0ms, import 509ms, tests 868ms, environment 0ms)[22m
+

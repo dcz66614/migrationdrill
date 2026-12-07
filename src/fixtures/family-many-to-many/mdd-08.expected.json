@@ -1,0 +1,31 @@
+{
+  "fixtureId": "MDD-08",
+  "family": "many_to_many",
+  "risk": "risk",
+  "title": "Destructive change first, re-created parent loses a member (Prisma #29968 analogy)",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "MIXED",
+  "expectedWitnessIds": [
+    "users:user_002",
+    "members:org_001,user_002"
+  ],
+  "rowCountsBefore": {
+    "members": 3,
+    "organizations": 2,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "members": 3,
+    "organizations": 2,
+    "users": 1
+  },
+  "rowsDeleted": 1,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 1,
+  "orphanReferences": 1,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "SQLite analogy of Prisma issue #29968: the parent table is dropped and re-created with only one of two users, so user_002 is lost (DATA_LOSS) and its membership row is orphaned (RELATIONSHIP_BREAK) => MIXED. The original issue is PostgreSQL 17, NOT a SQLite reproduction."
+}

@@ -1,0 +1,1103 @@
+
+> migrationdrill@0.1.0 verify:fixtures
+> node scripts/verify_fixtures.mjs
+
+ok: manifest imports and spreads CASCADE_FIXTURES
+ok: manifest imports and spreads MANY_TO_MANY_FIXTURES
+ok: manifest imports and spreads REBUILD_FIXTURES
+ok: manifest imports and spreads CONSTRAINTS_FIXTURES
+ok: manifest imports and spreads TRANSACTIONS_FIXTURES
+ok: manifest still registers base template CASCADE_TEMPLATE
+ok: manifest still registers base template RESTRICT_TEMPLATE
+ok: manifest still registers base template SET_NULL_TEMPLATE
+ok: manifest still registers base template MANY_TO_MANY_TEMPLATE
+ok: manifest exports FORMAL_FIXTURES
+ok: FIXTURE_MANIFEST = base templates + formal scenarios
+ok: MDD-01: fixture file exists in exactly one family dir
+ok: MDD-01: sibling .expected.json exists
+ok: MDD-01: ts fixtureId matches
+ok: MDD-01: ts family is cascade
+ok: MDD-01: expected.json fixtureId matches
+ok: MDD-01: expected.json family matches
+ok: MDD-01: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-01: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-01: expectedWitnessIds agree (ts vs json)
+ok: MDD-01: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-01: expectedImpact is a frozen ImpactStatus
+ok: MDD-01: risk/safe label matches expectedImpact
+ok: MDD-01: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-01: seed rows 7 <= 2000 (FR-14)
+ok: MDD-01: rowCountsBefore are non-negative integers
+ok: MDD-01: rowCountsAfter are non-negative integers
+ok: MDD-01: rowsDeleted is a non-negative integer
+ok: MDD-01: rowsInserted is a non-negative integer
+ok: MDD-01: rowsChanged is a non-negative integer
+ok: MDD-01: foreignKeyViolations is a non-negative integer
+ok: MDD-01: orphanReferences is a non-negative integer
+ok: MDD-01: transactionOpenAfterError is boolean
+ok: MDD-01: expected.json carries a hand-computation note
+ok: MDD-01: no real email domains in SQL
+ok: MDD-01: no example.com addresses (only .example.invalid)
+ok: MDD-01: seed emails (if any) use .example.invalid
+ok: MDD-01: migrationSql is non-empty
+ok: MDD-01: schemaSql is non-empty
+ok: MDD-01: INV-01 table users exists in schema
+ok: MDD-01: INV-01 column users.email exists in schema
+ok: MDD-01: INV-02 table sessions exists in schema
+ok: MDD-01: INV-02 column sessions.user_id exists in schema
+ok: MDD-01: contract child table sessions exists in schema
+ok: MDD-01: contract child column sessions.user_id exists in schema
+ok: MDD-01: contract parent table users exists in schema
+ok: MDD-01: contract parent column users.id exists in schema
+ok: MDD-01: contract child table accounts exists in schema
+ok: MDD-01: contract child column accounts.user_id exists in schema
+ok: MDD-01: contract parent table users exists in schema
+ok: MDD-01: contract parent column users.id exists in schema
+ok: MDD-02: fixture file exists in exactly one family dir
+ok: MDD-02: sibling .expected.json exists
+ok: MDD-02: ts fixtureId matches
+ok: MDD-02: ts family is cascade
+ok: MDD-02: expected.json fixtureId matches
+ok: MDD-02: expected.json family matches
+ok: MDD-02: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-02: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-02: expectedWitnessIds agree (ts vs json)
+ok: MDD-02: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-02: expectedImpact is a frozen ImpactStatus
+ok: MDD-02: risk/safe label matches expectedImpact
+ok: MDD-02: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-02: seed rows 7 <= 2000 (FR-14)
+ok: MDD-02: rowCountsBefore are non-negative integers
+ok: MDD-02: rowCountsAfter are non-negative integers
+ok: MDD-02: rowsDeleted is a non-negative integer
+ok: MDD-02: rowsInserted is a non-negative integer
+ok: MDD-02: rowsChanged is a non-negative integer
+ok: MDD-02: foreignKeyViolations is a non-negative integer
+ok: MDD-02: orphanReferences is a non-negative integer
+ok: MDD-02: transactionOpenAfterError is boolean
+ok: MDD-02: expected.json carries a hand-computation note
+ok: MDD-02: no real email domains in SQL
+ok: MDD-02: no example.com addresses (only .example.invalid)
+ok: MDD-02: seed emails (if any) use .example.invalid
+ok: MDD-02: migrationSql is non-empty
+ok: MDD-02: schemaSql is non-empty
+ok: MDD-02: INV-01 table users exists in schema
+ok: MDD-02: INV-01 column users.email exists in schema
+ok: MDD-02: INV-02 table sessions exists in schema
+ok: MDD-02: INV-02 column sessions.user_id exists in schema
+ok: MDD-02: contract child table sessions exists in schema
+ok: MDD-02: contract child column sessions.user_id exists in schema
+ok: MDD-02: contract parent table users exists in schema
+ok: MDD-02: contract parent column users.id exists in schema
+ok: MDD-02: contract child table accounts exists in schema
+ok: MDD-02: contract child column accounts.user_id exists in schema
+ok: MDD-02: contract parent table users exists in schema
+ok: MDD-02: contract parent column users.id exists in schema
+ok: MDD-03: fixture file exists in exactly one family dir
+ok: MDD-03: sibling .expected.json exists
+ok: MDD-03: ts fixtureId matches
+ok: MDD-03: ts family is cascade
+ok: MDD-03: expected.json fixtureId matches
+ok: MDD-03: expected.json family matches
+ok: MDD-03: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-03: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-03: expectedWitnessIds agree (ts vs json)
+ok: MDD-03: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-03: expectedImpact is a frozen ImpactStatus
+ok: MDD-03: risk/safe label matches expectedImpact
+ok: MDD-03: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-03: seed rows 7 <= 2000 (FR-14)
+ok: MDD-03: rowCountsBefore are non-negative integers
+ok: MDD-03: rowCountsAfter are non-negative integers
+ok: MDD-03: rowsDeleted is a non-negative integer
+ok: MDD-03: rowsInserted is a non-negative integer
+ok: MDD-03: rowsChanged is a non-negative integer
+ok: MDD-03: foreignKeyViolations is a non-negative integer
+ok: MDD-03: orphanReferences is a non-negative integer
+ok: MDD-03: transactionOpenAfterError is boolean
+ok: MDD-03: expected.json carries a hand-computation note
+ok: MDD-03: no real email domains in SQL
+ok: MDD-03: no example.com addresses (only .example.invalid)
+ok: MDD-03: seed emails (if any) use .example.invalid
+ok: MDD-03: migrationSql is non-empty
+ok: MDD-03: schemaSql is non-empty
+ok: MDD-03: INV-01 table users exists in schema
+ok: MDD-03: INV-01 column users.email exists in schema
+ok: MDD-03: INV-02 table sessions exists in schema
+ok: MDD-03: INV-02 column sessions.user_id exists in schema
+ok: MDD-03: contract child table sessions exists in schema
+ok: MDD-03: contract child column sessions.user_id exists in schema
+ok: MDD-03: contract parent table users exists in schema
+ok: MDD-03: contract parent column users.id exists in schema
+ok: MDD-03: contract child table accounts exists in schema
+ok: MDD-03: contract child column accounts.user_id exists in schema
+ok: MDD-03: contract parent table users exists in schema
+ok: MDD-03: contract parent column users.id exists in schema
+ok: MDD-04: fixture file exists in exactly one family dir
+ok: MDD-04: sibling .expected.json exists
+ok: MDD-04: ts fixtureId matches
+ok: MDD-04: ts family is cascade
+ok: MDD-04: expected.json fixtureId matches
+ok: MDD-04: expected.json family matches
+ok: MDD-04: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-04: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-04: expectedWitnessIds agree (ts vs json)
+ok: MDD-04: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-04: expectedImpact is a frozen ImpactStatus
+ok: MDD-04: risk/safe label matches expectedImpact
+ok: MDD-04: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-04: seed rows 7 <= 2000 (FR-14)
+ok: MDD-04: rowCountsBefore are non-negative integers
+ok: MDD-04: rowCountsAfter are non-negative integers
+ok: MDD-04: rowsDeleted is a non-negative integer
+ok: MDD-04: rowsInserted is a non-negative integer
+ok: MDD-04: rowsChanged is a non-negative integer
+ok: MDD-04: foreignKeyViolations is a non-negative integer
+ok: MDD-04: orphanReferences is a non-negative integer
+ok: MDD-04: transactionOpenAfterError is boolean
+ok: MDD-04: expected.json carries a hand-computation note
+ok: MDD-04: no real email domains in SQL
+ok: MDD-04: no example.com addresses (only .example.invalid)
+ok: MDD-04: seed emails (if any) use .example.invalid
+ok: MDD-04: migrationSql is non-empty
+ok: MDD-04: schemaSql is non-empty
+ok: MDD-04: INV-01 table users exists in schema
+ok: MDD-04: INV-01 column users.email exists in schema
+ok: MDD-04: INV-02 table sessions exists in schema
+ok: MDD-04: INV-02 column sessions.user_id exists in schema
+ok: MDD-04: contract child table sessions exists in schema
+ok: MDD-04: contract child column sessions.user_id exists in schema
+ok: MDD-04: contract parent table users exists in schema
+ok: MDD-04: contract parent column users.id exists in schema
+ok: MDD-04: contract child table accounts exists in schema
+ok: MDD-04: contract child column accounts.user_id exists in schema
+ok: MDD-04: contract parent table users exists in schema
+ok: MDD-04: contract parent column users.id exists in schema
+ok: MDD-05: fixture file exists in exactly one family dir
+ok: MDD-05: sibling .expected.json exists
+ok: MDD-05: ts fixtureId matches
+ok: MDD-05: ts family is cascade
+ok: MDD-05: expected.json fixtureId matches
+ok: MDD-05: expected.json family matches
+ok: MDD-05: expectedExecution agrees (ts vs json: FAILED)
+ok: MDD-05: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-05: expectedWitnessIds agree (ts vs json)
+ok: MDD-05: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-05: expectedImpact is a frozen ImpactStatus
+ok: MDD-05: risk/safe label matches expectedImpact
+ok: MDD-05: seed INSERT count (4) equals rowCountsBefore total (4)
+ok: MDD-05: seed rows 4 <= 2000 (FR-14)
+ok: MDD-05: rowCountsBefore are non-negative integers
+ok: MDD-05: rowCountsAfter are non-negative integers
+ok: MDD-05: rowsDeleted is a non-negative integer
+ok: MDD-05: rowsInserted is a non-negative integer
+ok: MDD-05: rowsChanged is a non-negative integer
+ok: MDD-05: foreignKeyViolations is a non-negative integer
+ok: MDD-05: orphanReferences is a non-negative integer
+ok: MDD-05: transactionOpenAfterError is boolean
+ok: MDD-05: expected.json carries a hand-computation note
+ok: MDD-05: no real email domains in SQL
+ok: MDD-05: no example.com addresses (only .example.invalid)
+ok: MDD-05: seed emails (if any) use .example.invalid
+ok: MDD-05: migrationSql is non-empty
+ok: MDD-05: schemaSql is non-empty
+ok: MDD-05: INV-01 table users exists in schema
+ok: MDD-05: INV-01 column users.email exists in schema
+ok: MDD-05: INV-02 table accounts exists in schema
+ok: MDD-05: INV-02 column accounts.user_id exists in schema
+ok: MDD-05: contract child table accounts exists in schema
+ok: MDD-05: contract child column accounts.user_id exists in schema
+ok: MDD-05: contract parent table users exists in schema
+ok: MDD-05: contract parent column users.id exists in schema
+ok: MDD-06: fixture file exists in exactly one family dir
+ok: MDD-06: sibling .expected.json exists
+ok: MDD-06: ts fixtureId matches
+ok: MDD-06: ts family is cascade
+ok: MDD-06: expected.json fixtureId matches
+ok: MDD-06: expected.json family matches
+ok: MDD-06: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-06: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-06: expectedWitnessIds agree (ts vs json)
+ok: MDD-06: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-06: expectedImpact is a frozen ImpactStatus
+ok: MDD-06: risk/safe label matches expectedImpact
+ok: MDD-06: seed INSERT count (8) equals rowCountsBefore total (8)
+ok: MDD-06: seed rows 8 <= 2000 (FR-14)
+ok: MDD-06: rowCountsBefore are non-negative integers
+ok: MDD-06: rowCountsAfter are non-negative integers
+ok: MDD-06: rowsDeleted is a non-negative integer
+ok: MDD-06: rowsInserted is a non-negative integer
+ok: MDD-06: rowsChanged is a non-negative integer
+ok: MDD-06: foreignKeyViolations is a non-negative integer
+ok: MDD-06: orphanReferences is a non-negative integer
+ok: MDD-06: transactionOpenAfterError is boolean
+ok: MDD-06: expected.json carries a hand-computation note
+ok: MDD-06: no real email domains in SQL
+ok: MDD-06: no example.com addresses (only .example.invalid)
+ok: MDD-06: seed emails (if any) use .example.invalid
+ok: MDD-06: migrationSql is non-empty
+ok: MDD-06: schemaSql is non-empty
+ok: MDD-06: INV-01 table users exists in schema
+ok: MDD-06: INV-01 column users.email exists in schema
+ok: MDD-06: INV-02 table sessions exists in schema
+ok: MDD-06: INV-02 column sessions.user_id exists in schema
+ok: MDD-06: contract child table sessions exists in schema
+ok: MDD-06: contract child column sessions.user_id exists in schema
+ok: MDD-06: contract parent table users exists in schema
+ok: MDD-06: contract parent column users.id exists in schema
+ok: MDD-06: contract child table accounts exists in schema
+ok: MDD-06: contract child column accounts.user_id exists in schema
+ok: MDD-06: contract parent table users exists in schema
+ok: MDD-06: contract parent column users.id exists in schema
+ok: MDD-07: fixture file exists in exactly one family dir
+ok: MDD-07: sibling .expected.json exists
+ok: MDD-07: ts fixtureId matches
+ok: MDD-07: ts family is many_to_many
+ok: MDD-07: expected.json fixtureId matches
+ok: MDD-07: expected.json family matches
+ok: MDD-07: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-07: expectedImpact agrees (ts vs json: RELATIONSHIP_BREAK)
+ok: MDD-07: expectedWitnessIds agree (ts vs json)
+ok: MDD-07: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-07: expectedImpact is a frozen ImpactStatus
+ok: MDD-07: risk/safe label matches expectedImpact
+ok: MDD-07: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-07: seed rows 7 <= 2000 (FR-14)
+ok: MDD-07: rowCountsBefore are non-negative integers
+ok: MDD-07: rowCountsAfter are non-negative integers
+ok: MDD-07: rowsDeleted is a non-negative integer
+ok: MDD-07: rowsInserted is a non-negative integer
+ok: MDD-07: rowsChanged is a non-negative integer
+ok: MDD-07: foreignKeyViolations is a non-negative integer
+ok: MDD-07: orphanReferences is a non-negative integer
+ok: MDD-07: transactionOpenAfterError is boolean
+ok: MDD-07: expected.json carries a hand-computation note
+ok: MDD-07: no real email domains in SQL
+ok: MDD-07: no example.com addresses (only .example.invalid)
+ok: MDD-07: seed emails (if any) use .example.invalid
+ok: MDD-07: migrationSql is non-empty
+ok: MDD-07: schemaSql is non-empty
+ok: MDD-07: INV-01 table users exists in schema
+ok: MDD-07: INV-01 column users.email exists in schema
+ok: MDD-07: INV-02 table members exists in schema
+ok: MDD-07: INV-02 column members.role exists in schema
+ok: MDD-07: contract child table members exists in schema
+ok: MDD-07: contract child column members.org_id exists in schema
+ok: MDD-07: contract parent table organizations exists in schema
+ok: MDD-07: contract parent column organizations.id exists in schema
+ok: MDD-07: contract child table members exists in schema
+ok: MDD-07: contract child column members.user_id exists in schema
+ok: MDD-07: contract parent table users exists in schema
+ok: MDD-07: contract parent column users.id exists in schema
+ok: MDD-08: fixture file exists in exactly one family dir
+ok: MDD-08: sibling .expected.json exists
+ok: MDD-08: ts fixtureId matches
+ok: MDD-08: ts family is many_to_many
+ok: MDD-08: expected.json fixtureId matches
+ok: MDD-08: expected.json family matches
+ok: MDD-08: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-08: expectedImpact agrees (ts vs json: MIXED)
+ok: MDD-08: expectedWitnessIds agree (ts vs json)
+ok: MDD-08: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-08: expectedImpact is a frozen ImpactStatus
+ok: MDD-08: risk/safe label matches expectedImpact
+ok: MDD-08: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-08: seed rows 7 <= 2000 (FR-14)
+ok: MDD-08: rowCountsBefore are non-negative integers
+ok: MDD-08: rowCountsAfter are non-negative integers
+ok: MDD-08: rowsDeleted is a non-negative integer
+ok: MDD-08: rowsInserted is a non-negative integer
+ok: MDD-08: rowsChanged is a non-negative integer
+ok: MDD-08: foreignKeyViolations is a non-negative integer
+ok: MDD-08: orphanReferences is a non-negative integer
+ok: MDD-08: transactionOpenAfterError is boolean
+ok: MDD-08: expected.json carries a hand-computation note
+ok: MDD-08: no real email domains in SQL
+ok: MDD-08: no example.com addresses (only .example.invalid)
+ok: MDD-08: seed emails (if any) use .example.invalid
+ok: MDD-08: migrationSql is non-empty
+ok: MDD-08: schemaSql is non-empty
+ok: MDD-08: INV-01 table users exists in schema
+ok: MDD-08: INV-01 column users.email exists in schema
+ok: MDD-08: INV-02 table members exists in schema
+ok: MDD-08: INV-02 column members.role exists in schema
+ok: MDD-08: contract child table members exists in schema
+ok: MDD-08: contract child column members.org_id exists in schema
+ok: MDD-08: contract parent table organizations exists in schema
+ok: MDD-08: contract parent column organizations.id exists in schema
+ok: MDD-08: contract child table members exists in schema
+ok: MDD-08: contract child column members.user_id exists in schema
+ok: MDD-08: contract parent table users exists in schema
+ok: MDD-08: contract parent column users.id exists in schema
+ok: MDD-09: fixture file exists in exactly one family dir
+ok: MDD-09: sibling .expected.json exists
+ok: MDD-09: ts fixtureId matches
+ok: MDD-09: ts family is many_to_many
+ok: MDD-09: expected.json fixtureId matches
+ok: MDD-09: expected.json family matches
+ok: MDD-09: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-09: expectedImpact agrees (ts vs json: CONSTRAINT_REGRESSION)
+ok: MDD-09: expectedWitnessIds agree (ts vs json)
+ok: MDD-09: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-09: expectedImpact is a frozen ImpactStatus
+ok: MDD-09: risk/safe label matches expectedImpact
+ok: MDD-09: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-09: seed rows 7 <= 2000 (FR-14)
+ok: MDD-09: rowCountsBefore are non-negative integers
+ok: MDD-09: rowCountsAfter are non-negative integers
+ok: MDD-09: rowsDeleted is a non-negative integer
+ok: MDD-09: rowsInserted is a non-negative integer
+ok: MDD-09: rowsChanged is a non-negative integer
+ok: MDD-09: foreignKeyViolations is a non-negative integer
+ok: MDD-09: orphanReferences is a non-negative integer
+ok: MDD-09: transactionOpenAfterError is boolean
+ok: MDD-09: expected.json carries a hand-computation note
+ok: MDD-09: no real email domains in SQL
+ok: MDD-09: no example.com addresses (only .example.invalid)
+ok: MDD-09: seed emails (if any) use .example.invalid
+ok: MDD-09: migrationSql is non-empty
+ok: MDD-09: schemaSql is non-empty
+ok: MDD-09: INV-01 table users exists in schema
+ok: MDD-09: INV-01 column users.email exists in schema
+ok: MDD-09: INV-02 table members exists in schema
+ok: MDD-09: INV-02 column members.role exists in schema
+ok: MDD-09: INV-03 table members exists in schema
+ok: MDD-09: INV-03 column members.org_id exists in schema
+ok: MDD-09: INV-03 column members.user_id exists in schema
+ok: MDD-09: contract child table members exists in schema
+ok: MDD-09: contract child column members.org_id exists in schema
+ok: MDD-09: contract parent table organizations exists in schema
+ok: MDD-09: contract parent column organizations.id exists in schema
+ok: MDD-09: contract child table members exists in schema
+ok: MDD-09: contract child column members.user_id exists in schema
+ok: MDD-09: contract parent table users exists in schema
+ok: MDD-09: contract parent column users.id exists in schema
+ok: MDD-10: fixture file exists in exactly one family dir
+ok: MDD-10: sibling .expected.json exists
+ok: MDD-10: ts fixtureId matches
+ok: MDD-10: ts family is many_to_many
+ok: MDD-10: expected.json fixtureId matches
+ok: MDD-10: expected.json family matches
+ok: MDD-10: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-10: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-10: expectedWitnessIds agree (ts vs json)
+ok: MDD-10: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-10: expectedImpact is a frozen ImpactStatus
+ok: MDD-10: risk/safe label matches expectedImpact
+ok: MDD-10: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-10: seed rows 7 <= 2000 (FR-14)
+ok: MDD-10: rowCountsBefore are non-negative integers
+ok: MDD-10: rowCountsAfter are non-negative integers
+ok: MDD-10: rowsDeleted is a non-negative integer
+ok: MDD-10: rowsInserted is a non-negative integer
+ok: MDD-10: rowsChanged is a non-negative integer
+ok: MDD-10: foreignKeyViolations is a non-negative integer
+ok: MDD-10: orphanReferences is a non-negative integer
+ok: MDD-10: transactionOpenAfterError is boolean
+ok: MDD-10: expected.json carries a hand-computation note
+ok: MDD-10: no real email domains in SQL
+ok: MDD-10: no example.com addresses (only .example.invalid)
+ok: MDD-10: seed emails (if any) use .example.invalid
+ok: MDD-10: migrationSql is non-empty
+ok: MDD-10: schemaSql is non-empty
+ok: MDD-10: INV-01 table users exists in schema
+ok: MDD-10: INV-01 column users.email exists in schema
+ok: MDD-10: INV-02 table members exists in schema
+ok: MDD-10: INV-02 column members.role exists in schema
+ok: MDD-10: contract child table members exists in schema
+ok: MDD-10: contract child column members.org_id exists in schema
+ok: MDD-10: contract parent table organizations exists in schema
+ok: MDD-10: contract parent column organizations.id exists in schema
+ok: MDD-10: contract child table members exists in schema
+ok: MDD-10: contract child column members.user_id exists in schema
+ok: MDD-10: contract parent table users exists in schema
+ok: MDD-10: contract parent column users.id exists in schema
+ok: MDD-11: fixture file exists in exactly one family dir
+ok: MDD-11: sibling .expected.json exists
+ok: MDD-11: ts fixtureId matches
+ok: MDD-11: ts family is many_to_many
+ok: MDD-11: expected.json fixtureId matches
+ok: MDD-11: expected.json family matches
+ok: MDD-11: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-11: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-11: expectedWitnessIds agree (ts vs json)
+ok: MDD-11: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-11: expectedImpact is a frozen ImpactStatus
+ok: MDD-11: risk/safe label matches expectedImpact
+ok: MDD-11: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-11: seed rows 7 <= 2000 (FR-14)
+ok: MDD-11: rowCountsBefore are non-negative integers
+ok: MDD-11: rowCountsAfter are non-negative integers
+ok: MDD-11: rowsDeleted is a non-negative integer
+ok: MDD-11: rowsInserted is a non-negative integer
+ok: MDD-11: rowsChanged is a non-negative integer
+ok: MDD-11: foreignKeyViolations is a non-negative integer
+ok: MDD-11: orphanReferences is a non-negative integer
+ok: MDD-11: transactionOpenAfterError is boolean
+ok: MDD-11: expected.json carries a hand-computation note
+ok: MDD-11: no real email domains in SQL
+ok: MDD-11: no example.com addresses (only .example.invalid)
+ok: MDD-11: seed emails (if any) use .example.invalid
+ok: MDD-11: migrationSql is non-empty
+ok: MDD-11: schemaSql is non-empty
+ok: MDD-11: INV-01 table users exists in schema
+ok: MDD-11: INV-01 column users.email exists in schema
+ok: MDD-11: INV-02 table members exists in schema
+ok: MDD-11: INV-02 column members.role exists in schema
+ok: MDD-11: contract child table members exists in schema
+ok: MDD-11: contract child column members.org_id exists in schema
+ok: MDD-11: contract parent table organizations exists in schema
+ok: MDD-11: contract parent column organizations.id exists in schema
+ok: MDD-11: contract child table members exists in schema
+ok: MDD-11: contract child column members.user_id exists in schema
+ok: MDD-11: contract parent table users exists in schema
+ok: MDD-11: contract parent column users.id exists in schema
+ok: MDD-12: fixture file exists in exactly one family dir
+ok: MDD-12: sibling .expected.json exists
+ok: MDD-12: ts fixtureId matches
+ok: MDD-12: ts family is many_to_many
+ok: MDD-12: expected.json fixtureId matches
+ok: MDD-12: expected.json family matches
+ok: MDD-12: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-12: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-12: expectedWitnessIds agree (ts vs json)
+ok: MDD-12: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-12: expectedImpact is a frozen ImpactStatus
+ok: MDD-12: risk/safe label matches expectedImpact
+ok: MDD-12: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-12: seed rows 7 <= 2000 (FR-14)
+ok: MDD-12: rowCountsBefore are non-negative integers
+ok: MDD-12: rowCountsAfter are non-negative integers
+ok: MDD-12: rowsDeleted is a non-negative integer
+ok: MDD-12: rowsInserted is a non-negative integer
+ok: MDD-12: rowsChanged is a non-negative integer
+ok: MDD-12: foreignKeyViolations is a non-negative integer
+ok: MDD-12: orphanReferences is a non-negative integer
+ok: MDD-12: transactionOpenAfterError is boolean
+ok: MDD-12: expected.json carries a hand-computation note
+ok: MDD-12: no real email domains in SQL
+ok: MDD-12: no example.com addresses (only .example.invalid)
+ok: MDD-12: seed emails (if any) use .example.invalid
+ok: MDD-12: migrationSql is non-empty
+ok: MDD-12: schemaSql is non-empty
+ok: MDD-12: INV-01 table users exists in schema
+ok: MDD-12: INV-01 column users.email exists in schema
+ok: MDD-12: INV-02 table members exists in schema
+ok: MDD-12: INV-02 column members.role exists in schema
+ok: MDD-12: contract child table members exists in schema
+ok: MDD-12: contract child column members.org_id exists in schema
+ok: MDD-12: contract parent table organizations exists in schema
+ok: MDD-12: contract parent column organizations.id exists in schema
+ok: MDD-12: contract child table members exists in schema
+ok: MDD-12: contract child column members.user_id exists in schema
+ok: MDD-12: contract parent table users exists in schema
+ok: MDD-12: contract parent column users.id exists in schema
+ok: MDD-13: fixture file exists in exactly one family dir
+ok: MDD-13: sibling .expected.json exists
+ok: MDD-13: ts fixtureId matches
+ok: MDD-13: ts family is rebuild
+ok: MDD-13: expected.json fixtureId matches
+ok: MDD-13: expected.json family matches
+ok: MDD-13: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-13: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-13: expectedWitnessIds agree (ts vs json)
+ok: MDD-13: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-13: expectedImpact is a frozen ImpactStatus
+ok: MDD-13: risk/safe label matches expectedImpact
+ok: MDD-13: seed INSERT count (3) equals rowCountsBefore total (3)
+ok: MDD-13: seed rows 3 <= 2000 (FR-14)
+ok: MDD-13: rowCountsBefore are non-negative integers
+ok: MDD-13: rowCountsAfter are non-negative integers
+ok: MDD-13: rowsDeleted is a non-negative integer
+ok: MDD-13: rowsInserted is a non-negative integer
+ok: MDD-13: rowsChanged is a non-negative integer
+ok: MDD-13: foreignKeyViolations is a non-negative integer
+ok: MDD-13: orphanReferences is a non-negative integer
+ok: MDD-13: transactionOpenAfterError is boolean
+ok: MDD-13: expected.json carries a hand-computation note
+ok: MDD-13: no real email domains in SQL
+ok: MDD-13: no example.com addresses (only .example.invalid)
+ok: MDD-13: seed emails (if any) use .example.invalid
+ok: MDD-13: migrationSql is non-empty
+ok: MDD-13: schemaSql is non-empty
+ok: MDD-13: INV-01 table profiles exists in schema
+ok: MDD-13: INV-01 column profiles.display_name exists in schema
+ok: MDD-14: fixture file exists in exactly one family dir
+ok: MDD-14: sibling .expected.json exists
+ok: MDD-14: ts fixtureId matches
+ok: MDD-14: ts family is rebuild
+ok: MDD-14: expected.json fixtureId matches
+ok: MDD-14: expected.json family matches
+ok: MDD-14: expectedExecution agrees (ts vs json: FAILED)
+ok: MDD-14: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-14: expectedWitnessIds agree (ts vs json)
+ok: MDD-14: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-14: expectedImpact is a frozen ImpactStatus
+ok: MDD-14: risk/safe label matches expectedImpact
+ok: MDD-14: seed INSERT count (3) equals rowCountsBefore total (3)
+ok: MDD-14: seed rows 3 <= 2000 (FR-14)
+ok: MDD-14: rowCountsBefore are non-negative integers
+ok: MDD-14: rowCountsAfter are non-negative integers
+ok: MDD-14: rowsDeleted is a non-negative integer
+ok: MDD-14: rowsInserted is a non-negative integer
+ok: MDD-14: rowsChanged is a non-negative integer
+ok: MDD-14: foreignKeyViolations is a non-negative integer
+ok: MDD-14: orphanReferences is a non-negative integer
+ok: MDD-14: transactionOpenAfterError is boolean
+ok: MDD-14: expected.json carries a hand-computation note
+ok: MDD-14: no real email domains in SQL
+ok: MDD-14: no example.com addresses (only .example.invalid)
+ok: MDD-14: seed emails (if any) use .example.invalid
+ok: MDD-14: migrationSql is non-empty
+ok: MDD-14: schemaSql is non-empty
+ok: MDD-14: INV-01 table legacy_items exists in schema
+ok: MDD-14: INV-01 column legacy_items.name exists in schema
+ok: MDD-15: fixture file exists in exactly one family dir
+ok: MDD-15: sibling .expected.json exists
+ok: MDD-15: ts fixtureId matches
+ok: MDD-15: ts family is rebuild
+ok: MDD-15: expected.json fixtureId matches
+ok: MDD-15: expected.json family matches
+ok: MDD-15: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-15: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-15: expectedWitnessIds agree (ts vs json)
+ok: MDD-15: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-15: expectedImpact is a frozen ImpactStatus
+ok: MDD-15: risk/safe label matches expectedImpact
+ok: MDD-15: seed INSERT count (2) equals rowCountsBefore total (2)
+ok: MDD-15: seed rows 2 <= 2000 (FR-14)
+ok: MDD-15: rowCountsBefore are non-negative integers
+ok: MDD-15: rowCountsAfter are non-negative integers
+ok: MDD-15: rowsDeleted is a non-negative integer
+ok: MDD-15: rowsInserted is a non-negative integer
+ok: MDD-15: rowsChanged is a non-negative integer
+ok: MDD-15: foreignKeyViolations is a non-negative integer
+ok: MDD-15: orphanReferences is a non-negative integer
+ok: MDD-15: transactionOpenAfterError is boolean
+ok: MDD-15: expected.json carries a hand-computation note
+ok: MDD-15: no real email domains in SQL
+ok: MDD-15: no example.com addresses (only .example.invalid)
+ok: MDD-15: seed emails (if any) use .example.invalid
+ok: MDD-15: migrationSql is non-empty
+ok: MDD-15: schemaSql is non-empty
+ok: MDD-15: INV-01 table users exists in schema
+ok: MDD-15: INV-01 column users.email exists in schema
+ok: MDD-16: fixture file exists in exactly one family dir
+ok: MDD-16: sibling .expected.json exists
+ok: MDD-16: ts fixtureId matches
+ok: MDD-16: ts family is rebuild
+ok: MDD-16: expected.json fixtureId matches
+ok: MDD-16: expected.json family matches
+ok: MDD-16: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-16: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-16: expectedWitnessIds agree (ts vs json)
+ok: MDD-16: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-16: expectedImpact is a frozen ImpactStatus
+ok: MDD-16: risk/safe label matches expectedImpact
+ok: MDD-16: seed INSERT count (3) equals rowCountsBefore total (3)
+ok: MDD-16: seed rows 3 <= 2000 (FR-14)
+ok: MDD-16: rowCountsBefore are non-negative integers
+ok: MDD-16: rowCountsAfter are non-negative integers
+ok: MDD-16: rowsDeleted is a non-negative integer
+ok: MDD-16: rowsInserted is a non-negative integer
+ok: MDD-16: rowsChanged is a non-negative integer
+ok: MDD-16: foreignKeyViolations is a non-negative integer
+ok: MDD-16: orphanReferences is a non-negative integer
+ok: MDD-16: transactionOpenAfterError is boolean
+ok: MDD-16: expected.json carries a hand-computation note
+ok: MDD-16: no real email domains in SQL
+ok: MDD-16: no example.com addresses (only .example.invalid)
+ok: MDD-16: seed emails (if any) use .example.invalid
+ok: MDD-16: migrationSql is non-empty
+ok: MDD-16: schemaSql is non-empty
+ok: MDD-16: INV-01 table items exists in schema
+ok: MDD-16: INV-01 column items.name exists in schema
+ok: MDD-17: fixture file exists in exactly one family dir
+ok: MDD-17: sibling .expected.json exists
+ok: MDD-17: ts fixtureId matches
+ok: MDD-17: ts family is rebuild
+ok: MDD-17: expected.json fixtureId matches
+ok: MDD-17: expected.json family matches
+ok: MDD-17: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-17: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-17: expectedWitnessIds agree (ts vs json)
+ok: MDD-17: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-17: expectedImpact is a frozen ImpactStatus
+ok: MDD-17: risk/safe label matches expectedImpact
+ok: MDD-17: seed INSERT count (2) equals rowCountsBefore total (2)
+ok: MDD-17: seed rows 2 <= 2000 (FR-14)
+ok: MDD-17: rowCountsBefore are non-negative integers
+ok: MDD-17: rowCountsAfter are non-negative integers
+ok: MDD-17: rowsDeleted is a non-negative integer
+ok: MDD-17: rowsInserted is a non-negative integer
+ok: MDD-17: rowsChanged is a non-negative integer
+ok: MDD-17: foreignKeyViolations is a non-negative integer
+ok: MDD-17: orphanReferences is a non-negative integer
+ok: MDD-17: transactionOpenAfterError is boolean
+ok: MDD-17: expected.json carries a hand-computation note
+ok: MDD-17: no real email domains in SQL
+ok: MDD-17: no example.com addresses (only .example.invalid)
+ok: MDD-17: seed emails (if any) use .example.invalid
+ok: MDD-17: migrationSql is non-empty
+ok: MDD-17: schemaSql is non-empty
+ok: MDD-17: INV-01 table users exists in schema
+ok: MDD-17: INV-01 column users.email exists in schema
+ok: MDD-18: fixture file exists in exactly one family dir
+ok: MDD-18: sibling .expected.json exists
+ok: MDD-18: ts fixtureId matches
+ok: MDD-18: ts family is rebuild
+ok: MDD-18: expected.json fixtureId matches
+ok: MDD-18: expected.json family matches
+ok: MDD-18: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-18: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-18: expectedWitnessIds agree (ts vs json)
+ok: MDD-18: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-18: expectedImpact is a frozen ImpactStatus
+ok: MDD-18: risk/safe label matches expectedImpact
+ok: MDD-18: seed INSERT count (3) equals rowCountsBefore total (3)
+ok: MDD-18: seed rows 3 <= 2000 (FR-14)
+ok: MDD-18: rowCountsBefore are non-negative integers
+ok: MDD-18: rowCountsAfter are non-negative integers
+ok: MDD-18: rowsDeleted is a non-negative integer
+ok: MDD-18: rowsInserted is a non-negative integer
+ok: MDD-18: rowsChanged is a non-negative integer
+ok: MDD-18: foreignKeyViolations is a non-negative integer
+ok: MDD-18: orphanReferences is a non-negative integer
+ok: MDD-18: transactionOpenAfterError is boolean
+ok: MDD-18: expected.json carries a hand-computation note
+ok: MDD-18: no real email domains in SQL
+ok: MDD-18: no example.com addresses (only .example.invalid)
+ok: MDD-18: seed emails (if any) use .example.invalid
+ok: MDD-18: migrationSql is non-empty
+ok: MDD-18: schemaSql is non-empty
+ok: MDD-18: INV-01 table scores exists in schema
+ok: MDD-18: INV-01 column scores.points exists in schema
+ok: MDD-19: fixture file exists in exactly one family dir
+ok: MDD-19: sibling .expected.json exists
+ok: MDD-19: ts fixtureId matches
+ok: MDD-19: ts family is constraints
+ok: MDD-19: expected.json fixtureId matches
+ok: MDD-19: expected.json family matches
+ok: MDD-19: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-19: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-19: expectedWitnessIds agree (ts vs json)
+ok: MDD-19: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-19: expectedImpact is a frozen ImpactStatus
+ok: MDD-19: risk/safe label matches expectedImpact
+ok: MDD-19: seed INSERT count (3) equals rowCountsBefore total (3)
+ok: MDD-19: seed rows 3 <= 2000 (FR-14)
+ok: MDD-19: rowCountsBefore are non-negative integers
+ok: MDD-19: rowCountsAfter are non-negative integers
+ok: MDD-19: rowsDeleted is a non-negative integer
+ok: MDD-19: rowsInserted is a non-negative integer
+ok: MDD-19: rowsChanged is a non-negative integer
+ok: MDD-19: foreignKeyViolations is a non-negative integer
+ok: MDD-19: orphanReferences is a non-negative integer
+ok: MDD-19: transactionOpenAfterError is boolean
+ok: MDD-19: expected.json carries a hand-computation note
+ok: MDD-19: no real email domains in SQL
+ok: MDD-19: no example.com addresses (only .example.invalid)
+ok: MDD-19: seed emails (if any) use .example.invalid
+ok: MDD-19: migrationSql is non-empty
+ok: MDD-19: schemaSql is non-empty
+ok: MDD-19: INV-01 table notes exists in schema
+ok: MDD-19: INV-01 column notes.body exists in schema
+ok: MDD-20: fixture file exists in exactly one family dir
+ok: MDD-20: sibling .expected.json exists
+ok: MDD-20: ts fixtureId matches
+ok: MDD-20: ts family is constraints
+ok: MDD-20: expected.json fixtureId matches
+ok: MDD-20: expected.json family matches
+ok: MDD-20: expectedExecution agrees (ts vs json: FAILED)
+ok: MDD-20: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-20: expectedWitnessIds agree (ts vs json)
+ok: MDD-20: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-20: expectedImpact is a frozen ImpactStatus
+ok: MDD-20: risk/safe label matches expectedImpact
+ok: MDD-20: seed INSERT count (3) equals rowCountsBefore total (3)
+ok: MDD-20: seed rows 3 <= 2000 (FR-14)
+ok: MDD-20: rowCountsBefore are non-negative integers
+ok: MDD-20: rowCountsAfter are non-negative integers
+ok: MDD-20: rowsDeleted is a non-negative integer
+ok: MDD-20: rowsInserted is a non-negative integer
+ok: MDD-20: rowsChanged is a non-negative integer
+ok: MDD-20: foreignKeyViolations is a non-negative integer
+ok: MDD-20: orphanReferences is a non-negative integer
+ok: MDD-20: transactionOpenAfterError is boolean
+ok: MDD-20: expected.json carries a hand-computation note
+ok: MDD-20: no real email domains in SQL
+ok: MDD-20: no example.com addresses (only .example.invalid)
+ok: MDD-20: seed emails (if any) use .example.invalid
+ok: MDD-20: migrationSql is non-empty
+ok: MDD-20: schemaSql is non-empty
+ok: MDD-20: INV-01 table contacts exists in schema
+ok: MDD-20: INV-01 column contacts.email exists in schema
+ok: MDD-21: fixture file exists in exactly one family dir
+ok: MDD-21: sibling .expected.json exists
+ok: MDD-21: ts fixtureId matches
+ok: MDD-21: ts family is constraints
+ok: MDD-21: expected.json fixtureId matches
+ok: MDD-21: expected.json family matches
+ok: MDD-21: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-21: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-21: expectedWitnessIds agree (ts vs json)
+ok: MDD-21: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-21: expectedImpact is a frozen ImpactStatus
+ok: MDD-21: risk/safe label matches expectedImpact
+ok: MDD-21: seed INSERT count (3) equals rowCountsBefore total (3)
+ok: MDD-21: seed rows 3 <= 2000 (FR-14)
+ok: MDD-21: rowCountsBefore are non-negative integers
+ok: MDD-21: rowCountsAfter are non-negative integers
+ok: MDD-21: rowsDeleted is a non-negative integer
+ok: MDD-21: rowsInserted is a non-negative integer
+ok: MDD-21: rowsChanged is a non-negative integer
+ok: MDD-21: foreignKeyViolations is a non-negative integer
+ok: MDD-21: orphanReferences is a non-negative integer
+ok: MDD-21: transactionOpenAfterError is boolean
+ok: MDD-21: expected.json carries a hand-computation note
+ok: MDD-21: no real email domains in SQL
+ok: MDD-21: no example.com addresses (only .example.invalid)
+ok: MDD-21: seed emails (if any) use .example.invalid
+ok: MDD-21: migrationSql is non-empty
+ok: MDD-21: schemaSql is non-empty
+ok: MDD-21: INV-01 table people exists in schema
+ok: MDD-21: INV-01 column people.age exists in schema
+ok: MDD-22: fixture file exists in exactly one family dir
+ok: MDD-22: sibling .expected.json exists
+ok: MDD-22: ts fixtureId matches
+ok: MDD-22: ts family is constraints
+ok: MDD-22: expected.json fixtureId matches
+ok: MDD-22: expected.json family matches
+ok: MDD-22: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-22: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-22: expectedWitnessIds agree (ts vs json)
+ok: MDD-22: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-22: expectedImpact is a frozen ImpactStatus
+ok: MDD-22: risk/safe label matches expectedImpact
+ok: MDD-22: seed INSERT count (3) equals rowCountsBefore total (3)
+ok: MDD-22: seed rows 3 <= 2000 (FR-14)
+ok: MDD-22: rowCountsBefore are non-negative integers
+ok: MDD-22: rowCountsAfter are non-negative integers
+ok: MDD-22: rowsDeleted is a non-negative integer
+ok: MDD-22: rowsInserted is a non-negative integer
+ok: MDD-22: rowsChanged is a non-negative integer
+ok: MDD-22: foreignKeyViolations is a non-negative integer
+ok: MDD-22: orphanReferences is a non-negative integer
+ok: MDD-22: transactionOpenAfterError is boolean
+ok: MDD-22: expected.json carries a hand-computation note
+ok: MDD-22: no real email domains in SQL
+ok: MDD-22: no example.com addresses (only .example.invalid)
+ok: MDD-22: seed emails (if any) use .example.invalid
+ok: MDD-22: migrationSql is non-empty
+ok: MDD-22: schemaSql is non-empty
+ok: MDD-22: INV-01 table notes exists in schema
+ok: MDD-22: INV-01 column notes.body exists in schema
+ok: MDD-23: fixture file exists in exactly one family dir
+ok: MDD-23: sibling .expected.json exists
+ok: MDD-23: ts fixtureId matches
+ok: MDD-23: ts family is constraints
+ok: MDD-23: expected.json fixtureId matches
+ok: MDD-23: expected.json family matches
+ok: MDD-23: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-23: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-23: expectedWitnessIds agree (ts vs json)
+ok: MDD-23: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-23: expectedImpact is a frozen ImpactStatus
+ok: MDD-23: risk/safe label matches expectedImpact
+ok: MDD-23: seed INSERT count (2) equals rowCountsBefore total (2)
+ok: MDD-23: seed rows 2 <= 2000 (FR-14)
+ok: MDD-23: rowCountsBefore are non-negative integers
+ok: MDD-23: rowCountsAfter are non-negative integers
+ok: MDD-23: rowsDeleted is a non-negative integer
+ok: MDD-23: rowsInserted is a non-negative integer
+ok: MDD-23: rowsChanged is a non-negative integer
+ok: MDD-23: foreignKeyViolations is a non-negative integer
+ok: MDD-23: orphanReferences is a non-negative integer
+ok: MDD-23: transactionOpenAfterError is boolean
+ok: MDD-23: expected.json carries a hand-computation note
+ok: MDD-23: no real email domains in SQL
+ok: MDD-23: no example.com addresses (only .example.invalid)
+ok: MDD-23: seed emails (if any) use .example.invalid
+ok: MDD-23: migrationSql is non-empty
+ok: MDD-23: schemaSql is non-empty
+ok: MDD-23: INV-01 table users exists in schema
+ok: MDD-23: INV-01 column users.email exists in schema
+ok: MDD-23: INV-02 table users exists in schema
+ok: MDD-23: INV-02 column users.age exists in schema
+ok: MDD-24: fixture file exists in exactly one family dir
+ok: MDD-24: sibling .expected.json exists
+ok: MDD-24: ts fixtureId matches
+ok: MDD-24: ts family is constraints
+ok: MDD-24: expected.json fixtureId matches
+ok: MDD-24: expected.json family matches
+ok: MDD-24: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-24: expectedImpact agrees (ts vs json: RELATIONSHIP_BREAK)
+ok: MDD-24: expectedWitnessIds agree (ts vs json)
+ok: MDD-24: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-24: expectedImpact is a frozen ImpactStatus
+ok: MDD-24: risk/safe label matches expectedImpact
+ok: MDD-24: seed INSERT count (7) equals rowCountsBefore total (7)
+ok: MDD-24: seed rows 7 <= 2000 (FR-14)
+ok: MDD-24: rowCountsBefore are non-negative integers
+ok: MDD-24: rowCountsAfter are non-negative integers
+ok: MDD-24: rowsDeleted is a non-negative integer
+ok: MDD-24: rowsInserted is a non-negative integer
+ok: MDD-24: rowsChanged is a non-negative integer
+ok: MDD-24: foreignKeyViolations is a non-negative integer
+ok: MDD-24: orphanReferences is a non-negative integer
+ok: MDD-24: transactionOpenAfterError is boolean
+ok: MDD-24: expected.json carries a hand-computation note
+ok: MDD-24: no real email domains in SQL
+ok: MDD-24: no example.com addresses (only .example.invalid)
+ok: MDD-24: seed emails (if any) use .example.invalid
+ok: MDD-24: migrationSql is non-empty
+ok: MDD-24: schemaSql is non-empty
+ok: MDD-24: INV-01 table users exists in schema
+ok: MDD-24: INV-01 column users.email exists in schema
+ok: MDD-24: INV-02 table sessions exists in schema
+ok: MDD-24: INV-02 column sessions.user_id exists in schema
+ok: MDD-24: contract child table sessions exists in schema
+ok: MDD-24: contract child column sessions.user_id exists in schema
+ok: MDD-24: contract parent table users exists in schema
+ok: MDD-24: contract parent column users.id exists in schema
+ok: MDD-24: contract child table accounts exists in schema
+ok: MDD-24: contract child column accounts.user_id exists in schema
+ok: MDD-24: contract parent table users exists in schema
+ok: MDD-24: contract parent column users.id exists in schema
+ok: MDD-25: fixture file exists in exactly one family dir
+ok: MDD-25: sibling .expected.json exists
+ok: MDD-25: ts fixtureId matches
+ok: MDD-25: ts family is transactions
+ok: MDD-25: expected.json fixtureId matches
+ok: MDD-25: expected.json family matches
+ok: MDD-25: expectedExecution agrees (ts vs json: FAILED)
+ok: MDD-25: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-25: expectedWitnessIds agree (ts vs json)
+ok: MDD-25: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-25: expectedImpact is a frozen ImpactStatus
+ok: MDD-25: risk/safe label matches expectedImpact
+ok: MDD-25: seed INSERT count (5) equals rowCountsBefore total (5)
+ok: MDD-25: seed rows 5 <= 2000 (FR-14)
+ok: MDD-25: rowCountsBefore are non-negative integers
+ok: MDD-25: rowCountsAfter are non-negative integers
+ok: MDD-25: rowsDeleted is a non-negative integer
+ok: MDD-25: rowsInserted is a non-negative integer
+ok: MDD-25: rowsChanged is a non-negative integer
+ok: MDD-25: foreignKeyViolations is a non-negative integer
+ok: MDD-25: orphanReferences is a non-negative integer
+ok: MDD-25: transactionOpenAfterError is boolean
+ok: MDD-25: expected.json carries a hand-computation note
+ok: MDD-25: no real email domains in SQL
+ok: MDD-25: no example.com addresses (only .example.invalid)
+ok: MDD-25: seed emails (if any) use .example.invalid
+ok: MDD-25: migrationSql is non-empty
+ok: MDD-25: schemaSql is non-empty
+ok: MDD-25: INV-01 table users exists in schema
+ok: MDD-25: INV-01 column users.email exists in schema
+ok: MDD-25: contract child table sessions exists in schema
+ok: MDD-25: contract child column sessions.user_id exists in schema
+ok: MDD-25: contract parent table users exists in schema
+ok: MDD-25: contract parent column users.id exists in schema
+ok: MDD-26: fixture file exists in exactly one family dir
+ok: MDD-26: sibling .expected.json exists
+ok: MDD-26: ts fixtureId matches
+ok: MDD-26: ts family is transactions
+ok: MDD-26: expected.json fixtureId matches
+ok: MDD-26: expected.json family matches
+ok: MDD-26: expectedExecution agrees (ts vs json: FAILED)
+ok: MDD-26: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-26: expectedWitnessIds agree (ts vs json)
+ok: MDD-26: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-26: expectedImpact is a frozen ImpactStatus
+ok: MDD-26: risk/safe label matches expectedImpact
+ok: MDD-26: seed INSERT count (3) equals rowCountsBefore total (3)
+ok: MDD-26: seed rows 3 <= 2000 (FR-14)
+ok: MDD-26: rowCountsBefore are non-negative integers
+ok: MDD-26: rowCountsAfter are non-negative integers
+ok: MDD-26: rowsDeleted is a non-negative integer
+ok: MDD-26: rowsInserted is a non-negative integer
+ok: MDD-26: rowsChanged is a non-negative integer
+ok: MDD-26: foreignKeyViolations is a non-negative integer
+ok: MDD-26: orphanReferences is a non-negative integer
+ok: MDD-26: transactionOpenAfterError is boolean
+ok: MDD-26: expected.json carries a hand-computation note
+ok: MDD-26: no real email domains in SQL
+ok: MDD-26: no example.com addresses (only .example.invalid)
+ok: MDD-26: seed emails (if any) use .example.invalid
+ok: MDD-26: migrationSql is non-empty
+ok: MDD-26: schemaSql is non-empty
+ok: MDD-26: INV-01 table legacy_items exists in schema
+ok: MDD-26: INV-01 column legacy_items.name exists in schema
+ok: MDD-27: fixture file exists in exactly one family dir
+ok: MDD-27: sibling .expected.json exists
+ok: MDD-27: ts fixtureId matches
+ok: MDD-27: ts family is transactions
+ok: MDD-27: expected.json fixtureId matches
+ok: MDD-27: expected.json family matches
+ok: MDD-27: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-27: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-27: expectedWitnessIds agree (ts vs json)
+ok: MDD-27: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-27: expectedImpact is a frozen ImpactStatus
+ok: MDD-27: risk/safe label matches expectedImpact
+ok: MDD-27: seed INSERT count (5) equals rowCountsBefore total (5)
+ok: MDD-27: seed rows 5 <= 2000 (FR-14)
+ok: MDD-27: rowCountsBefore are non-negative integers
+ok: MDD-27: rowCountsAfter are non-negative integers
+ok: MDD-27: rowsDeleted is a non-negative integer
+ok: MDD-27: rowsInserted is a non-negative integer
+ok: MDD-27: rowsChanged is a non-negative integer
+ok: MDD-27: foreignKeyViolations is a non-negative integer
+ok: MDD-27: orphanReferences is a non-negative integer
+ok: MDD-27: transactionOpenAfterError is boolean
+ok: MDD-27: expected.json carries a hand-computation note
+ok: MDD-27: no real email domains in SQL
+ok: MDD-27: no example.com addresses (only .example.invalid)
+ok: MDD-27: seed emails (if any) use .example.invalid
+ok: MDD-27: migrationSql is non-empty
+ok: MDD-27: schemaSql is non-empty
+ok: MDD-27: INV-01 table users exists in schema
+ok: MDD-27: INV-01 column users.email exists in schema
+ok: MDD-27: contract child table sessions exists in schema
+ok: MDD-27: contract child column sessions.user_id exists in schema
+ok: MDD-27: contract parent table users exists in schema
+ok: MDD-27: contract parent column users.id exists in schema
+ok: MDD-28: fixture file exists in exactly one family dir
+ok: MDD-28: sibling .expected.json exists
+ok: MDD-28: ts fixtureId matches
+ok: MDD-28: ts family is transactions
+ok: MDD-28: expected.json fixtureId matches
+ok: MDD-28: expected.json family matches
+ok: MDD-28: expectedExecution agrees (ts vs json: FAILED)
+ok: MDD-28: expectedImpact agrees (ts vs json: DATA_LOSS)
+ok: MDD-28: expectedWitnessIds agree (ts vs json)
+ok: MDD-28: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-28: expectedImpact is a frozen ImpactStatus
+ok: MDD-28: risk/safe label matches expectedImpact
+ok: MDD-28: seed INSERT count (2) equals rowCountsBefore total (2)
+ok: MDD-28: seed rows 2 <= 2000 (FR-14)
+ok: MDD-28: rowCountsBefore are non-negative integers
+ok: MDD-28: rowCountsAfter are non-negative integers
+ok: MDD-28: rowsDeleted is a non-negative integer
+ok: MDD-28: rowsInserted is a non-negative integer
+ok: MDD-28: rowsChanged is a non-negative integer
+ok: MDD-28: foreignKeyViolations is a non-negative integer
+ok: MDD-28: orphanReferences is a non-negative integer
+ok: MDD-28: transactionOpenAfterError is boolean
+ok: MDD-28: expected.json carries a hand-computation note
+ok: MDD-28: no real email domains in SQL
+ok: MDD-28: no example.com addresses (only .example.invalid)
+ok: MDD-28: seed emails (if any) use .example.invalid
+ok: MDD-28: migrationSql is non-empty
+ok: MDD-28: schemaSql is non-empty
+ok: MDD-28: INV-01 table users exists in schema
+ok: MDD-28: INV-01 column users.email exists in schema
+ok: MDD-29: fixture file exists in exactly one family dir
+ok: MDD-29: sibling .expected.json exists
+ok: MDD-29: ts fixtureId matches
+ok: MDD-29: ts family is transactions
+ok: MDD-29: expected.json fixtureId matches
+ok: MDD-29: expected.json family matches
+ok: MDD-29: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-29: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-29: expectedWitnessIds agree (ts vs json)
+ok: MDD-29: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-29: expectedImpact is a frozen ImpactStatus
+ok: MDD-29: risk/safe label matches expectedImpact
+ok: MDD-29: seed INSERT count (4) equals rowCountsBefore total (4)
+ok: MDD-29: seed rows 4 <= 2000 (FR-14)
+ok: MDD-29: rowCountsBefore are non-negative integers
+ok: MDD-29: rowCountsAfter are non-negative integers
+ok: MDD-29: rowsDeleted is a non-negative integer
+ok: MDD-29: rowsInserted is a non-negative integer
+ok: MDD-29: rowsChanged is a non-negative integer
+ok: MDD-29: foreignKeyViolations is a non-negative integer
+ok: MDD-29: orphanReferences is a non-negative integer
+ok: MDD-29: transactionOpenAfterError is boolean
+ok: MDD-29: expected.json carries a hand-computation note
+ok: MDD-29: no real email domains in SQL
+ok: MDD-29: no example.com addresses (only .example.invalid)
+ok: MDD-29: seed emails (if any) use .example.invalid
+ok: MDD-29: migrationSql is non-empty
+ok: MDD-29: schemaSql is non-empty
+ok: MDD-29: INV-01 table users exists in schema
+ok: MDD-29: INV-01 column users.email exists in schema
+ok: MDD-29: INV-02 table accounts exists in schema
+ok: MDD-29: INV-02 column accounts.user_id exists in schema
+ok: MDD-29: contract child table accounts exists in schema
+ok: MDD-29: contract child column accounts.user_id exists in schema
+ok: MDD-29: contract parent table users exists in schema
+ok: MDD-29: contract parent column users.id exists in schema
+ok: MDD-30: fixture file exists in exactly one family dir
+ok: MDD-30: sibling .expected.json exists
+ok: MDD-30: ts fixtureId matches
+ok: MDD-30: ts family is transactions
+ok: MDD-30: expected.json fixtureId matches
+ok: MDD-30: expected.json family matches
+ok: MDD-30: expectedExecution agrees (ts vs json: SUCCEEDED)
+ok: MDD-30: expectedImpact agrees (ts vs json: NO_KNOWN_DAMAGE)
+ok: MDD-30: expectedWitnessIds agree (ts vs json)
+ok: MDD-30: expectedExecution is SUCCEEDED or FAILED
+ok: MDD-30: expectedImpact is a frozen ImpactStatus
+ok: MDD-30: risk/safe label matches expectedImpact
+ok: MDD-30: seed INSERT count (3) equals rowCountsBefore total (3)
+ok: MDD-30: seed rows 3 <= 2000 (FR-14)
+ok: MDD-30: rowCountsBefore are non-negative integers
+ok: MDD-30: rowCountsAfter are non-negative integers
+ok: MDD-30: rowsDeleted is a non-negative integer
+ok: MDD-30: rowsInserted is a non-negative integer
+ok: MDD-30: rowsChanged is a non-negative integer
+ok: MDD-30: foreignKeyViolations is a non-negative integer
+ok: MDD-30: orphanReferences is a non-negative integer
+ok: MDD-30: transactionOpenAfterError is boolean
+ok: MDD-30: expected.json carries a hand-computation note
+ok: MDD-30: no real email domains in SQL
+ok: MDD-30: no example.com addresses (only .example.invalid)
+ok: MDD-30: seed emails (if any) use .example.invalid
+ok: MDD-30: migrationSql is non-empty
+ok: MDD-30: schemaSql is non-empty
+ok: MDD-30: INV-01 table items exists in schema
+ok: MDD-30: INV-01 column items.name exists in schema
+ok: family cascade has exactly 6 scenarios (got 6)
+ok: family many_to_many has exactly 6 scenarios (got 6)
+ok: family rebuild has exactly 6 scenarios (got 6)
+ok: family constraints has exactly 6 scenarios (got 6)
+ok: family transactions has exactly 6 scenarios (got 6)
+ok: risk scenarios total 15 (got 15)
+ok: safe对照 scenarios total 15 (got 15)
+ok: catalog lists MDD-01
+ok: catalog lists MDD-02
+ok: catalog lists MDD-03
+ok: catalog lists MDD-04
+ok: catalog lists MDD-05
+ok: catalog lists MDD-06
+ok: catalog lists MDD-07
+ok: catalog lists MDD-08
+ok: catalog lists MDD-09
+ok: catalog lists MDD-10
+ok: catalog lists MDD-11
+ok: catalog lists MDD-12
+ok: catalog lists MDD-13
+ok: catalog lists MDD-14
+ok: catalog lists MDD-15
+ok: catalog lists MDD-16
+ok: catalog lists MDD-17
+ok: catalog lists MDD-18
+ok: catalog lists MDD-19
+ok: catalog lists MDD-20
+ok: catalog lists MDD-21
+ok: catalog lists MDD-22
+ok: catalog lists MDD-23
+ok: catalog lists MDD-24
+ok: catalog lists MDD-25
+ok: catalog lists MDD-26
+ok: catalog lists MDD-27
+ok: catalog lists MDD-28
+ok: catalog lists MDD-29
+ok: catalog lists MDD-30
+ok: catalog notes the Prisma #29968 analogy
+ok: catalog notes the Drizzle #5469 pattern
+ok: package.json has verify:fixtures script
+ok: package.json has test:fixtures script
+
+verify:fixtures PASS: 30/30 fixtures, 15 risk / 15 safe, 1097 checks

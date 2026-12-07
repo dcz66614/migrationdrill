@@ -1,0 +1,11 @@
+
+> migrationdrill@0.1.0 verify:release
+> node scripts/verify_release.mjs
+
+ok: 357 files checked in ZIP, SHA-256 + byte size all match manifest
+ok: SHA256SUMS.txt covers all 357 manifest files
+ok: 30/30 fixtures (MDD-01..MDD-30) present in package
+ok: SBOM.json verified on disk in 08_release/ (release metadata, not inside source ZIP)
+ok: Python zipfile cross-check: 357/357 filenames match manifest verbatim, UTF-8 flag set on all non-ASCII entries
+
+verify:release PASS: 357 manifest files, ZIP content identical, 30/30 fixtures, licenses present.

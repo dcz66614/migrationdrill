@@ -1,0 +1,69 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstdout[2m | tests/unit/t013r2-probe.test.ts[2m > [22m[2mT013-R2 UI detector probe[2m > [22m[2mmirrors the runner on the §3 table
+[22m[39mUI BYPASS PASS "PRAGMA \"writable_schema\"=ON;" -> ["WRITABLE_SCHEMA"]
+UI BYPASS PASS "PRAGMA [writable_schema]=ON;" -> ["WRITABLE_SCHEMA"]
+UI BYPASS PASS "PRAGMA `writable_schema`=ON;" -> ["WRITABLE_SCHEMA"]
+UI BYPASS PASS "PRAGMA main.\"writable_schema\"=ON;" -> ["WRITABLE_SCHEMA"]
+UI BYPASS PASS "PRAGMA writable_schema=0x1;" -> ["WRITABLE_SCHEMA"]
+UI BYPASS PASS "PRAGMA writable_schema=2;" -> ["WRITABLE_SCHEMA"]
+UI BYPASS PASS "PRAGMA temp_store_directory=\"/tmp\";" -> ["PRAGMA_FILE_PATH"]
+UI BYPASS PASS "PRAGMA writable_schema='ON';" -> ["WRITABLE_SCHEMA"]
+UI ALLOW PASS "PRAGMA writable_schema=0;" -> []
+UI ALLOW PASS "PRAGMA writable_schema=OFF;" -> []
+UI ALLOW PASS "PRAGMA writable_schema;" -> []
+UI ALLOW PASS "PRAGMA foreign_keys=ON;" -> []
+
+[90mstdout[2m | tests/unit/t013r2-probe.test.ts[2m > [22m[2mT013-R2 probe[2m > [22m[2mrepro table + P2-1 + P2-2 + golden
+[22m[39msqlite version: 3.54.1
+BYPASS PASS "PRAGMA \"writable_schema\"=ON;" rej=PRAGMA_WRITABLE_SCHEMA exec=FAILED rejected=true liveDBs=0
+BYPASS PASS "PRAGMA [writable_schema]=ON;" rej=PRAGMA_WRITABLE_SCHEMA exec=FAILED rejected=true liveDBs=0
+BYPASS PASS "PRAGMA `writable_schema`=ON;" rej=PRAGMA_WRITABLE_SCHEMA exec=FAILED rejected=true liveDBs=0
+BYPASS PASS "PRAGMA main.\"writable_schema\"=ON;" rej=PRAGMA_WRITABLE_SCHEMA exec=FAILED rejected=true liveDBs=0
+BYPASS PASS "PRAGMA writable_schema=0x1;" rej=PRAGMA_WRITABLE_SCHEMA exec=FAILED rejected=true liveDBs=0
+BYPASS PASS "PRAGMA writable_schema=2;" rej=PRAGMA_WRITABLE_SCHEMA exec=FAILED rejected=true liveDBs=0
+BYPASS PASS "PRAGMA temp_store_directory=\"/tmp\";" rej=PRAGMA_FILE_PATH exec=FAILED rejected=true liveDBs=0
+BYPASS PASS "PRAGMA writable_schema='ON';" rej=PRAGMA_WRITABLE_SCHEMA exec=FAILED rejected=true liveDBs=0
+ALLOW PASS "PRAGMA writable_schema=0;" rej=NONE
+ALLOW PASS "PRAGMA writable_schema=OFF;" rej=NONE
+ALLOW PASS "PRAGMA writable_schema;" rej=NONE
+ALLOW PASS "PRAGMA foreign_keys=ON;" rej=NONE
+repro table: bypass 8/8 allow 4/4
+EXTRA "PRAGMA writable_schema = 3;" -> REJECTED PRAGMA_WRITABLE_SCHEMA
+EXTRA "PRAGMA writable_schema(-1);" -> REJECTED PRAGMA_WRITABLE_SCHEMA
+EXTRA "PRAGMA writable_schema = 'YES';" -> REJECTED PRAGMA_WRITABLE_SCHEMA
+EXTRA "PRAGMA \"WRITABLE_SCHEMA\" = ON;" -> REJECTED PRAGMA_WRITABLE_SCHEMA
+EXTRA "PRAGMA temp_store_directory = 'C:\\temp';" -> REJECTED PRAGMA_FILE_PATH
+P2-1 exec=INCOMPLETE timedOut=true reason=timeout afterCaptured=true afterRows={"0":2000} err=SQLITE_INTERRUPT: sqlite3 result code 9: interrupted
+
+[90mstderr[2m | tests/unit/t013r2-probe.test.ts[2m > [22m[2mT013-R2 probe[2m > [22m[2mrepro table + P2-1 + P2-2 + golden
+[22m[39msqlite3_step() rc= [33m9[39m SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 20000000) SELECT COUNT(*) FROM c
+
+[90mstdout[2m | tests/unit/t013r2-probe.test.ts[2m > [22m[2mT013-R2 probe[2m > [22m[2mrepro table + P2-1 + P2-2 + golden
+[22m[39mP2-2 exec=SUCCEEDED impact=CONSTRAINT_REGRESSION findings=UNIQUE_VIOLATION:users witness=[{"table":"users","pk":{"id":"u3"},"after":{"id":"u3","email":"dup@example.invalid"}},{"table":"users","pk":{"id":"u1"},"after":{"id":"u1","email":"dup@example.invalid"}}]
+
+[90mstderr[2m | tests/unit/t013r2-probe.test.ts[2m > [22m[2mT013-R2 probe[2m > [22m[2mrepro table + P2-1 + P2-2 + golden
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstdout[2m | tests/unit/t013r2-probe.test.ts[2m > [22m[2mT013-R2 probe[2m > [22m[2mrepro table + P2-1 + P2-2 + golden
+[22m[39mMDD-20 exec=FAILED (exp FAILED) impact=NO_KNOWN_DAMAGE (exp NO_KNOWN_DAMAGE)
+
+[90mstdout[2m | tests/unit/t013r2-probe.test.ts[2m > [22m[2mT013-R2 probe[2m > [22m[2mrepro table + P2-1 + P2-2 + golden
+[22m[39mMDD-01 exec=SUCCEEDED/SUCCEEDED impact=DATA_LOSS/DATA_LOSS txnOpen=false/false rows=7/0/0/0 (exp 7/0/0/0) wit=["sessions:session_001","users:user_001"] (exp ["sessions:session_001","users:user_001"]) shaMatch=true fields=18 hasSqlText=false
+
+[90mstdout[2m | tests/unit/t013r2-probe.test.ts[2m > [22m[2mT013-R2 probe[2m > [22m[2mrepro table + P2-1 + P2-2 + golden
+[22m[39mMDD-07 exec=SUCCEEDED/SUCCEEDED impact=RELATIONSHIP_BREAK/RELATIONSHIP_BREAK txnOpen=false/false rows=1/2/0/2 (exp 1/2/0/2) wit=["members:org_001,user_001"] (exp ["members:org_001,user_001"]) shaMatch=true fields=18 hasSqlText=false
+
+[90mstdout[2m | tests/unit/t013r2-probe.test.ts[2m > [22m[2mT013-R2 probe[2m > [22m[2mrepro table + P2-1 + P2-2 + golden
+[22m[39mMDD-26 exec=FAILED/FAILED impact=NO_KNOWN_DAMAGE/NO_KNOWN_DAMAGE txnOpen=true/true rows=0/0/0/0 (exp 0/0/0/0) wit=[] (exp []) shaMatch=true fields=18 hasSqlText=false
+liveDBs at end: [33m0[39m
+
+ [32m✓[39m tests/unit/t013r2-probe.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1188[2mms[22m[39m
+     [33m[2m✓[22m[39m repro table + P2-1 + P2-2 + golden [33m 1178[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 00:50:06
+[2m   Duration [22m 2.27s[2m (transform 699ms, setup 0ms, import 832ms, tests 1.19s, environment 0ms)[22m
+

@@ -1,0 +1,177 @@
+/* P041 MigrationDrill — app styles (T011). Plain CSS, no UI framework. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #111827;
+  background: #f8fafc;
+}
+
+.app { max-width: 1080px; margin: 0 auto; padding: 0 16px 32px; }
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 2px solid #111827;
+}
+
+.app-header h1 { margin: 0; font-size: 28px; }
+.subtitle { margin: 4px 0 0; color: #5b6672; }
+.header-status p { margin: 2px 0; font-size: 13px; }
+.disclaimer { font-weight: 700; }
+.header-actions { align-self: center; }
+
+main section { margin: 24px 0; }
+main h2 { font-size: 20px; margin: 0 0 8px; }
+main h3 { font-size: 16px; margin: 20px 0 8px; }
+
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border: 1px solid #6b7280;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #eef1f4; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary { background: #111827; color: #fff; border-color: #111827; }
+button.primary:hover:not(:disabled) { background: #374151; }
+button.cancel-button { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+
+input[type="search"], textarea, select {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #6b7280;
+  border-radius: 6px;
+  background: #fff;
+}
+textarea {
+  width: 100%;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+/* Gallery */
+.gallery-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+.gallery-controls input[type="search"] { min-width: 280px; }
+.gallery-filters { border: 1px solid #d1d5db; border-radius: 6px; padding: 8px 12px; }
+.filter-chip { margin-right: 12px; white-space: nowrap; }
+.gallery-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  padding: 12px;
+}
+.gallery-card.selected { border: 2px solid #111827; background: #eef2ff; }
+.gallery-card-id { font-weight: 700; font-family: ui-monospace, monospace; }
+.gallery-card-title { font-weight: 600; }
+.gallery-card-meta { font-size: 13px; color: #5b6672; }
+.tag { padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.tag-risk { background: #fde8c8; color: #92400e; }
+.tag-safe { background: #dcfce7; color: #166534; }
+
+/* Editor */
+.sql-meta { font-size: 13px; color: #5b6672; word-break: break-all; }
+.editor-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.top-actions { margin-top: 16px; }
+.hint { font-size: 13px; color: #5b6672; }
+.alert {
+  background: #fef3c7;
+  border: 1px solid #b45309;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.running-note { background: #e0e7ff; border: 1px solid #4f46e5; border-radius: 6px; padding: 10px 12px; }
+
+/* Graph */
+.relation-graph { max-width: 100%; height: auto; background: #fff; border: 1px solid #d1d5db; border-radius: 6px; }
+.graph-node { cursor: pointer; }
+.legend { font-size: 13px; color: #5b6672; }
+.legend-dropped { color: #b91c1c; font-weight: 600; }
+.legend-affected { color: #b45309; font-weight: 600; }
+.graph-detail { border: 1px solid #d1d5db; border-radius: 6px; padding: 12px; background: #fff; }
+
+/* Results */
+.result-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.status-card { border: 1px solid #d1d5db; border-radius: 8px; padding: 16px; background: #fff; }
+.status-card h3 { margin-top: 0; }
+.status-value { font-size: 24px; font-weight: 800; margin: 4px 0 8px; }
+.execution-failed, .impact-data_loss, .impact-relationship_break,
+.impact-constraint_regression, .impact-mixed { border-left: 6px solid #b91c1c; }
+.execution-incomplete, .impact-unprovable { border-left: 6px solid #b45309; }
+.execution-succeeded, .impact-no_known_damage { border-left: 6px solid #166534; }
+.error-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 8px;
+  font-size: 13px;
+}
+.counts { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0; }
+.counts dt { font-size: 13px; color: #5b6672; }
+.counts dd { margin: 0; font-size: 18px; font-weight: 700; }
+.result-actions { margin: 16px 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #d1d5db; padding-bottom: 0; }
+.tab { border: none; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; }
+.tab.selected { border-bottom-color: #111827; font-weight: 700; background: #eef1f4; }
+.tab-panel { padding: 16px 0; }
+.data-table { border-collapse: collapse; width: 100%; background: #fff; }
+.data-table th, .data-table td { border: 1px solid #d1d5db; padding: 8px; text-align: left; font-size: 14px; }
+.finding-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.finding-button { width: 100%; text-align: left; }
+.finding-button.selected { border: 2px solid #111827; background: #eef2ff; }
+.witness-list { display: flex; flex-direction: column; gap: 16px; }
+.witness-table { max-width: 640px; }
+.json-report {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  max-height: 480px;
+  overflow: auto;
+}
+.disclaimer-sticky {
+  position: sticky;
+  bottom: 0;
+  background: #111827;
+  color: #fff;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin: 24px 0 0;
+}
+
+.app-footer { border-top: 1px solid #d1d5db; margin-top: 32px; padding-top: 12px; font-size: 13px; color: #5b6672; }
+.app-footer p:first-child { font-weight: 700; color: #111827; }
+
+@media (max-width: 720px) {
+  .result-cards { grid-template-columns: 1fr; }
+  .gallery-controls input[type="search"] { min-width: 0; width: 100%; }
+  .app-header h1 { font-size: 22px; }
+  .status-value { font-size: 20px; }
+}

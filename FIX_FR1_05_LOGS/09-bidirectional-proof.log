@@ -1,0 +1,62 @@
+Command: bash /tmp/fr105-legacy.sh
+wrote 30 golden reports to /home/hatch/workspace/projects/P041-migrationdrill/.fr1-05-scratch/legacy-src.xMaZre/reports
+
+Exit code: 0
+Command: node /tmp/fr105-compat.mjs scripts/verify_report_schema.mjs /tmp/fr105-legacy-mdd-01.json A
+A: PASS, MDD-01 (18 fields), embedded JSON Schema errors=0
+A: PASS, runtime type guard=true and export validator valid=true, errors=0
+
+Exit code: 0
+
+Proof helper source (temporary file removed after validation)
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+
+const [validatorPath, reportPath, direction] = process.argv.slice(2);
+const source = readFileSync(validatorPath, "utf8");
+const start = source.indexOf("const REPORT_JSON_SCHEMA =");
+const end = source.indexOf("// --- Run the pipeline", start);
+assert(start >= 0 && end > start);
+const { schema, validateAgainstSchema } = runInNewContext(
+  source.slice(start, end) + "\n({ schema: REPORT_JSON_SCHEMA, validateAgainstSchema })",
+);
+const report = JSON.parse(readFileSync(reportPath, "utf8"));
+const errors = [];
+validateAgainstSchema(schema, report, "$", schema, errors);
+assert.equal(schema.required.length, 18);
+assert.equal(schema.additionalProperties, false);
+assert.equal(Object.keys(report).length, 18);
+assert.equal(errors.length, 0, errors.join("\n"));
+console.log(`${direction}: PASS, ${report.fixtureId} (18 fields), embedded JSON Schema errors=0`);
+if (direction === "A") {
+  const require = createRequire(join(process.cwd(), "package.json"));
+  const { outputFiles } = await require("esbuild").build({
+    stdin: {
+      contents: 'export { isMigrationDrillReport } from "./src/core/types"; export { validateReport } from "./src/io/report-export";',
+      resolveDir: process.cwd(),
+    },
+    bundle: true, platform: "node", format: "esm", write: false,
+  });
+  const { isMigrationDrillReport, validateReport } = await import(
+    "data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64")
+  );
+  assert.equal(isMigrationDrillReport(report), true);
+  assert.deepEqual(validateReport(report), { valid: true, errors: [] });
+  console.log("A: PASS, runtime type guard=true and export validator valid=true, errors=0");
+}
+
+Legacy generation helper source
+#!/bin/bash
+set -euo pipefail
+legacy_root=$(mktemp -d "$PWD/.fr1-05-scratch/legacy-src.XXXXXX")
+legacy_dump=$(mktemp /tmp/fr105-legacy-dump.XXXXXX.mjs)
+trap 'rm -rf -- "$legacy_root"; rm -f -- "$legacy_dump"' EXIT
+git archive f935c21 src package.json scripts/report-pipeline-entry.ts | tar -x -C "$legacy_root"
+ln -s "$PWD/node_modules" "$legacy_root/node_modules"
+sed "s|^const ROOT = .*|const ROOT = \"$legacy_root\";|" /tmp/dump-golden.mjs > "$legacy_dump"
+node "$legacy_dump" "$legacy_root/reports"
+cp "$legacy_root/reports/mdd-01.json" /tmp/fr105-legacy-mdd-01.json
+git show f935c21:scripts/verify_report_schema.mjs > /tmp/fr105-legacy-validator.mjs

@@ -1,0 +1,30 @@
+{
+  "fixtureId": "MDD-09",
+  "family": "many_to_many",
+  "risk": "risk",
+  "title": "Join table rebuilt without its composite key accepts a duplicate pair",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "CONSTRAINT_REGRESSION",
+  "expectedWitnessIds": [
+    "members:org_001,user_001"
+  ],
+  "rowCountsBefore": {
+    "members": 3,
+    "organizations": 2,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "members": 4,
+    "organizations": 2,
+    "users": 2
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 1,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "The rebuilt join table has no PRIMARY KEY, so the duplicate (org_001, user_001) pair inserts successfully; the composite uniqueness invariant INV-03 is violated by 2 rows sharing the pair."
+}

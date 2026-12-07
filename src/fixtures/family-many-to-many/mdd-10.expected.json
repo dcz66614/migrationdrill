@@ -1,0 +1,28 @@
+{
+  "fixtureId": "MDD-10",
+  "family": "many_to_many",
+  "risk": "safe",
+  "title": "Join table rebuilt correctly, composite key and FKs preserved",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "members": 3,
+    "organizations": 2,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "members": 3,
+    "organizations": 2,
+    "users": 2
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: byte-identical rebuild; all 3 membership rows survive with the composite PK and both FKs intact."
+}

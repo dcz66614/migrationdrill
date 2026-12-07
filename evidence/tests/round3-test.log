@@ -1,0 +1,894 @@
+
+> migrationdrill@0.1.0 test
+> npm run test:contracts && npm run test:fixtures:base && npm run test:fixtures && npm run test:snapshot && npm run test:diff && npm run test:index-diff && npm run test:relationships && npm run test:invariants && npm run test:witness && npm run test:witness:determinism && npm run test:report && npm run test:sql-runner && npm run test:partial-failure && npm run test:ui && npm run test:worker && npm run test:s0
+
+
+> migrationdrill@0.1.0 test:contracts
+> vitest run tests/unit/contracts.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+ [32m✓[39m tests/unit/contracts.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m20 passed[39m[22m[90m (20)[39m
+[2m   Start at [22m 23:52:37
+[2m   Duration [22m 425ms[2m (transform 143ms, setup 0ms, import 194ms, tests 14ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:fixtures:base
+> vitest run tests/unit/fixtures-base.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mseed repeatability and 10x initialisation determinism[2m > [22m[2m'BASE-CASCADE': same seed SQL in a fresh DB gives the same rows every time
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = INSERT INTO users (id, email) VALUES ('user_001', 'demo@example.invalid');
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mseed repeatability and 10x initialisation determinism[2m > [22m[2m'BASE-RESTRICT': same seed SQL in a fresh DB gives the same rows every time
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = INSERT INTO users (id, email) VALUES ('user_001', 'demo@example.invalid');
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mseed repeatability and 10x initialisation determinism[2m > [22m[2m'BASE-SET-NULL': same seed SQL in a fresh DB gives the same rows every time
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = INSERT INTO users (id, email) VALUES ('user_001', 'demo@example.invalid');
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mseed repeatability and 10x initialisation determinism[2m > [22m[2m'BASE-MANY-TO-MANY': same seed SQL in a fresh DB gives the same rows every time
+[22m[39msqlite3_step() rc= [33m1555[39m SQLITE_CONSTRAINT_PRIMARYKEY SQL = INSERT INTO organizations (id, name) VALUES ('org_001', 'Fictional Org One');
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mdeclared ON DELETE actions behave as contracted[2m > [22m[2mRESTRICT: deleting user_001 fails and leaves every row untouched
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001';
+
+[90mstderr[2m | tests/unit/fixtures-base.test.ts[2m > [22m[2mdeclared ON DELETE actions behave as contracted[2m > [22m[2mmany-to-many: composite PK rejects a duplicate pair; user delete cascades memberships only
+[22m[39msqlite3_step() rc= [33m1555[39m SQLITE_CONSTRAINT_PRIMARYKEY SQL = INSERT INTO members (org_id, user_id, role) VALUES ('org_001', 'user_001', 'member');
+
+ [32m✓[39m tests/unit/fixtures-base.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 283[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 23:52:38
+[2m   Duration [22m 855ms[2m (transform 290ms, setup 0ms, import 374ms, tests 283ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:fixtures
+> vitest run tests/unit/fixtures.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/fixtures.test.ts[2m > [22m[2mgolden oracle: live WASM run matches the hand-computed expected.json[2m > [22m[2m'MDD-05': 'FAILED' / 'NO_KNOWN_DAMAGE'
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/fixtures.test.ts[2m > [22m[2mgolden oracle: live WASM run matches the hand-computed expected.json[2m > [22m[2m'MDD-20': 'FAILED' / 'NO_KNOWN_DAMAGE'
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/fixtures.test.ts [2m([22m[2m66 tests[22m[2m)[22m[33m 431[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m66 passed[39m[22m[90m (66)[39m
+[2m   Start at [22m 23:52:39
+[2m   Duration [22m 1.05s[2m (transform 314ms, setup 0ms, import 412ms, tests 431ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:snapshot
+> vitest run tests/unit/snapshot.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+ [32m✓[39m tests/unit/snapshot.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 23:52:41
+[2m   Duration [22m 386ms[2m (transform 144ms, setup 0ms, import 164ms, tests 10ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:diff
+> vitest run tests/unit/diff.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/diff.test.ts[2m > [22m[2mgolden oracle: T007 diff over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-05': diff matches oracle
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/diff.test.ts[2m > [22m[2mgolden oracle: T007 diff over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-20': diff matches oracle
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/diff.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 494[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m48 passed[39m[22m[90m (48)[39m
+[2m   Start at [22m 23:52:42
+[2m   Duration [22m 1.35s[2m (transform 519ms, setup 0ms, import 615ms, tests 494ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:index-diff
+> vitest run tests/unit/index-diff.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+ [32m✓[39m tests/unit/index-diff.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 23:52:44
+[2m   Duration [22m 439ms[2m (transform 143ms, setup 0ms, import 166ms, tests 17ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:relationships
+> vitest run tests/unit/relationship-check.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/relationship-check.test.ts[2m > [22m[2mgolden oracle: T008 relationship check over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-05': relationship check matches oracle
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/relationship-check.test.ts[2m > [22m[2mgolden oracle: T008 relationship check over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-20': relationship check matches oracle
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/relationship-check.test.ts[2m > [22m[2mgolden oracle: T008 relationship check over the real runner matches expected.json (30/30)[2m > [22m[2mtotals across 30 fixtures: 3 contract orphans, 4 foreign_key_check violations
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+sqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/relationship-check.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 792[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+[2m   Start at [22m 23:52:45
+[2m   Duration [22m 1.72s[2m (transform 446ms, setup 0ms, import 664ms, tests 792ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:invariants
+> vitest run tests/unit/invariant-check.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/invariant-check.test.ts[2m > [22m[2mgolden oracle: T008 invariant check over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-05': invariant check matches oracle
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/invariant-check.test.ts[2m > [22m[2mgolden oracle: T008 invariant check over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-20': invariant check matches oracle
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/invariant-check.test.ts[2m > [22m[2mgolden oracle: T008 invariant check over the real runner matches expected.json (30/30)[2m > [22m[2mfixed-constraint hit rate is 100%: 46/46 invariant cases match the hand-computed oracle
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+sqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/invariant-check.test.ts[2m > [22m[2mgolden oracle: T008 invariant check over the real runner matches expected.json (30/30)[2m > [22m[2mMDD-20: pre-existing duplicate is recorded, not reported as a regression
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/invariant-check.test.ts [2m([22m[2m50 tests[22m[2m)[22m[33m 666[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m50 passed[39m[22m[90m (50)[39m
+[2m   Start at [22m 23:52:47
+[2m   Duration [22m 1.59s[2m (transform 543ms, setup 0ms, import 661ms, tests 666ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:witness
+> vitest run tests/unit/witness.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/witness.test.ts[2m > [22m[2mgolden oracle: T009 witness extraction over the real runner matches expectedWitnessIds (30/30)[2m > [22m[2m'MDD-05': witness ids match expectedWitnessIds
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/witness.test.ts[2m > [22m[2mgolden oracle: T009 witness extraction over the real runner matches expectedWitnessIds (30/30)[2m > [22m[2m'MDD-20': witness ids match expectedWitnessIds
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/witness.test.ts[2m > [22m[2mgolden oracle: T009 witness extraction over the real runner matches expectedWitnessIds (30/30)[2m > [22m[2mper-type hit rates: every defined witness type is 100% golden PASS
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+sqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/witness.test.ts [2m([22m[2m53 tests[22m[2m)[22m[33m 790[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m53 passed[39m[22m[90m (53)[39m
+[2m   Start at [22m 23:52:50
+[2m   Duration [22m 1.67s[2m (transform 555ms, setup 0ms, import 667ms, tests 790ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:witness:determinism
+> vitest run tests/unit/witness-determinism.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/witness-determinism.test.ts[2m > [22m[2mwitness determinism — real runner, 30/30 fixtures run twice[2m > [22m[2m'MDD-05': two independent real runs give identical witnesses
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/witness-determinism.test.ts[2m > [22m[2mwitness determinism — real runner, 30/30 fixtures run twice[2m > [22m[2m'MDD-05': two independent real runs give identical witnesses
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/witness-determinism.test.ts[2m > [22m[2mwitness determinism — real runner, 30/30 fixtures run twice[2m > [22m[2m'MDD-20': two independent real runs give identical witnesses
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/witness-determinism.test.ts[2m > [22m[2mwitness determinism — real runner, 30/30 fixtures run twice[2m > [22m[2m'MDD-20': two independent real runs give identical witnesses
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/witness-determinism.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 705[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 23:52:52
+[2m   Duration [22m 2.08s[2m (transform 1.03s, setup 0ms, import 1.14s, tests 705ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:report
+> vitest run tests/unit/report.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/report.test.ts
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/report.test.ts
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/report.test.ts [2m([22m[2m47 tests[22m[2m)[22m[33m 704[2mms[22m[39m
+     [33m[2m✓[22m[39m the full MDD-01 pipeline run 100 times yields identical findings/witnesses [33m 645[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m47 passed[39m[22m[90m (47)[39m
+[2m   Start at [22m 23:52:55
+[2m   Duration [22m 2.05s[2m (transform 488ms, setup 0ms, import 1.13s, tests 704ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:sql-runner
+> vitest run --config tests/integration/vitest.sql-runner.config.ts tests/integration/sql-runner.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mgolden oracle: all 30 fixtures through runMigration[2m > [22m[2m'MDD-05': 'FAILED' / 'NO_KNOWN_DAMAGE'
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mgolden oracle: all 30 fixtures through runMigration[2m > [22m[2m'MDD-20': 'FAILED' / 'NO_KNOWN_DAMAGE'
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mtimeout and cancellation fail closed to INCOMPLETE[2m > [22m[2mrun timeout interrupts the statement: INCOMPLETE, never NO_KNOWN_DAMAGE
+[22m[39msqlite3_step() rc= [33m9[39m SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 50000000) SELECT COUNT(*) FROM c
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mtimeout and cancellation fail closed to INCOMPLETE[2m > [22m[2mcancel token trips mid-run: INCOMPLETE with cancelled=true
+[22m[39msqlite3_step() rc= [33m9[39m SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 50000000) SELECT COUNT(*) FROM c
+
+ [32m✓[39m tests/integration/sql-runner.test.ts [2m([22m[2m62 tests[22m[2m)[22m[33m 850[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m62 passed[39m[22m[90m (62)[39m
+[2m   Start at [22m 23:52:57
+[2m   Duration [22m 1.84s[2m (transform 551ms, setup 0ms, import 725ms, tests 850ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:partial-failure
+> vitest run --config tests/integration/vitest.sql-runner.config.ts tests/integration/partial-failure.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+sqlite3_step() rc= 9 SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 50000000) SELECT COUNT(*) FROM c
+ [32m✓[39m tests/integration/partial-failure.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1014[2mms[22m[39m
+     [33m[2m✓[22m[39m CANCEL during a running query: worker destroyed, run INCOMPLETE [33m 802[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 23:53:00
+[2m   Duration [22m 1.72s[2m (transform 390ms, setup 0ms, import 497ms, tests 1.01s, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:ui
+> vitest run tests/unit/ui.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+ [32m✓[39m tests/unit/ui.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 23:53:02
+[2m   Duration [22m 952ms[2m (transform 533ms, setup 0ms, import 656ms, tests 41ms, environment 0ms)[22m
+
+
+> migrationdrill@0.1.0 test:worker
+> vitest run --config tests/integration/vitest.worker.config.ts && node tests/integration/run-worker-tests.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+ [32m✓[39m tests/integration/worker.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 166[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 23:53:04
+[2m   Duration [22m 536ms[2m (transform 116ms, setup 0ms, import 151ms, tests 166ms, environment 0ms)[22m
+
+P041-T003 test:worker (browser half) — started 2026-12-06T23:53:05.231Z UTC
+workdir: /home/hatch/workspace/projects/P041-migrationdrill
+--- step 1: vite dev on 127.0.0.1:5199 ---
+dev server up: http://127.0.0.1:5199/tests/integration/worker-harness.html
+--- step 2: headless Chromium (Playwright) ---
+harness page loaded; waiting for phase cancel-done ...
+after RUN+CANCEL: adapter Workers alive = 1 (expected 1: only the ten-run Worker)
+waiting for phase cancel-before-run-done ...
+after CANCEL-then-RUN: adapter Workers alive = 1 (expected 1)
+waiting for phase idle-cancel-done ...
+after idle CANCEL: adapter Workers alive = 1 (expected 1)
+waiting for window.__WORKER_TEST_DONE__ ...
+after suite: adapter Workers alive = 0 (expected 0: harness terminated all)
+--- step 3: harness checks (real browser Worker run) ---
+[PASS] 1-ready-version. Worker READY reports SQLite 3.54.1 (T001-measured)
+        READY sqliteVersion=3.54.1, libVersionNumber=3054001, sourceId=2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76
+[PASS] 2-ten-runs. 10 sequential RUNs: real reports, one fresh :memory: DB each, UI stays responsive
+        10/10 RESULTs SUCCEEDED/NO_KNOWN_DAMAGE with 18-field reports (disclaimer first, no stub text), instanceIds=[1,2,3,4,5,6,7,8,9,10] strictly increasing, live DBs 0 after every destroy, main-thread ticks advanced by 5 during the runs.
+[PASS] 3-cancel-mid-run. RUN + CANCEL: Worker destroyed, run recorded consistently
+        branch=completed-before-cancel; run recorded completed-before-cancel (RESULT arrived before the CANCEL took effect); Worker termination verified runner-side.
+[PASS] 3b-cancel-before-run. CANCEL before RUN: no RESULT, run recorded INCOMPLETE
+        No RESULT arrived after CANCEL-then-RUN; run recorded INCOMPLETE; Worker termination verified runner-side.
+[PASS] 4-idle-cancel. CANCEL on an idle Worker destroys it without error
+        CANCEL posted to idle Worker; page stayed alive; Worker termination verified runner-side.
+[PASS] 5-oversize-sql. 262145-byte SQL rejected fail-closed; Worker survives
+        oversize RESULT: INCOMPLETE/UNPROVABLE, sqliteError="migration SQL is 262145 bytes, over the 262144 byte limit", no DB created (live DBs 0); next RUN answered SUCCEEDED.
+[PASS] 6-no-persistence. No localStorage / IndexedDB writes by the adapter
+        localStorage.length=0, indexedDB databases=[]
+[PASS] 7-fresh-worker-after-suite. Fresh Worker works after the suite (no residue)
+        Fresh Worker READY (3.54.1) and answered a RUN SUCCEEDED after 10 runs + cancels.
+[PASS] 8-mdd01-end-to-end. Real Worker runs MDD-01; report matches expected.json
+        MDD-01 via Worker: executionStatus=SUCCEEDED (expected SUCCEEDED), impactStatus=DATA_LOSS (expected DATA_LOSS), witnessIds=[users:user_001,sessions:session_001] (expected [users:user_001,sessions:session_001]), SQL hash matches, 18-field report, disclaimer first.
+SQLite engine version: 3.54.1
+durationMs: 6200
+allPass: true
+--- step 4: network / console checks ---
+total requests: 488
+  request: http://127.0.0.1:5199/tests/integration/worker-harness.html
+  request: http://127.0.0.1:5199/@vite/client
+  request: http://127.0.0.1:5199/tests/integration/worker-harness.ts
+  request: http://127.0.0.1:5199/@react-refresh
+  request: http://127.0.0.1:5199/src/core/types.ts
+  request: http://127.0.0.1:5199/src/core/witness.ts
+  request: http://127.0.0.1:5199/src/fixtures/manifest.ts
+  request: http://127.0.0.1:5199/src/worker/protocol.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.expected.json?import
+  request: http://127.0.0.1:5199/src/core/snapshot.ts
+  request: http://127.0.0.1:5199/src/core/schema-diff.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/many-to-many.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/parent-child.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-02.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-03.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-04.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-05.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-06.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-19.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-20.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-21.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-22.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-23.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-24.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-07.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-08.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-09.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-10.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-11.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-12.ts
+  request: http://127.0.0.1:5199/node_modules/vite/dist/client/env.mjs
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-25.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-26.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-27.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-28.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-29.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-30.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-13.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-14.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-15.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-16.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-17.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-18.ts
+  request: http://127.0.0.1:5199/src/worker/sqlite.worker.ts?worker_file&type=module
+  request: http://127.0.0.1:5199/node_modules/vite/dist/client/env.mjs
+  request: http://127.0.0.1:5199/src/core/types.ts
+  request: http://127.0.0.1:5199/src/core/report.ts
+  request: http://127.0.0.1:5199/src/fixtures/manifest.ts
+  request: http://127.0.0.1:5199/src/worker/sqlite-bootstrap.ts
+  request: http://127.0.0.1:5199/src/worker/db-factory.ts
+  request: http://127.0.0.1:5199/src/worker/protocol.ts
+  request: http://127.0.0.1:5199/src/worker/sql-runner.ts
+  request: http://127.0.0.1:5199/src/core/snapshot.ts
+  request: http://127.0.0.1:5199/src/core/schema-diff.ts
+  request: http://127.0.0.1:5199/src/core/row-diff.ts
+  request: http://127.0.0.1:5199/src/core/relationship-check.ts
+  request: http://127.0.0.1:5199/src/core/invariant-check.ts
+  request: http://127.0.0.1:5199/src/core/witness.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/many-to-many.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/parent-child.ts
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/@sqlite__org_sqlite-wasm.js?v=02563b92
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm?import&url
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-02.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-03.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-04.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-05.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-06.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-19.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-20.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-21.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-22.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-23.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-24.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-07.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-08.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-09.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-10.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-11.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-12.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-13.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-14.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-15.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-16.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-17.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-18.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-25.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-26.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-27.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-28.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-29.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-30.ts
+  request: http://127.0.0.1:5199/tests/integration/worker-harness.html
+  request: http://127.0.0.1:5199/@vite/client
+  request: http://127.0.0.1:5199/tests/integration/worker-harness.ts
+  request: http://127.0.0.1:5199/@react-refresh
+  request: http://127.0.0.1:5199/src/core/types.ts
+  request: http://127.0.0.1:5199/src/core/witness.ts
+  request: http://127.0.0.1:5199/src/fixtures/manifest.ts
+  request: http://127.0.0.1:5199/src/worker/protocol.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.expected.json?import
+  request: http://127.0.0.1:5199/node_modules/vite/dist/client/env.mjs
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/many-to-many.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/parent-child.ts
+  request: http://127.0.0.1:5199/src/core/snapshot.ts
+  request: http://127.0.0.1:5199/src/core/schema-diff.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-19.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-20.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-21.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-22.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-23.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-24.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-13.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-14.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-15.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-16.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-17.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-18.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-07.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-08.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-09.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-10.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-11.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-12.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-25.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-26.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-27.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-28.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-29.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-30.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-02.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-03.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-04.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-05.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-06.ts
+  request: http://127.0.0.1:5199/src/worker/sqlite.worker.ts?worker_file&type=module
+  request: http://127.0.0.1:5199/node_modules/vite/dist/client/env.mjs
+  request: http://127.0.0.1:5199/src/core/types.ts
+  request: http://127.0.0.1:5199/src/core/report.ts
+  request: http://127.0.0.1:5199/src/fixtures/manifest.ts
+  request: http://127.0.0.1:5199/src/worker/sqlite-bootstrap.ts
+  request: http://127.0.0.1:5199/src/worker/db-factory.ts
+  request: http://127.0.0.1:5199/src/worker/protocol.ts
+  request: http://127.0.0.1:5199/src/worker/sql-runner.ts
+  request: http://127.0.0.1:5199/src/core/snapshot.ts
+  request: http://127.0.0.1:5199/src/core/schema-diff.ts
+  request: http://127.0.0.1:5199/src/core/row-diff.ts
+  request: http://127.0.0.1:5199/src/core/relationship-check.ts
+  request: http://127.0.0.1:5199/src/core/invariant-check.ts
+  request: http://127.0.0.1:5199/src/core/witness.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/many-to-many.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/parent-child.ts
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/@sqlite__org_sqlite-wasm.js?v=94204567
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm?import&url
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-02.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-03.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-04.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-05.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-06.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-19.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-20.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-21.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-22.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-23.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-24.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-13.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-14.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-15.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-16.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-17.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-18.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-07.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-08.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-09.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-10.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-11.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-12.ts
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/chunk-Q4AC2O6Z.js?v=94204567
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-25.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-26.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-27.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-28.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-29.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-30.ts
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm
+  request: http://127.0.0.1:5199/src/worker/sqlite.worker.ts?worker_file&type=module
+  request: http://127.0.0.1:5199/node_modules/vite/dist/client/env.mjs
+  request: http://127.0.0.1:5199/src/core/types.ts
+  request: http://127.0.0.1:5199/src/core/report.ts
+  request: http://127.0.0.1:5199/src/fixtures/manifest.ts
+  request: http://127.0.0.1:5199/src/worker/sqlite-bootstrap.ts
+  request: http://127.0.0.1:5199/src/worker/db-factory.ts
+  request: http://127.0.0.1:5199/src/worker/protocol.ts
+  request: http://127.0.0.1:5199/src/worker/sql-runner.ts
+  request: http://127.0.0.1:5199/src/core/snapshot.ts
+  request: http://127.0.0.1:5199/src/core/schema-diff.ts
+  request: http://127.0.0.1:5199/src/core/row-diff.ts
+  request: http://127.0.0.1:5199/src/core/relationship-check.ts
+  request: http://127.0.0.1:5199/src/core/invariant-check.ts
+  request: http://127.0.0.1:5199/src/core/witness.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/many-to-many.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/parent-child.ts
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/@sqlite__org_sqlite-wasm.js?v=94204567
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm?import&url
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-02.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-03.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-04.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-05.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-06.ts
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/chunk-Q4AC2O6Z.js?v=94204567
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-19.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-20.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-21.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-22.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-23.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-24.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-07.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-08.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-09.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-10.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-11.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-12.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-13.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-14.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-15.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-16.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-17.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-18.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-25.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-26.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-27.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-28.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-29.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-30.ts
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm
+  request: http://127.0.0.1:5199/src/worker/sqlite.worker.ts?worker_file&type=module
+  request: http://127.0.0.1:5199/node_modules/vite/dist/client/env.mjs
+  request: http://127.0.0.1:5199/src/core/types.ts
+  request: http://127.0.0.1:5199/src/core/report.ts
+  request: http://127.0.0.1:5199/src/fixtures/manifest.ts
+  request: http://127.0.0.1:5199/src/worker/sqlite-bootstrap.ts
+  request: http://127.0.0.1:5199/src/worker/db-factory.ts
+  request: http://127.0.0.1:5199/src/worker/protocol.ts
+  request: http://127.0.0.1:5199/src/worker/sql-runner.ts
+  request: http://127.0.0.1:5199/src/core/snapshot.ts
+  request: http://127.0.0.1:5199/src/core/schema-diff.ts
+  request: http://127.0.0.1:5199/src/core/row-diff.ts
+  request: http://127.0.0.1:5199/src/core/relationship-check.ts
+  request: http://127.0.0.1:5199/src/core/invariant-check.ts
+  request: http://127.0.0.1:5199/src/core/witness.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/many-to-many.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/parent-child.ts
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/@sqlite__org_sqlite-wasm.js?v=94204567
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm?import&url
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-02.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-03.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-04.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-05.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-06.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-19.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-20.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-21.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-22.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-23.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-24.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-13.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-14.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-15.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-16.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-17.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-18.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-07.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-08.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-09.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-10.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-11.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-12.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-25.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-26.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-27.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-28.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-29.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-30.ts
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/chunk-Q4AC2O6Z.js?v=94204567
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm
+  request: http://127.0.0.1:5199/src/worker/sqlite.worker.ts?worker_file&type=module
+  request: http://127.0.0.1:5199/node_modules/vite/dist/client/env.mjs
+  request: http://127.0.0.1:5199/src/core/types.ts
+  request: http://127.0.0.1:5199/src/core/report.ts
+  request: http://127.0.0.1:5199/src/fixtures/manifest.ts
+  request: http://127.0.0.1:5199/src/worker/sqlite-bootstrap.ts
+  request: http://127.0.0.1:5199/src/worker/db-factory.ts
+  request: http://127.0.0.1:5199/src/worker/protocol.ts
+  request: http://127.0.0.1:5199/src/worker/sql-runner.ts
+  request: http://127.0.0.1:5199/src/core/snapshot.ts
+  request: http://127.0.0.1:5199/src/core/schema-diff.ts
+  request: http://127.0.0.1:5199/src/core/row-diff.ts
+  request: http://127.0.0.1:5199/src/core/relationship-check.ts
+  request: http://127.0.0.1:5199/src/core/invariant-check.ts
+  request: http://127.0.0.1:5199/src/core/witness.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/many-to-many.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/parent-child.ts
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/@sqlite__org_sqlite-wasm.js?v=94204567
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm?import&url
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/chunk-Q4AC2O6Z.js?v=94204567
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-02.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-03.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-04.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-05.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-06.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-13.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-14.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-15.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-16.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-17.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-18.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-25.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-26.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-27.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-28.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-29.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-30.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-19.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-20.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-21.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-22.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-23.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-24.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-07.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-08.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-09.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-10.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-11.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-12.ts
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm
+  request: http://127.0.0.1:5199/src/worker/sqlite.worker.ts?worker_file&type=module
+  request: http://127.0.0.1:5199/node_modules/vite/dist/client/env.mjs
+  request: http://127.0.0.1:5199/src/core/types.ts
+  request: http://127.0.0.1:5199/src/core/report.ts
+  request: http://127.0.0.1:5199/src/fixtures/manifest.ts
+  request: http://127.0.0.1:5199/src/worker/sqlite-bootstrap.ts
+  request: http://127.0.0.1:5199/src/worker/db-factory.ts
+  request: http://127.0.0.1:5199/src/worker/protocol.ts
+  request: http://127.0.0.1:5199/src/worker/sql-runner.ts
+  request: http://127.0.0.1:5199/src/core/snapshot.ts
+  request: http://127.0.0.1:5199/src/core/schema-diff.ts
+  request: http://127.0.0.1:5199/src/core/row-diff.ts
+  request: http://127.0.0.1:5199/src/core/relationship-check.ts
+  request: http://127.0.0.1:5199/src/core/invariant-check.ts
+  request: http://127.0.0.1:5199/src/core/witness.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/many-to-many.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/parent-child.ts
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/@sqlite__org_sqlite-wasm.js?v=94204567
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm?import&url
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/chunk-Q4AC2O6Z.js?v=94204567
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-02.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-03.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-04.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-05.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-06.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-07.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-08.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-09.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-10.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-11.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-12.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-19.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-20.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-21.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-22.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-23.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-24.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-13.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-14.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-15.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-16.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-17.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-18.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-25.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-26.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-27.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-28.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-29.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-30.ts
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm
+  request: http://127.0.0.1:5199/src/worker/sqlite.worker.ts?worker_file&type=module
+  request: http://127.0.0.1:5199/node_modules/vite/dist/client/env.mjs
+  request: http://127.0.0.1:5199/src/core/types.ts
+  request: http://127.0.0.1:5199/src/core/report.ts
+  request: http://127.0.0.1:5199/src/fixtures/manifest.ts
+  request: http://127.0.0.1:5199/src/worker/sqlite-bootstrap.ts
+  request: http://127.0.0.1:5199/src/worker/db-factory.ts
+  request: http://127.0.0.1:5199/src/worker/protocol.ts
+  request: http://127.0.0.1:5199/src/worker/sql-runner.ts
+  request: http://127.0.0.1:5199/src/core/snapshot.ts
+  request: http://127.0.0.1:5199/src/core/schema-diff.ts
+  request: http://127.0.0.1:5199/src/core/row-diff.ts
+  request: http://127.0.0.1:5199/src/core/relationship-check.ts
+  request: http://127.0.0.1:5199/src/core/invariant-check.ts
+  request: http://127.0.0.1:5199/src/core/witness.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/index.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/many-to-many.ts
+  request: http://127.0.0.1:5199/src/fixtures/templates/parent-child.ts
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/@sqlite__org_sqlite-wasm.js?v=94204567
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm?import&url
+  request: http://127.0.0.1:5199/node_modules/.vite/deps/chunk-Q4AC2O6Z.js?v=94204567
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-01.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-02.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-03.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-04.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-05.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-cascade/mdd-06.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-25.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-26.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-27.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-28.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-29.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-transactions/mdd-30.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-19.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-20.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-21.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-22.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-23.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-constraints/mdd-24.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-07.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-08.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-09.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-10.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-11.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-many-to-many/mdd-12.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-13.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-14.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-15.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-16.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-17.ts
+  request: http://127.0.0.1:5199/src/fixtures/family-rebuild/mdd-18.ts
+  request: http://127.0.0.1:5199/node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm
+external (non-localhost) requests: 0
+console errors: 0
+page errors: 0
+RESULT: PASS
+browser closed.
+dev server stopped.
+finished 2026-12-06T23:53:14.695Z UTC — exit 0
+
+> migrationdrill@0.1.0 test:s0
+> node evidence/s0/run-s0.mjs
+
+P041-T001 test:s0 — started 2026-12-06T23:53:15.405Z UTC
+workdir: /home/hatch/workspace/projects/P041-migrationdrill
+--- step 1: npm run build ---
+npm run build exit code: 0 (full log: evidence/s0/logs/build.log)
+--- step 2: vite preview on 127.0.0.1:4173 ---
+preview server up: http://127.0.0.1:4173/
+--- step 3: headless Chromium (Playwright) ---
+page loaded; waiting for window.__S0_DONE__ ...
+window.__S0_DONE__ === true
+screenshot: evidence/s0/screenshots/s0-results.png (full page)
+screenshot: evidence/s0/screenshots/s0-running.png (viewport, running state)
+--- step 4: S0 verdicts (from the real browser Worker run) ---
+[PASS] A. @sqlite.org/sqlite-wasm loads through the current Vite build
+        SQLite WASM loaded in Worker; engine 3.54.1.
+[PASS] B. :memory: DB with parent/child tables and ON DELETE CASCADE
+        Deleting users.user_001 cascaded: sessions went 1 -> 0.
+[PASS] C. Multi-statement failure: prior committed state is observable
+        §12.2 script failed on missing_source; autocommit=1 afterwards, legacy_items dropped (committed), new_items created empty, users/sessions intact.
+[PASS] D. Explicit BEGIN failure: open/uncommitted txn recognised, then rolled back
+        §12.3 script failed; txn still open (autocommit=0, WRITE), in-txn snapshot showed legacy_items dropped (uncommitted preview); ROLLBACK restored 2 legacy rows.
+[PASS] E. PRAGMA foreign_key_check returns the expected violation row
+        foreign_key_check returned exactly 1 row: sessions/session_002 -> missing user_999 (fkid 0).
+[PASS] F. Worker can be cancelled/terminated without freezing the UI
+        Main-thread ticks advanced by 8 during the LONG query; terminate() threw nothing; a fresh worker answered QUICK=true.
+[PASS] G. Database connects to no host file, remote URL or production source
+        database_list file is empty (:memory:); 0 external resources; localStorage empty; IndexedDB empty; no ATTACH/DETACH executed.
+SQLite engine version: 3.54.1 (libVersionNumber 3054001)
+sourceId: 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76
+durationMs: 1507
+allPass: true
+--- step 5: network / console checks ---
+total requests: 9
+  request: http://127.0.0.1:4173/
+  request: http://127.0.0.1:4173/assets/index-eOWtSV5e.js
+  request: http://127.0.0.1:4173/assets/index-ZZopKff4.css
+  request: http://127.0.0.1:4173/assets/sqlite.worker-gFtVBI2G.js
+  request: http://127.0.0.1:4173/assets/sqlite3-k2cTanUO.wasm
+  request: http://127.0.0.1:4173/assets/sqlite.worker-gFtVBI2G.js
+  request: http://127.0.0.1:4173/assets/sqlite3-k2cTanUO.wasm
+  request: http://127.0.0.1:4173/assets/sqlite.worker-gFtVBI2G.js
+  request: http://127.0.0.1:4173/assets/sqlite3-k2cTanUO.wasm
+external (non-localhost) requests: 0
+console errors: 0
+page errors: 0
+RESULT: PASS
+browser closed.
+preview server stopped.
+finished 2026-12-06T23:53:28.720Z UTC — exit 0

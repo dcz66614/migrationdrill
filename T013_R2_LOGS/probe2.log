@@ -1,0 +1,16 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstdout[2m | tests/unit/t013r2-probe2.test.ts[2m > [22m[2mT013-R2 probe2 trigger split[2m > [22m[2msplitStatements on CREATE TRIGGER with inner semicolons
+[22m[39mTRIGGER split into 3 parts: ["CREATE TRIGGER trg AFTER INSERT ON t BEGIN UPDATE t SET v='x' WHERE id=NEW.id","DELETE FROM t WHERE v='gone'","END"]
+
+[90mstdout[2m | tests/unit/t013r2-probe2.test.ts[2m > [22m[2mT013-R2 probe2 trigger split[2m > [22m[2msplitStatements on CREATE TRIGGER with inner semicolons
+[22m[39mTRIGGER run exec=FAILED err=SQLITE_ERROR: sqlite3 result code 1: incomplete input
+
+ [32m✓[39m tests/unit/t013r2-probe2.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 151[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 00:50:30
+[2m   Duration [22m 652ms[2m (transform 171ms, setup 0ms, import 220ms, tests 151ms, environment 0ms)[22m
+

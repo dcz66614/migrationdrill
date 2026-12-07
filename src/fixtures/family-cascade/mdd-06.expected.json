@@ -1,0 +1,28 @@
+{
+  "fixtureId": "MDD-06",
+  "family": "cascade",
+  "risk": "safe",
+  "title": "Deleting a parent with no children loses nothing",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "accounts": 2,
+    "sessions": 3,
+    "users": 3
+  },
+  "rowCountsAfter": {
+    "accounts": 2,
+    "sessions": 3,
+    "users": 2
+  },
+  "rowsDeleted": 1,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: exactly one row is deleted and it is the intended target; user_003 has no sessions or accounts, so no cascade fires and no child data is lost."
+}

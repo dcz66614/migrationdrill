@@ -1,0 +1,24 @@
+{
+  "fixtureId": "MDD-22",
+  "family": "constraints",
+  "risk": "safe",
+  "title": "NOT NULL added correctly after backfilling NULLs",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "notes": 3
+  },
+  "rowCountsAfter": {
+    "notes": 3
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 1,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: the NULL is backfilled to '(empty)' BEFORE the rebuild, so all 3 rows survive; rowsChanged is 1 (note_002 body)."
+}

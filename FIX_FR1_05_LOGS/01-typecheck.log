@@ -1,0 +1,15 @@
+Command: npm run typecheck
+
+> migrationdrill@0.1.0 typecheck
+> tsc --noEmit
+
+src/worker/sqlite.worker.ts(119,5): error TS2561: Object literal may only specify known properties, but 'transactionOpenAfterRun' does not exist in type 'MigrationDrillReport'. Did you mean to write 'transactionOpenAfterError'?
+
+Exit code: 2
+Command: npm run typecheck
+
+> migrationdrill@0.1.0 typecheck
+> tsc --noEmit
+
+
+Exit code: 0

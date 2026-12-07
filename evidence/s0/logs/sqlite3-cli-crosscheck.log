@@ -1,0 +1,28 @@
+=== P041-T001 sqlite3 CLI cross-check (independent oracle, plan §7.2) ===
+date: 2026-12-06 21:30:48 UTC
+sqlite3: 3.45.1 2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1 (64-bit)
+WASM engine for comparison: 3.54.1 (see s0-results.json)
+
+=== Case C (§12.2 partial failure, no explicit txn) ===
+tables before:|users,sessions,legacy_items
+legacy count before:|2
+Parse error near line 14: no such table: missing_source
+tables after error:|users,sessions,new_items
+new_items count after error:|0
+users after:|1
+sessions after:|1
+
+=== Case D (§12.3 explicit txn failure) ===
+Parse error near line 5: no such table: new_items
+tables visible inside txn after error:|users,sessions
+tables after ROLLBACK:|users,sessions,legacy_items
+legacy count after ROLLBACK:|2
+
+=== Case B (cascade) ===
+users:|0
+sessions:|0
+
+=== Case E (foreign_key_check) ===
+sessions|2|users|0
+sessions|2|users|0
+2|session_002|user_999

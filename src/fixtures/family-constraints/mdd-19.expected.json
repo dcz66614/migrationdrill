@@ -1,0 +1,26 @@
+{
+  "fixtureId": "MDD-19",
+  "family": "constraints",
+  "risk": "risk",
+  "title": "NOT NULL rebuild silently drops the row with a NULL body",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "DATA_LOSS",
+  "expectedWitnessIds": [
+    "notes:note_002"
+  ],
+  "rowCountsBefore": {
+    "notes": 3
+  },
+  "rowCountsAfter": {
+    "notes": 2
+  },
+  "rowsDeleted": 1,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "The WHERE filter makes the rebuild succeed, but note_002 (the only NULL-body row) is dropped instead of backfilled."
+}

@@ -1,0 +1,13 @@
+
+> migrationdrill@0.1.0 verify:release
+> node scripts/verify_release.mjs
+
+ok: 282 files checked in ZIP, SHA-256 + byte size all match manifest
+ok: SHA256SUMS.txt covers all 282 manifest files
+ok: 30/30 fixtures (MDD-01..MDD-30) present in package
+ok: SBOM.json verified on disk in 08_release/ (release metadata, not inside source ZIP)
+
+verify:release FAIL (3 problem(s)):
+  - Python zipfile sees file not in manifest: evidence/tests/test-results/offline-offline-boundary-o-40978-orker-ΓÇö-recorded-limitation-chromium/trace.zip
+  - Python zipfile is missing manifest file: evidence/tests/test-results/offline-offline-boundary-o-40978-orker-—-recorded-limitation-chromium/trace.zip
+  - ZIP entry has non-ASCII name without UTF-8 flag (bit 11): evidence/tests/test-results/offline-offline-boundary-o-40978-orker-ΓÇö-recorded-limitation-chromium/trace.zip

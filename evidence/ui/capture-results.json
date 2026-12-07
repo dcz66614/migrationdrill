@@ -1,0 +1,112 @@
+{
+  "startedAt": "2026-12-06T23:37:56.421Z",
+  "base": "http://localhost:5173",
+  "allPass": true,
+  "checks": [
+    {
+      "id": "E01",
+      "title": "gallery lists 30 scenarios",
+      "pass": true,
+      "summary": "30 cards",
+      "evidence": {}
+    },
+    {
+      "id": "E02",
+      "title": "search filters to MDD-01",
+      "pass": true,
+      "summary": "1 card(s)",
+      "evidence": {}
+    },
+    {
+      "id": "E03",
+      "title": "editor prefilled with MDD-01 example SQL",
+      "pass": true,
+      "summary": "481 chars",
+      "evidence": {}
+    },
+    {
+      "id": "E04",
+      "title": "relation graph renders nodes",
+      "pass": true,
+      "summary": "3 nodes",
+      "evidence": {}
+    },
+    {
+      "id": "E05",
+      "title": "keyboard Tab reaches Run rehearsal",
+      "pass": true,
+      "summary": "3 Tab presses from editor",
+      "evidence": {}
+    },
+    {
+      "id": "E06",
+      "title": "real Worker run of MDD-01 returns SUCCEEDED / DATA_LOSS",
+      "pass": true,
+      "summary": "execution=SUCCEEDED impact=DATA_LOSS",
+      "evidence": {}
+    },
+    {
+      "id": "E07",
+      "title": "fixed disclaimer visible on result page",
+      "pass": true,
+      "summary": "sticky disclaimer bar",
+      "evidence": {}
+    },
+    {
+      "id": "E08",
+      "title": "witness tab shows row-level witness records",
+      "pass": true,
+      "summary": "witness panel rendered",
+      "evidence": {}
+    },
+    {
+      "id": "E09",
+      "title": "graph node click shows table detail",
+      "pass": true,
+      "summary": "graph detail panel",
+      "evidence": {}
+    },
+    {
+      "id": "E10",
+      "title": "dangerous SQL shows entry-point warning",
+      "pass": true,
+      "summary": "This SQL contains a statement the runner will reject — it will return FAILED and",
+      "evidence": {}
+    },
+    {
+      "id": "E11",
+      "title": "dangerous SQL run returns FAILED with runner rejection (not swallowed)",
+      "pass": true,
+      "summary": "execution=FAILED error=statement 1 rejected: ATTACH is forbidden (book §9.2)",
+      "evidence": {}
+    },
+    {
+      "id": "E12",
+      "title": "no localStorage / sessionStorage written",
+      "pass": true,
+      "summary": "{\"localStorage\":0,\"sessionStorage\":0}",
+      "evidence": {}
+    },
+    {
+      "id": "E13",
+      "title": "reset returns to scenario selection",
+      "pass": true,
+      "summary": "30 cards, editor present=0",
+      "evidence": {}
+    },
+    {
+      "id": "E14",
+      "title": "360px layout has no horizontal overflow",
+      "pass": true,
+      "summary": "gallery overflow=false editor overflow=false",
+      "evidence": {}
+    },
+    {
+      "id": "E15",
+      "title": "no page errors during the session",
+      "pass": true,
+      "summary": "clean console",
+      "evidence": {}
+    }
+  ]
+}

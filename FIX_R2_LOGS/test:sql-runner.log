@@ -1,0 +1,30 @@
+
+> migrationdrill@0.1.0 test:sql-runner
+> vitest run --config tests/integration/vitest.sql-runner.config.ts tests/integration/sql-runner.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mgolden oracle: all 30 fixtures through runMigration[2m > [22m[2m'MDD-05': 'FAILED' / 'NO_KNOWN_DAMAGE'
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mgolden oracle: all 30 fixtures through runMigration[2m > [22m[2m'MDD-20': 'FAILED' / 'NO_KNOWN_DAMAGE'
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mtimeout and cancellation fail closed to INCOMPLETE[2m > [22m[2mrun timeout interrupts the statement: INCOMPLETE, never NO_KNOWN_DAMAGE
+[22m[39msqlite3_step() rc= [33m9[39m SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 50000000) SELECT COUNT(*) FROM c
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mtimeout and cancellation fail closed to INCOMPLETE[2m > [22m[2mcancel token trips mid-run: INCOMPLETE with cancelled=true
+[22m[39msqlite3_step() rc= [33m9[39m SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 50000000) SELECT COUNT(*) FROM c
+
+[90mstderr[2m | tests/integration/sql-runner.test.ts[2m > [22m[2mtimeout and cancellation fail closed to INCOMPLETE[2m > [22m[2mtimeout on a 2000-row table: after-capture still completes, reason names the timeout
+[22m[39msqlite3_step() rc= [33m9[39m SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 50000000) SELECT COUNT(*) FROM c
+
+ [32m✓[39m tests/integration/sql-runner.test.ts [2m([22m[2m75 tests[22m[2m)[22m[33m 1859[2mms[22m[39m
+     [33m[2m✓[22m[39m timeout on a 2000-row table: after-capture still completes, reason names the timeout [33m 1011[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m75 passed[39m[22m[90m (75)[39m
+[2m   Start at [22m 00:38:03
+[2m   Duration [22m 2.63s[2m (transform 393ms, setup 0ms, import 555ms, tests 1.86s, environment 0ms)[22m
+

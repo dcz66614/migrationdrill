@@ -1,0 +1,26 @@
+{
+  "fixtureId": "MDD-05",
+  "family": "cascade",
+  "risk": "safe",
+  "title": "RESTRICT blocks deleting a parent that still has children",
+  "expectedExecution": "FAILED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "accounts": 2,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "accounts": 2,
+    "users": 2
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: the migration FAILS (FOREIGN KEY constraint failed) and no row changes; execution FAILED and impact NO_KNOWN_DAMAGE are independent axes."
+}

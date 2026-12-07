@@ -1,0 +1,70 @@
+
+> migrationdrill@0.1.0 test:e2e
+> npm run build && playwright test
+
+
+> migrationdrill@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 94 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.41 kB │ gzip:   0.28 kB
+dist/assets/sqlite3-opfs-async-proxy-DeAec6oc.js   32.46 kB
+dist/assets/sqlite3-worker1-FKLuEv_I.js           216.55 kB
+dist/assets/sqlite.worker-gFtVBI2G.js             226.15 kB
+dist/assets/sqlite.worker-C1c6DJBm.js             339.19 kB
+dist/assets/sqlite3-k2cTanUO.wasm                 879.08 kB │ gzip: 407.46 kB
+dist/assets/index-ZZopKff4.css                      5.12 kB │ gzip:   1.66 kB
+dist/assets/index-e4kklgiT.js                     313.78 kB │ gzip:  87.44 kB
+✓ built in 5.14s
+
+Running 43 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/fixtures.spec.ts:55:3 › 30 fixtures through the real browser UI + Worker › oracle loads 30 fixtures, 15 risk / 15 safe (8ms)
+  ✓   2 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-01 (risk): SUCCEEDED / DATA_LOSS (3.2s)
+  ✓   3 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-02 (risk): SUCCEEDED / DATA_LOSS (3.2s)
+  ✓   4 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-03 (risk): SUCCEEDED / DATA_LOSS (2.8s)
+  ✓   5 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-04 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.6s)
+  ✓   6 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-05 (safe): FAILED / NO_KNOWN_DAMAGE (2.8s)
+  ✓   7 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-06 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (3.1s)
+  ✓   8 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-07 (risk): SUCCEEDED / RELATIONSHIP_BREAK (2.5s)
+  ✓   9 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-08 (risk): SUCCEEDED / MIXED (3.2s)
+  ✓  10 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-09 (risk): SUCCEEDED / CONSTRAINT_REGRESSION (3.0s)
+  ✓  11 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-10 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.8s)
+  ✓  12 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-11 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.3s)
+  ✓  13 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-12 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.5s)
+  ✓  14 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-13 (risk): SUCCEEDED / DATA_LOSS (2.8s)
+  ✓  15 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-14 (risk): FAILED / DATA_LOSS (2.6s)
+  ✓  16 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-15 (risk): SUCCEEDED / DATA_LOSS (2.5s)
+  ✓  17 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-16 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.5s)
+  ✓  18 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-17 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.6s)
+  ✓  19 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-18 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.6s)
+  ✓  20 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-19 (risk): SUCCEEDED / DATA_LOSS (3.2s)
+  ✓  21 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-20 (safe): FAILED / NO_KNOWN_DAMAGE (2.6s)
+  ✓  22 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-21 (risk): SUCCEEDED / DATA_LOSS (2.5s)
+  ✓  23 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-22 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (3.3s)
+  ✓  24 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-23 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.7s)
+  ✓  25 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-24 (risk): SUCCEEDED / RELATIONSHIP_BREAK (2.9s)
+  ✓  26 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-25 (risk): FAILED / DATA_LOSS (2.6s)
+  ✓  27 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-26 (safe): FAILED / NO_KNOWN_DAMAGE (2.9s)
+  ✓  28 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-27 (risk): SUCCEEDED / DATA_LOSS (2.4s)
+  ✓  29 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-28 (risk): FAILED / DATA_LOSS (3.1s)
+  ✓  30 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-29 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (3.1s)
+  ✓  31 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-30 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.8s)
+  ✓  32 [chromium] › tests/e2e/interactions.spec.ts:10:3 › key interactions › gallery: 30 cards, search + risk/safe/failed filters (2.3s)
+  ✓  33 [chromium] › tests/e2e/interactions.spec.ts:27:3 › key interactions › editor prefilled, run via keyboard, two status axes stay separate (2.5s)
+  ✓  34 [chromium] › tests/e2e/interactions.spec.ts:49:3 › key interactions › witness tab drills down to row-level records; graph node opens table detail (3.0s)
+  ✓  35 [chromium] › tests/e2e/interactions.spec.ts:66:3 › key interactions › dangerous SQL: entry-point warning, runner FAILED, not swallowed (2.3s)
+  ✓  36 [chromium] › tests/e2e/interactions.spec.ts:79:3 › key interactions › export JSON download is report/v1 and contains no full SQL text (2.6s)
+  ✓  37 [chromium] › tests/e2e/interactions.spec.ts:99:3 › key interactions › fixed disclaimer visible; reset returns to the 30-scenario gallery (2.7s)
+  ✓  38 [chromium] › tests/e2e/interactions.spec.ts:108:3 › key interactions › 360px layout: no horizontal overflow in gallery or editor (1.5s)
+  ✓  39 [chromium] › tests/e2e/interactions.spec.ts:120:3 › key interactions › privacy: full session writes no localStorage / IndexedDB (2.7s)
+  ✓  40 [chromium] › tests/e2e/offline.spec.ts:26:3 › offline boundary › external network cut: loaded app keeps running rehearsals (3.3s)
+  ✓  41 [chromium] › tests/e2e/offline.spec.ts:57:3 › offline boundary › Playwright offline blocks even loopback: run fails closed to INCOMPLETE (1.9s)
+  ✓  42 [chromium] › tests/e2e/offline.spec.ts:70:3 › offline boundary › offline reload is not served (no service worker) — recorded limitation (2.7s)
+  ✓  43 [chromium] › tests/e2e/privacy.spec.ts:14:3 › privacy boundary › full session: zero external requests, zero storage writes (8.3s)
+
+  43 passed (2.1m)

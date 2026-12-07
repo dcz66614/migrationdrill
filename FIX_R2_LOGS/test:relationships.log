@@ -1,0 +1,24 @@
+
+> migrationdrill@0.1.0 test:relationships
+> vitest run tests/unit/relationship-check.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+[90mstderr[2m | tests/unit/relationship-check.test.ts[2m > [22m[2mgolden oracle: T008 relationship check over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-05': relationship check matches oracle
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+
+[90mstderr[2m | tests/unit/relationship-check.test.ts[2m > [22m[2mgolden oracle: T008 relationship check over the real runner matches expected.json (30/30)[2m > [22m[2m'MDD-20': relationship check matches oracle
+[22m[39msqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+[90mstderr[2m | tests/unit/relationship-check.test.ts[2m > [22m[2mgolden oracle: T008 relationship check over the real runner matches expected.json (30/30)[2m > [22m[2mtotals across 30 fixtures: 3 contract orphans, 4 foreign_key_check violations
+[22m[39msqlite3_step() rc= [33m1811[39m SQLITE_CONSTRAINT_TRIGGER SQL = DELETE FROM users WHERE id = 'user_001'
+sqlite3_step() rc= [33m2067[39m SQLITE_CONSTRAINT_UNIQUE SQL = CREATE UNIQUE INDEX idx_contacts_email ON contacts(email)
+
+ [32m✓[39m tests/unit/relationship-check.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 602[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+[2m   Start at [22m 00:38:11
+[2m   Duration [22m 1.41s[2m (transform 474ms, setup 0ms, import 572ms, tests 602ms, environment 0ms)[22m
+

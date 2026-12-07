@@ -1,0 +1,33 @@
+{
+  "fixtureId": "MDD-07",
+  "family": "many_to_many",
+  "risk": "risk",
+  "title": "Join-table foreign key retargeted to the wrong parent table",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "RELATIONSHIP_BREAK",
+  "expectedWitnessIds": [
+    "members:org_001,user_001"
+  ],
+  "rowCountsBefore": {
+    "members": 3,
+    "organizations": 2,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "members": 3,
+    "organizations": 2,
+    "people": 2,
+    "users": 1
+  },
+  "rowsDeleted": 1,
+  "rowsInserted": 2,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 2,
+  "tablesDropped": [],
+  "tablesAdded": [
+    "people"
+  ],
+  "transactionOpenAfterError": false,
+  "notes": "members.user_id now points at people(id), so deleting user_001 no longer cascades: 2 membership rows survive but their declared parent (users) is gone. foreign_key_check is empty because the new FK resolves; only the fixture relationship contract exposes the 2 orphans."
+}

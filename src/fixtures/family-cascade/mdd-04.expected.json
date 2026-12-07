@@ -1,0 +1,28 @@
+{
+  "fixtureId": "MDD-04",
+  "family": "cascade",
+  "risk": "safe",
+  "title": "Safe parent rebuild with foreign keys off, data preserved",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "NO_KNOWN_DAMAGE",
+  "expectedWitnessIds": [],
+  "rowCountsBefore": {
+    "accounts": 2,
+    "sessions": 3,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "accounts": 2,
+    "sessions": 3,
+    "users": 2
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Safe\u5bf9\u7167: the parent is rebuilt while FK enforcement is off, then re-enabled; every row keeps its id, so the child FKs still resolve and foreign_key_check stays empty."
+}

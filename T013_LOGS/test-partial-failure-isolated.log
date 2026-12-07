@@ -1,0 +1,16 @@
+
+> migrationdrill@0.1.0 test:partial-failure
+> vitest run --config tests/integration/vitest.sql-runner.config.ts tests/integration/partial-failure.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P041-migrationdrill[39m
+
+sqlite3_step() rc= 9 SQLITE_INTERRUPT SQL = WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c WHERE x < 50000000) SELECT COUNT(*) FROM c
+ [32m✓[39m tests/integration/partial-failure.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 870[2mms[22m[39m
+     [33m[2m✓[22m[39m CANCEL during a running query: worker destroyed, run INCOMPLETE [33m 707[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 00:14:32
+[2m   Duration [22m 1.68s[2m (transform 433ms, setup 0ms, import 527ms, tests 870ms, environment 0ms)[22m
+

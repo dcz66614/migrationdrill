@@ -1,0 +1,4 @@
+Command: node /tmp/fr105-compat.mjs /tmp/fr105-legacy-validator.mjs .fr1-05-scratch/golden-new/mdd-01.json B
+B: PASS, MDD-01 (18 fields), embedded JSON Schema errors=0
+
+Exit code: 0

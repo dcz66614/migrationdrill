@@ -1,0 +1,30 @@
+{
+  "fixtureId": "MDD-24",
+  "family": "constraints",
+  "risk": "risk",
+  "title": "Child foreign key rebuilt against a nonexistent parent table",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "RELATIONSHIP_BREAK",
+  "expectedWitnessIds": [
+    "sessions:session_001"
+  ],
+  "rowCountsBefore": {
+    "accounts": 2,
+    "sessions": 3,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "accounts": 2,
+    "sessions": 3,
+    "users": 2
+  },
+  "rowsDeleted": 0,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 3,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "The FK is retargeted to accounts(id), a table that does not exist; SQLite accepts the CREATE while FK enforcement is off. Row counts are unchanged, but foreign_key_check reports all 3 session rows as violations. The fixture relationship contract (sessions -> users) still resolves, so contract orphans are 0: the break is visible only through foreign_key_check."
+}

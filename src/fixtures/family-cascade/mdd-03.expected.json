@@ -1,0 +1,31 @@
+{
+  "fixtureId": "MDD-03",
+  "family": "cascade",
+  "risk": "risk",
+  "title": "Deleting every parent row cascades into child rows",
+  "expectedExecution": "SUCCEEDED",
+  "expectedImpact": "DATA_LOSS",
+  "expectedWitnessIds": [
+    "users:user_001",
+    "sessions:session_001"
+  ],
+  "rowCountsBefore": {
+    "accounts": 2,
+    "sessions": 3,
+    "users": 2
+  },
+  "rowCountsAfter": {
+    "accounts": 0,
+    "sessions": 0,
+    "users": 0
+  },
+  "rowsDeleted": 7,
+  "rowsInserted": 0,
+  "rowsChanged": 0,
+  "foreignKeyViolations": 0,
+  "orphanReferences": 0,
+  "tablesDropped": [],
+  "tablesAdded": [],
+  "transactionOpenAfterError": false,
+  "notes": "Row-level DELETE (not DROP) with the same cascade effect: 2 users + 3 sessions + 2 accounts deleted."
+}

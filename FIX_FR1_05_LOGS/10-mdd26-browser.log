@@ -1,0 +1,6 @@
+Command: env PLAYWRIGHT_BROWSERS_PATH=/home/hatch/.cache/ms-playwright node /tmp/fr105-mdd26.mjs
+{"name":"success with open transaction","status":"SUCCEEDED","fields":18,"openAfterError":false,"limitation":"uncommitted: the migration succeeded but left an explicit transaction open (no COMMIT); it was rolled back during cleanup — this report judges committed state, not the uncommitted changes","notices":["The migration succeeded but left an explicit transaction open (no COMMIT); it was rolled back during cleanup. The counts and diffs above show committed state — the uncommitted changes were not persisted."],"rowsDeleted":0,"impactStatus":"NO_KNOWN_DAMAGE"}
+{"name":"default failure with open transaction","status":"FAILED","fields":18,"openAfterError":true,"notices":["The counts and diffs above show committed state, taken after rollback. The failure-time snapshot was only a preview of uncommitted state from a transaction that was still open when the error occurred; it was rolled back during cleanup and is not persisted state."],"rowsDeleted":0,"impactStatus":"NO_KNOWN_DAMAGE"}
+{"name":"success with committed transaction","status":"SUCCEEDED","fields":18,"openAfterError":false,"notices":[],"rowsDeleted":0,"impactStatus":"NO_KNOWN_DAMAGE"}
+
+Exit code: 0

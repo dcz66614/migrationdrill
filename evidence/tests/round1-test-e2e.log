@@ -1,0 +1,313 @@
+
+> migrationdrill@0.1.0 test:e2e
+> npm run build && playwright test
+
+
+> migrationdrill@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 94 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.41 kB │ gzip:   0.28 kB
+dist/assets/sqlite3-opfs-async-proxy-DeAec6oc.js   32.46 kB
+dist/assets/sqlite3-worker1-FKLuEv_I.js           216.55 kB
+dist/assets/sqlite.worker-gFtVBI2G.js             226.15 kB
+dist/assets/sqlite.worker-DORhKQgt.js             336.93 kB
+dist/assets/sqlite3-k2cTanUO.wasm                 879.08 kB │ gzip: 407.46 kB
+dist/assets/index-ZZopKff4.css                      5.12 kB │ gzip:   1.66 kB
+dist/assets/index-eOWtSV5e.js                     310.86 kB │ gzip:  86.56 kB
+✓ built in 5.58s
+
+Running 42 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/fixtures.spec.ts:55:3 › 30 fixtures through the real browser UI + Worker › oracle loads 30 fixtures, 15 risk / 15 safe (9ms)
+  ✓   2 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-01 (risk): SUCCEEDED / DATA_LOSS (3.0s)
+  ✓   3 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-02 (risk): SUCCEEDED / DATA_LOSS (2.5s)
+  ✓   4 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-03 (risk): SUCCEEDED / DATA_LOSS (2.4s)
+  ✓   5 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-04 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.5s)
+  ✓   6 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-05 (safe): FAILED / NO_KNOWN_DAMAGE (2.4s)
+  ✘   7 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-06 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.4s)
+  ✓   8 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-07 (risk): SUCCEEDED / RELATIONSHIP_BREAK (3.2s)
+  ✓   9 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-08 (risk): SUCCEEDED / MIXED (2.5s)
+  ✓  10 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-09 (risk): SUCCEEDED / CONSTRAINT_REGRESSION (2.9s)
+  ✓  11 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-10 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.9s)
+  ✓  12 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-11 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.5s)
+  ✓  13 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-12 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (3.0s)
+  ✓  14 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-13 (risk): SUCCEEDED / DATA_LOSS (2.7s)
+  ✓  15 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-14 (risk): FAILED / DATA_LOSS (2.8s)
+  ✓  16 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-15 (risk): SUCCEEDED / DATA_LOSS (2.6s)
+  ✓  17 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-16 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.5s)
+  ✓  18 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-17 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.7s)
+  ✘  19 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-18 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.5s)
+  ✓  20 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-19 (risk): SUCCEEDED / DATA_LOSS (2.7s)
+  ✓  21 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-20 (safe): FAILED / NO_KNOWN_DAMAGE (2.4s)
+  ✓  22 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-21 (risk): SUCCEEDED / DATA_LOSS (2.6s)
+  ✘  23 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-22 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.6s)
+  ✓  24 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-23 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (3.1s)
+  ✓  25 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-24 (risk): SUCCEEDED / RELATIONSHIP_BREAK (2.6s)
+  ✓  26 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-25 (risk): FAILED / DATA_LOSS (2.6s)
+  ✓  27 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-26 (safe): FAILED / NO_KNOWN_DAMAGE (2.5s)
+  ✓  28 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-27 (risk): SUCCEEDED / DATA_LOSS (3.0s)
+  ✓  29 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-28 (risk): FAILED / DATA_LOSS (2.7s)
+  ✘  30 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-29 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.7s)
+  ✓  31 [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-30 (safe): SUCCEEDED / NO_KNOWN_DAMAGE (2.8s)
+  ✓  32 [chromium] › tests/e2e/interactions.spec.ts:10:3 › key interactions › gallery: 30 cards, search + risk/safe/failed filters (2.3s)
+  ✘  33 [chromium] › tests/e2e/interactions.spec.ts:27:3 › key interactions › editor prefilled, run via keyboard, two status axes stay separate (2.8s)
+  ✘  34 [chromium] › tests/e2e/interactions.spec.ts:45:3 › key interactions › witness tab drills down to row-level records; graph node opens table detail (3.3s)
+  ✓  35 [chromium] › tests/e2e/interactions.spec.ts:57:3 › key interactions › dangerous SQL: entry-point warning, runner FAILED, not swallowed (3.0s)
+  ✓  36 [chromium] › tests/e2e/interactions.spec.ts:70:3 › key interactions › export JSON download is report/v1 and contains no full SQL text (2.9s)
+  ✓  37 [chromium] › tests/e2e/interactions.spec.ts:90:3 › key interactions › fixed disclaimer visible; reset returns to the 30-scenario gallery (3.2s)
+  ✓  38 [chromium] › tests/e2e/interactions.spec.ts:99:3 › key interactions › 360px layout: no horizontal overflow in gallery or editor (1.7s)
+  ✓  39 [chromium] › tests/e2e/interactions.spec.ts:111:3 › key interactions › privacy: full session writes no localStorage / IndexedDB (2.4s)
+  ✘  40 [chromium] › tests/e2e/offline.spec.ts:15:3 › offline boundary › loaded app keeps running rehearsals after the network is cut (1.5s)
+  ✓  41 [chromium] › tests/e2e/offline.spec.ts:42:3 › offline boundary › offline reload is not served (no service worker) — recorded limitation (2.8s)
+  ✓  42 [chromium] › tests/e2e/privacy.spec.ts:14:3 › privacy boundary › full session: zero external requests, zero storage writes (7.2s)
+
+
+  1) [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-06 (safe): SUCCEEDED / NO_KNOWN_DAMAGE 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"findingId": "ROW_DELETED:users:0", "kind": "ROW_DELETED", "severity": "high", "summary": "row {\"id\":\"user_003\"} was deleted from users", "table": "users", "witness": [{"before": {"email": "third@example.invalid", "id": "user_003"}, "pk": {"id": "user_003"}, "table": "users"}]}]
+
+      88 |       } else {
+      89 |         expect(report.impactStatus).toBe("NO_KNOWN_DAMAGE");
+    > 90 |         expect(report.findings).toHaveLength(0);
+         |                                 ^
+      91 |       }
+      92 |       // Failure-after-state: FAILED runs must surface a SQLite error.
+      93 |       if (exp.expectedExecution === "FAILED") {
+        at /home/hatch/workspace/projects/P041-migrationdrill/tests/e2e/fixtures.spec.ts:90:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    evidence/tests/test-results/fixtures-30-fixtures-throu-dcd53-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: evidence/tests/test-results/fixtures-30-fixtures-throu-dcd53-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    evidence/tests/test-results/fixtures-30-fixtures-throu-dcd53-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace evidence/tests/test-results/fixtures-30-fixtures-throu-dcd53-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-18 (safe): SUCCEEDED / NO_KNOWN_DAMAGE 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 3
+    Received array:  [{"findingId": "ROW_VALUE_CHANGED:scores:0", "kind": "ROW_VALUE_CHANGED", "severity": "medium", "summary": "row {\"id\":\"score_001\"} in scores changed (points)", "table": "scores", "witness": [{"after": {"id": "score_001", "points": 10}, "before": {"id": "score_001", "points": "10"}, "pk": {"id": "score_001"}, "table": "scores"}]}, {"findingId": "ROW_VALUE_CHANGED:scores:1", "kind": "ROW_VALUE_CHANGED", "severity": "medium", "summary": "row {\"id\":\"score_002\"} in scores changed (points)", "table": "scores", "witness": [{"after": {"id": "score_002", "points": 25}, "before": {"id": "score_002", "points": "25"}, "pk": {"id": "score_002"}, "table": "scores"}]}, {"findingId": "ROW_VALUE_CHANGED:scores:2", "kind": "ROW_VALUE_CHANGED", "severity": "medium", "summary": "row {\"id\":\"score_003\"} in scores changed (points)", "table": "scores", "witness": [{"after": {"id": "score_003", "points": 7}, "before": {"id": "score_003", "points": "7"}, "pk": {"id": "score_003"}, "table": "scores"}]}]
+
+      88 |       } else {
+      89 |         expect(report.impactStatus).toBe("NO_KNOWN_DAMAGE");
+    > 90 |         expect(report.findings).toHaveLength(0);
+         |                                 ^
+      91 |       }
+      92 |       // Failure-after-state: FAILED runs must surface a SQLite error.
+      93 |       if (exp.expectedExecution === "FAILED") {
+        at /home/hatch/workspace/projects/P041-migrationdrill/tests/e2e/fixtures.spec.ts:90:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    evidence/tests/test-results/fixtures-30-fixtures-throu-b40e4-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: evidence/tests/test-results/fixtures-30-fixtures-throu-b40e4-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    evidence/tests/test-results/fixtures-30-fixtures-throu-b40e4-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace evidence/tests/test-results/fixtures-30-fixtures-throu-b40e4-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-22 (safe): SUCCEEDED / NO_KNOWN_DAMAGE 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"findingId": "ROW_VALUE_CHANGED:notes:0", "kind": "ROW_VALUE_CHANGED", "severity": "medium", "summary": "row {\"id\":\"note_002\"} in notes changed (body)", "table": "notes", "witness": [{"after": {"body": "(empty)", "id": "note_002", "title": "Second"}, "before": {"body": null, "id": "note_002", "title": "Second"}, "pk": {"id": "note_002"}, "table": "notes"}]}]
+
+      88 |       } else {
+      89 |         expect(report.impactStatus).toBe("NO_KNOWN_DAMAGE");
+    > 90 |         expect(report.findings).toHaveLength(0);
+         |                                 ^
+      91 |       }
+      92 |       // Failure-after-state: FAILED runs must surface a SQLite error.
+      93 |       if (exp.expectedExecution === "FAILED") {
+        at /home/hatch/workspace/projects/P041-migrationdrill/tests/e2e/fixtures.spec.ts:90:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    evidence/tests/test-results/fixtures-30-fixtures-throu-e5357-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: evidence/tests/test-results/fixtures-30-fixtures-throu-e5357-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    evidence/tests/test-results/fixtures-30-fixtures-throu-e5357-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace evidence/tests/test-results/fixtures-30-fixtures-throu-e5357-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-29 (safe): SUCCEEDED / NO_KNOWN_DAMAGE 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"findingId": "ROW_VALUE_CHANGED:users:1", "kind": "ROW_VALUE_CHANGED", "severity": "medium", "summary": "row {\"id\":\"user_001\"} in users changed (email)", "table": "users", "witness": [{"after": {"email": "renamed@example.invalid", "id": "user_001"}, "before": {"email": "demo@example.invalid", "id": "user_001"}, "pk": {"id": "user_001"}, "table": "users"}]}]
+
+      88 |       } else {
+      89 |         expect(report.impactStatus).toBe("NO_KNOWN_DAMAGE");
+    > 90 |         expect(report.findings).toHaveLength(0);
+         |                                 ^
+      91 |       }
+      92 |       // Failure-after-state: FAILED runs must surface a SQLite error.
+      93 |       if (exp.expectedExecution === "FAILED") {
+        at /home/hatch/workspace/projects/P041-migrationdrill/tests/e2e/fixtures.spec.ts:90:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    evidence/tests/test-results/fixtures-30-fixtures-throu-c1cae-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: evidence/tests/test-results/fixtures-30-fixtures-throu-c1cae-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    evidence/tests/test-results/fixtures-30-fixtures-throu-c1cae-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace evidence/tests/test-results/fixtures-30-fixtures-throu-c1cae-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests/e2e/interactions.spec.ts:27:3 › key interactions › editor prefilled, run via keyboard, two status axes stay separate 
+
+    Error: expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "SAFE"
+    Received string:        "
+        MigrationDrillSQLite migration rehearsal — synthetic data only, local browser only.SQLite WASM 3.54.1LOCAL / SYNTHETIC DATA ONLYSYNTHETIC PREVIEW — NOT A PRODUCTION SAFETY CERTIFICATIONNew rehearsal← Back to scenariosEdit migration SQL — MDD-01: Parent rebuild order triggers ON DELETE CASCADE (Drizzle #5469)SQLite dialect only. The SQL runs verbatim on a fresh :memory: database — no outer transaction is added, and explicit BEGIN / COMMIT keep their SQLite meaning. The report stores only the SHA-256 of this SQL, not the full text.Migration SQLCREATE TABLE sessions_new (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+    );
+    INSERT INTO sessions_new SELECT * FROM sessions;
+    DROP TABLE sessions;
+    ALTER TABLE sessions_new RENAME TO sessions;
+    CREATE TABLE accounts_new (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+    );
+    INSERT INTO accounts_new SELECT * FROM accounts;
+    DROP TABLE accounts;
+    ALTER TABLE accounts_new RENAME TO accounts;
+    DROP TABLE users;Size: 481 / 262,144 bytes · SHA-256: 8fbace0b82ba933ef5580f83adf72194b217deff508930be9816ada0e4484fb5Restore example SQLImport .sql fileRun rehearsalKeyboard: Tab to reach “Run rehearsal”, Enter activates it; Ctrl+Enter (Cmd+Enter on macOS) inside the editor runs it too.Relationship graphTables as nodes, foreign keys as directed edges labelled with their delete action. Click a table to see its findings and witness records.CASCADECASCADEusersdroppedaccountsaffectedsessionsaffectedRed: dropped · Orange: affected · Grey: unchanged · dashed red edge: broken relationshipResult — MDD-01: Parent rebuild order triggers ON DELETE CASCADE (Drizzle #5469)Execution statusSUCCEEDEDThe SQL ran to completion. A successful run can still lose data — see the impact card.SQLite version3.54.1Duration29 msRun idc81a1fa2-7f10-450b-a422-f37251fe0bbdData impact statusDATA_LOSSData was lost: rows or tables present before the migration are gone afterwards.Rows deleted7Rows inserted0Rows changed0Orphan references0Findings10Export JSON reportSchema DiffRowsRelationshipsMinimal WitnessRaw JSONRows deleted7Rows inserted0Rows changed0Orphan references0TABLE_DATA_DROPPED — users — table users was dropped with 2 row(s) before the migrationROW_DELETED — accounts — row {\"id\":\"account_001\"} was deleted from accountsROW_DELETED — accounts — row {\"id\":\"account_002\"} was deleted from accountsROW_DELETED — sessions — row {\"id\":\"session_001\"} was deleted from sessionsROW_DELETED — sessions — row {\"id\":\"session_002\"} was deleted from sessionsROW_DELETED — sessions — row {\"id\":\"session_003\"} was deleted from sessionsROW_DELETED — users — row {\"id\":\"user_001\"} was deleted from usersROW_DELETED — users — row {\"id\":\"user_002\"} was deleted from usersIDENTITY_MAPPING_UNCERTAIN — sessions — relationship sessions(user_id) -> users(id) cannot be proved: parent table users is absent after the migration; an empty foreign_key_check must not be read as this relationship being safeIDENTITY_MAPPING_UNCERTAIN — accounts — relationship accounts(user_id) -> users(id) cannot be proved: parent table users is absent after the migration; an empty foreign_key_check must not be read as this relationship being safeMinimal witness — TABLE_DATA_DROPPED:users: TABLE_DATA_DROPPEDcritical · users: table users was dropped with 2 row(s) before the migration (before: 2, after: 0)users · id=user_001BeforeColumnValueiduser_001emaildemo@example.invalidSYNTHETIC PREVIEW — NOT A PRODUCTION SAFETY CERTIFICATIONSYNTHETIC PREVIEW — NOT A PRODUCTION SAFETY CERTIFICATIONMigrationDrill only rehearses SQLite SQL on fixed synthetic fixtures in a fresh in-memory database. It does not connect to any real database, and a clean rehearsal is not a guarantee for real data. Keep backups, staging checks and code review in your release process.
+      
+    
+    "
+
+      39 |     // The two axes are two separate cards; neither is a merged "safe" label.
+      40 |     await expect(page.locator(".status-card")).toHaveCount(2);
+    > 41 |     expect(await page.locator("body").textContent()).not.toContain("SAFE");
+         |                                                          ^
+      42 |     await page.screenshot({ path: "evidence/tests/screenshots/interactions-result.png" });
+      43 |   });
+      44 |
+        at /home/hatch/workspace/projects/P041-migrationdrill/tests/e2e/interactions.spec.ts:41:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    evidence/tests/test-results/interactions-key-interacti-4be0a-o-status-axes-stay-separate-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: evidence/tests/test-results/interactions-key-interacti-4be0a-o-status-axes-stay-separate-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    evidence/tests/test-results/interactions-key-interacti-4be0a-o-status-axes-stay-separate-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace evidence/tests/test-results/interactions-key-interacti-4be0a-o-status-axes-stay-separate-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests/e2e/interactions.spec.ts:45:3 › key interactions › witness tab drills down to row-level records; graph node opens table detail 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "session_001"
+    Received string:    "Finding TABLE_DATA_DROPPED:users — TABLE_DATA_DROPPED — usersROW_DELETED:accounts:0 — ROW_DELETED — accountsROW_DELETED:accounts:1 — ROW_DELETED — accountsROW_DELETED:sessions:2 — ROW_DELETED — sessionsROW_DELETED:sessions:3 — ROW_DELETED — sessionsROW_DELETED:sessions:4 — ROW_DELETED — sessionsROW_DELETED:users:5 — ROW_DELETED — usersROW_DELETED:users:6 — ROW_DELETED — usersRELATIONSHIP_UNPROVABLE:sessions->users — IDENTITY_MAPPING_UNCERTAIN — sessionsRELATIONSHIP_UNPROVABLE:accounts->users — IDENTITY_MAPPING_UNCERTAIN — accountsMinimal witness — TABLE_DATA_DROPPED:users: TABLE_DATA_DROPPEDcritical · users: table users was dropped with 2 row(s) before the migration (before: 2, after: 0)users · id=user_001BeforeColumnValueiduser_001emaildemo@example.invalid"
+
+      48 |     const witnessText = await page.locator(".tab-panel").textContent();
+      49 |     expect(witnessText).toContain("user_001");
+    > 50 |     expect(witnessText).toContain("session_001");
+         |                         ^
+      51 |     await page.screenshot({ path: "evidence/tests/screenshots/interactions-witness.png" });
+      52 |     await page.locator(".graph-node").first().click();
+      53 |     await expect(page.locator(".graph-detail")).toBeVisible();
+        at /home/hatch/workspace/projects/P041-migrationdrill/tests/e2e/interactions.spec.ts:50:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    evidence/tests/test-results/interactions-key-interacti-13bbb-aph-node-opens-table-detail-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: evidence/tests/test-results/interactions-key-interacti-13bbb-aph-node-opens-table-detail-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    evidence/tests/test-results/interactions-key-interacti-13bbb-aph-node-opens-table-detail-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace evidence/tests/test-results/interactions-key-interacti-13bbb-aph-node-opens-table-detail-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › tests/e2e/offline.spec.ts:15:3 › offline boundary › loaded app keeps running rehearsals after the network is cut 
+
+    Error: page.goto: net::ERR_INTERNET_DISCONNECTED at http://localhost:4173/
+    Call log:
+      - navigating to "http://localhost:4173/", waiting until "networkidle"
+
+
+       at helpers.ts:19
+
+      17 | /** Run one fixture through the UI and return the parsed report. */
+      18 | export async function runFixture(page: Page, fixtureId: string): Promise<Report> {
+    > 19 |   await page.goto("/", { waitUntil: "networkidle" });
+         |              ^
+      20 |   await page.waitForSelector("h1", { timeout: 15_000 });
+      21 |   await page.locator(".gallery-card", { hasText: fixtureId }).first().click();
+      22 |   await page.waitForSelector("#sql-editor", { timeout: 10_000 });
+        at runFixture (/home/hatch/workspace/projects/P041-migrationdrill/tests/e2e/helpers.ts:19:14)
+        at /home/hatch/workspace/projects/P041-migrationdrill/tests/e2e/offline.spec.ts:22:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    evidence/tests/test-results/offline-offline-boundary-l-93c19-ls-after-the-network-is-cut-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: evidence/tests/test-results/offline-offline-boundary-l-93c19-ls-after-the-network-is-cut-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    evidence/tests/test-results/offline-offline-boundary-l-93c19-ls-after-the-network-is-cut-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace evidence/tests/test-results/offline-offline-boundary-l-93c19-ls-after-the-network-is-cut-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7 failed
+    [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-06 (safe): SUCCEEDED / NO_KNOWN_DAMAGE 
+    [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-18 (safe): SUCCEEDED / NO_KNOWN_DAMAGE 
+    [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-22 (safe): SUCCEEDED / NO_KNOWN_DAMAGE 
+    [chromium] › tests/e2e/fixtures.spec.ts:62:5 › 30 fixtures through the real browser UI + Worker › MDD-29 (safe): SUCCEEDED / NO_KNOWN_DAMAGE 
+    [chromium] › tests/e2e/interactions.spec.ts:27:3 › key interactions › editor prefilled, run via keyboard, two status axes stay separate 
+    [chromium] › tests/e2e/interactions.spec.ts:45:3 › key interactions › witness tab drills down to row-level records; graph node opens table detail 
+    [chromium] › tests/e2e/offline.spec.ts:15:3 › offline boundary › loaded app keeps running rehearsals after the network is cut 
+  35 passed (2.1m)

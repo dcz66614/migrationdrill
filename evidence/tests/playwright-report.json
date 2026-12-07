@@ -1,0 +1,1910 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/hatch/workspace/projects/P041-migrationdrill/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/hatch/workspace/projects/P041-migrationdrill/playwright.config.ts",
+    "rootDir": "/home/hatch/workspace/projects/P041-migrationdrill/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/hatch/workspace/projects/P041-migrationdrill/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/hatch/workspace/projects/P041-migrationdrill/tests/e2e",
+        "snapshotDir": "/home/hatch/workspace/projects/P041-migrationdrill/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "on",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "evidence/tests/playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview",
+      "url": "http://localhost:4173",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "fixtures.spec.ts",
+      "file": "fixtures.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "30 fixtures through the real browser UI + Worker",
+          "file": "fixtures.spec.ts",
+          "line": 54,
+          "column": 6,
+          "specs": [
+            {
+              "title": "oracle loads 30 fixtures, 15 risk / 15 safe",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:08.600Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-2ef60-30-fixtures-15-risk-15-safe-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-657a803432b40997f955",
+              "file": "fixtures.spec.ts",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "MDD-01 (risk): SUCCEEDED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3219,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:08.664Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-40fe1-01-risk-SUCCEEDED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-b082b2df028ac34b10de",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-02 (risk): SUCCEEDED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2840,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:12.153Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-57f47-02-risk-SUCCEEDED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-a986fabac0d5674f8b52",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-03 (risk): SUCCEEDED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2932,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:15.138Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-fce7d-03-risk-SUCCEEDED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-31255f5a788d6555f7fc",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-04 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2711,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:18.202Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-d8659-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-2430e52e7e3eab175214",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-05 (safe): FAILED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2543,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:21.061Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-7f8b6-safe-FAILED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-d88d6647118a361b127e",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-06 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2413,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:23.784Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-dcd53-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-9f002fad868d19a33d4f",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-07 (risk): SUCCEEDED / RELATIONSHIP_BREAK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2378,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:26.390Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-21bf0-UCCEEDED-RELATIONSHIP-BREAK-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-9393326bce4a3ca453ea",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-08 (risk): SUCCEEDED / MIXED",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2414,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:28.896Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-558bc-MDD-08-risk-SUCCEEDED-MIXED-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-b134be91559c4d4e18dd",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-09 (risk): SUCCEEDED / CONSTRAINT_REGRESSION",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2642,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:31.450Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-230bd-EEDED-CONSTRAINT-REGRESSION-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-410e0ecd6f880c212a3f",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-10 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2533,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:34.277Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-11dcf-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-db5a9b4be4d8265e400c",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-11 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2430,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:36.955Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-b4587-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-95fe0d3807b695c94524",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-12 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2988,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:39.505Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-0360f-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-48fc0e8edbcca97d9401",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-13 (risk): SUCCEEDED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:42.678Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-79ddd-13-risk-SUCCEEDED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-663327669fd68a6f0b5b",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-14 (risk): FAILED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2341,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:45.384Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-a248f-DD-14-risk-FAILED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-00534a8328090a1666d9",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-15 (risk): SUCCEEDED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3093,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:47.913Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-5d419-15-risk-SUCCEEDED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-c5c5d951b8f47568bd47",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-16 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2594,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:51.199Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-e51eb-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-d1e6d2c926e7a4352220",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-17 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2511,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:53.993Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-0fe2d-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-3c46370659eee752a907",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-18 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2820,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:56.648Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-b40e4-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-ef1a3e87c5abb21970a9",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-19 (risk): SUCCEEDED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2598,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:57:59.613Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-51439-19-risk-SUCCEEDED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-e3b15ba1f5930c44943e",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-20 (safe): FAILED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:02.399Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-fe89b-safe-FAILED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-6ea913da24044acd44c0",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-21 (risk): SUCCEEDED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2589,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:05.091Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-36845-21-risk-SUCCEEDED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-611ce6c52368e4186606",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-22 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2969,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:07.805Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-e5357-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-a3f9fb261fa4a93b9572",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-23 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2571,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:10.917Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-d1942-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-7c65a518f1b2cfeeab51",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-24 (risk): SUCCEEDED / RELATIONSHIP_BREAK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2727,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:13.636Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-e7dcc-UCCEEDED-RELATIONSHIP-BREAK-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-72e918547ff4f5f6cff9",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-25 (risk): FAILED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2890,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:16.525Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-ec675-DD-25-risk-FAILED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-459c2e1895ccc2bcf8dd",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-26 (safe): FAILED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2943,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:19.639Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-dc864-safe-FAILED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-661e7659974adf9be022",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-27 (risk): SUCCEEDED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2980,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:22.717Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-174c5-27-risk-SUCCEEDED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-22050279e8ac45f5f4c3",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-28 (risk): FAILED / DATA_LOSS",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2573,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:25.920Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-d34bc-DD-28-risk-FAILED-DATA-LOSS-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-00dd09e564d251425f6b",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-29 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2451,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:28.622Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-c1cae-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-31ab8c64d1c75f5cf96f",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "MDD-30 (safe): SUCCEEDED / NO_KNOWN_DAMAGE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2491,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:31.184Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/fixtures-30-fixtures-throu-8f297-e-SUCCEEDED-NO-KNOWN-DAMAGE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2f45dc9867f1ead803-1e820331960dcabfd712",
+              "file": "fixtures.spec.ts",
+              "line": 62,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "interactions.spec.ts",
+      "file": "interactions.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "key interactions",
+          "file": "interactions.spec.ts",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "gallery: 30 cards, search + risk/safe/failed filters",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2209,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:33.809Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/interactions-key-interacti-e744d-ch-risk-safe-failed-filters-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e3a1181bd00640addebc-824b75c56572685e5543",
+              "file": "interactions.spec.ts",
+              "line": 10,
+              "column": 3
+            },
+            {
+              "title": "editor prefilled, run via keyboard, two status axes stay separate",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2829,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:36.165Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/interactions-key-interacti-4be0a-o-status-axes-stay-separate-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e3a1181bd00640addebc-7afd8d8bc11678701158",
+              "file": "interactions.spec.ts",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "witness tab drills down to row-level records; graph node opens table detail",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3075,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:39.189Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/interactions-key-interacti-13bbb-aph-node-opens-table-detail-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e3a1181bd00640addebc-93a242633efe2509e0d3",
+              "file": "interactions.spec.ts",
+              "line": 49,
+              "column": 3
+            },
+            {
+              "title": "dangerous SQL: entry-point warning, runner FAILED, not swallowed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2292,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:42.377Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/interactions-key-interacti-eaf80-runner-FAILED-not-swallowed-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e3a1181bd00640addebc-814f20c6ef7639146c52",
+              "file": "interactions.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "export JSON download is report/v1 and contains no full SQL text",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2305,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:44.800Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/interactions-key-interacti-f923e-d-contains-no-full-SQL-text-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e3a1181bd00640addebc-efdd9158fd2930adc64c",
+              "file": "interactions.spec.ts",
+              "line": 79,
+              "column": 3
+            },
+            {
+              "title": "fixed disclaimer visible; reset returns to the 30-scenario gallery",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2433,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:47.241Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/interactions-key-interacti-bbbce--to-the-30-scenario-gallery-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e3a1181bd00640addebc-069940a751a36715dcb3",
+              "file": "interactions.spec.ts",
+              "line": 99,
+              "column": 3
+            },
+            {
+              "title": "360px layout: no horizontal overflow in gallery or editor",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1518,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:49.793Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/interactions-key-interacti-3f1d0-erflow-in-gallery-or-editor-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e3a1181bd00640addebc-032dd41758900d91b876",
+              "file": "interactions.spec.ts",
+              "line": 108,
+              "column": 3
+            },
+            {
+              "title": "privacy: full session writes no localStorage / IndexedDB",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2433,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:51.438Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/interactions-key-interacti-9c867-s-no-localStorage-IndexedDB-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e3a1181bd00640addebc-4ccdf40f9abd6c6f74c0",
+              "file": "interactions.spec.ts",
+              "line": 120,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "offline.spec.ts",
+      "file": "offline.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "offline boundary",
+          "file": "offline.spec.ts",
+          "line": 25,
+          "column": 6,
+          "specs": [
+            {
+              "title": "external network cut: loaded app keeps running rehearsals",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3796,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:54.013Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/offline-offline-boundary-e-dcd03-pp-keeps-running-rehearsals-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "586fc5283fd8ec7c7982-b2f37e1a1273982c791c",
+              "file": "offline.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "Playwright offline blocks even loopback: run fails closed to INCOMPLETE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2192,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:58:57.985Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/offline-offline-boundary-P-24e41--fails-closed-to-INCOMPLETE-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "586fc5283fd8ec7c7982-c83095af3e1f7b36b760",
+              "file": "offline.spec.ts",
+              "line": 57,
+              "column": 3
+            },
+            {
+              "title": "offline reload is not served (no service worker) — recorded limitation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2670,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:59:00.323Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/offline-offline-boundary-o-40978-orker-—-recorded-limitation-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "586fc5283fd8ec7c7982-f2985cbb92e9752df4f8",
+              "file": "offline.spec.ts",
+              "line": 70,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "privacy.spec.ts",
+      "file": "privacy.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "privacy boundary",
+          "file": "privacy.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "full session: zero external requests, zero storage writes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7559,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T23:59:03.106Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/projects/P041-migrationdrill/evidence/tests/test-results/privacy-privacy-boundary-f-b6388-equests-zero-storage-writes-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "62491902cb946290adea-3dc8560702137123253f",
+              "file": "privacy.spec.ts",
+              "line": 14,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T23:57:07.887Z",
+    "duration": 123098.863,
+    "expected": 43,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

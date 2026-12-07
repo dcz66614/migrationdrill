@@ -1,0 +1,16 @@
+Command: npm run test:sql-runner -- -t P2-R1-04
+
+> migrationdrill@0.1.0 test:sql-runner
+> vitest run --config tests/integration/vitest.sql-runner.config.ts tests/integration/sql-runner.test.ts -t P2-R1-04
+
+
+ RUN  v4.1.12 /home/hatch/workspace/projects/P041-migrationdrill
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 112 skipped (113)
+   Start at  03:45:36
+   Duration  6.80s (transform 3.84s, setup 0ms, import 4.84s, tests 470ms, environment 2ms)
+
+
+Exit code: 0

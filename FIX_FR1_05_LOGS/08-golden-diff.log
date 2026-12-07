@@ -1,0 +1,50 @@
+Command: node /tmp/dump-golden.mjs .fr1-05-scratch/golden-new
+<anonymous_script>:1
+
+
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at file:///tmp/dump-golden.mjs:73:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.22.1
+
+Exit code: 1
+Command: node /tmp/dump-golden.mjs .fr1-05-scratch/golden-new
+wrote 30 golden reports to .fr1-05-scratch/golden-new
+
+Exit code: 0
+Command: python3 /tmp/fr105-golden-diff.py
+mdd-01.json: exactly one line removed, remaining bytes identical
+mdd-02.json: exactly one line removed, remaining bytes identical
+mdd-03.json: exactly one line removed, remaining bytes identical
+mdd-04.json: exactly one line removed, remaining bytes identical
+mdd-05.json: exactly one line removed, remaining bytes identical
+mdd-06.json: exactly one line removed, remaining bytes identical
+mdd-07.json: exactly one line removed, remaining bytes identical
+mdd-08.json: exactly one line removed, remaining bytes identical
+mdd-09.json: exactly one line removed, remaining bytes identical
+mdd-10.json: exactly one line removed, remaining bytes identical
+mdd-11.json: exactly one line removed, remaining bytes identical
+mdd-12.json: exactly one line removed, remaining bytes identical
+mdd-13.json: exactly one line removed, remaining bytes identical
+mdd-14.json: exactly one line removed, remaining bytes identical
+mdd-15.json: exactly one line removed, remaining bytes identical
+mdd-16.json: exactly one line removed, remaining bytes identical
+mdd-17.json: exactly one line removed, remaining bytes identical
+mdd-18.json: exactly one line removed, remaining bytes identical
+mdd-19.json: exactly one line removed, remaining bytes identical
+mdd-20.json: exactly one line removed, remaining bytes identical
+mdd-21.json: exactly one line removed, remaining bytes identical
+mdd-22.json: exactly one line removed, remaining bytes identical
+mdd-23.json: exactly one line removed, remaining bytes identical
+mdd-24.json: exactly one line removed, remaining bytes identical
+mdd-25.json: exactly one line removed, remaining bytes identical
+mdd-26.json: exactly one line removed, remaining bytes identical
+mdd-27.json: exactly one line removed, remaining bytes identical
+mdd-28.json: exactly one line removed, remaining bytes identical
+mdd-29.json: exactly one line removed, remaining bytes identical
+mdd-30.json: exactly one line removed, remaining bytes identical
+PASS: 30/30 reports; zero other differences.
+
+Exit code: 0
